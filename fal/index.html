@@ -61,14 +61,10 @@
     <iframe class="video" src="https://www.youtube-nocookie.com/embed/VJLXnJNCQsA?rel=0" title="my pitch to join fal — Erman Avsar" width="912" height="513" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     <p class="video-link"><a href="https://youtu.be/VJLXnJNCQsA">Watch on YouTube</a></p>
     <div class="tabs" role="tablist" aria-label="More about my pitch">
-      <button id="tab-cv" role="tab" aria-selected="true" aria-controls="cv" tabindex="0">CV</button>
-      <button id="tab-genmedia" role="tab" aria-selected="false" aria-controls="cold-genmedia" tabindex="-1">Cold genmedia</button>
+      <button id="tab-genmedia" role="tab" aria-selected="true" aria-controls="cold-genmedia" tabindex="0">Cold genmedia</button>
+      <button id="tab-cv" role="tab" aria-selected="false" aria-controls="cv" tabindex="-1">CV</button>
     </div>
-    <section class="panel" id="cv" role="tabpanel" aria-labelledby="tab-cv">
-      <p><a href="Erman_Avsar_CV.pdf" target="_blank" rel="noopener">Open CV as PDF</a> · <a href="Erman_Avsar_CV.pdf" download>Download CV</a></p>
-      <iframe class="cv-preview" src="Erman_Avsar_CV.pdf" title="Erman Avsar’s CV" loading="lazy"></iframe>
-    </section>
-    <section class="panel" id="cold-genmedia" role="tabpanel" aria-labelledby="tab-genmedia" hidden>
+    <section class="panel" id="cold-genmedia" role="tabpanel" aria-labelledby="tab-genmedia">
       <h2>Cold genmedia</h2>
       <p>A short film made specifically for fal. Here is how interviews, public posts, company research and a lot of iteration became an 18-second invitation to this page.</p>
       <div class="choice" id="step-zero">
@@ -182,6 +178,10 @@
       <p>My takeaway: personalization works when the details belong in the story. Each reference should earn its place in the short time you are asking someone to give you.</p>
       <p>Related research: <a href="/emails/">cold outreach examples</a> · <a href="/emails/videos/">video discussions of outreach</a>.</p>
     </section>
+    <section class="panel" id="cv" role="tabpanel" aria-labelledby="tab-cv" hidden>
+      <p><a href="Erman_Avsar_CV.pdf" target="_blank" rel="noopener">Open CV as PDF</a> · <a href="Erman_Avsar_CV.pdf" download>Download CV</a></p>
+      <iframe class="cv-preview" src="Erman_Avsar_CV.pdf" title="Erman Avsar’s CV" loading="lazy"></iframe>
+    </section>
     <script>
       const tabs = [...document.querySelectorAll('[role="tab"]')];
       function selectTab(tab, focus=false) {
@@ -204,7 +204,7 @@
           if (next) { event.preventDefault(); next.click(); next.focus(); }
         });
       });
-      function fromHash() { selectTab(location.hash === '#cold-genmedia' ? tabs[1] : tabs[0]); }
+      function fromHash() { selectTab(location.hash === '#cv' ? tabs[1] : tabs[0]); }
       window.addEventListener('hashchange',fromHash); fromHash();
     </script>
   </main>
