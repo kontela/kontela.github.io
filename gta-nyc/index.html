@@ -501,6 +501,90 @@ const MASTER = {
       }
     ]
   },
+  "liquor_licenses_by_boro": {
+    "Manhattan": 9946,
+    "Brooklyn": 6390,
+    "Queens": 5330,
+    "Bronx": 2349,
+    "Staten Island": 809
+  },
+  "mta_top_stations": [
+    {
+      "station_complex": "Times Sq-42 St (N,Q,R,W,S,1,2,3,7)/42 St (A,C,E)",
+      "borough": "Manhattan",
+      "total_ridership": "3891283.0"
+    },
+    {
+      "station_complex": "Grand Central-42 St (S,4,5,6,7)",
+      "borough": "Manhattan",
+      "total_ridership": "2823705.0"
+    },
+    {
+      "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+      "borough": "Manhattan",
+      "total_ridership": "2132794.0"
+    },
+    {
+      "station_complex": "14 St-Union Sq (L,N,Q,R,W,4,5,6)",
+      "borough": "Manhattan",
+      "total_ridership": "2005215.0"
+    },
+    {
+      "station_complex": "Fulton St (A,C,J,Z,2,3,4,5)",
+      "borough": "Manhattan",
+      "total_ridership": "1559654.0"
+    },
+    {
+      "station_complex": "34 St-Penn Station (A,C,E)",
+      "borough": "Manhattan",
+      "total_ridership": "1543655.0"
+    },
+    {
+      "station_complex": "34 St-Penn Station (1,2,3)",
+      "borough": "Manhattan",
+      "total_ridership": "1503004.0"
+    },
+    {
+      "station_complex": "59 St-Columbus Circle (A,B,C,D,1)",
+      "borough": "Manhattan",
+      "total_ridership": "1463721.0"
+    },
+    {
+      "station_complex": "74-Broadway (7)/Jackson Hts-Roosevelt Av (E,F,M,R)",
+      "borough": "Queens",
+      "total_ridership": "1235916.0"
+    },
+    {
+      "station_complex": "Flushing-Main St (7)",
+      "borough": "Queens",
+      "total_ridership": "1167660.0"
+    },
+    {
+      "station_complex": "Chambers St (A,C)/WTC (E)/Park Pl (2,3)/Cortlandt (R,W)",
+      "borough": "Manhattan",
+      "total_ridership": "1112154.0"
+    },
+    {
+      "station_complex": "Bryant Pk (B,D,F,M)/5 Av (7)",
+      "borough": "Manhattan",
+      "total_ridership": "1082085.0"
+    },
+    {
+      "station_complex": "Lexington Av-53 St (E,M)/51 St (6)",
+      "borough": "Manhattan",
+      "total_ridership": "1065082.0"
+    },
+    {
+      "station_complex": "47-50 Sts-Rockefeller Ctr (B,D,F,M)",
+      "borough": "Manhattan",
+      "total_ridership": "1059818.0"
+    },
+    {
+      "station_complex": "Lexington Av (N,R,W)/59 St (4,5,6)",
+      "borough": "Manhattan",
+      "total_ridership": "998326.0"
+    }
+  ],
   "locations": [
     {
       "gta_name": "Star Junction",
@@ -619,6 +703,7 @@ const MASTER = {
       "shootings_23_plus": 14,
       "lpc_landmarks_in_nta": 139,
       "film_permits_in_pct": 2436,
+      "taxi_zone": "Times Sq/Theatre District",
       "nearest_subway": {
         "name": "Times Sq-42 St",
         "routes": "S",
@@ -760,6 +845,7 @@ const MASTER = {
       "shootings_23_plus": 0,
       "lpc_landmarks_in_nta": 2,
       "film_permits_in_pct": 452,
+      "taxi_zone": "Central Park",
       "nearest_subway": {
         "name": "86 St",
         "routes": "C B",
@@ -900,6 +986,7 @@ const MASTER = {
       "shootings_23_plus": 13,
       "lpc_landmarks_in_nta": 59,
       "film_permits_in_pct": 1380,
+      "taxi_zone": "Midtown South",
       "nearest_subway": {
         "name": "34 St-Herald Sq",
         "routes": "N Q R W",
@@ -1042,6 +1129,7 @@ const MASTER = {
       "shootings_23_plus": 0,
       "lpc_landmarks_in_nta": 37,
       "film_permits_in_pct": 327,
+      "taxi_zone": "Midtown East",
       "nearest_subway": {
         "name": "Grand Central-42 St",
         "routes": "7",
@@ -1182,6 +1270,7 @@ const MASTER = {
       "shootings_23_plus": 13,
       "lpc_landmarks_in_nta": 37,
       "film_permits_in_pct": 1380,
+      "taxi_zone": "Midtown East",
       "nearest_subway": {
         "name": "Grand Central-42 St",
         "routes": "4 5 6",
@@ -1324,6 +1413,7 @@ const MASTER = {
       "shootings_23_plus": 13,
       "lpc_landmarks_in_nta": 37,
       "film_permits_in_pct": 1380,
+      "taxi_zone": "Midtown East",
       "nearest_subway": {
         "name": "Grand Central-42 St",
         "routes": "4 5 6",
@@ -1464,6 +1554,7 @@ const MASTER = {
       "shootings_23_plus": 4,
       "lpc_landmarks_in_nta": 103,
       "film_permits_in_pct": 1506,
+      "taxi_zone": "Financial District North",
       "nearest_subway": {
         "name": "Wall St",
         "routes": "4 5",
@@ -1605,6 +1696,7 @@ const MASTER = {
       "shootings_23_plus": 4,
       "lpc_landmarks_in_nta": 63,
       "film_permits_in_pct": 1506,
+      "taxi_zone": "TriBeCa/Civic Center",
       "nearest_subway": {
         "name": "City Hall",
         "routes": "R W",
@@ -1746,6 +1838,7 @@ const MASTER = {
       "shootings_23_plus": 16,
       "lpc_landmarks_in_nta": 19,
       "film_permits_in_pct": 1096,
+      "taxi_zone": "Chinatown",
       "nearest_subway": {
         "name": "Canal St",
         "routes": "J Z",
@@ -1891,6 +1984,7 @@ const MASTER = {
       "shootings_23_plus": 16,
       "lpc_landmarks_in_nta": 30,
       "film_permits_in_pct": 1096,
+      "taxi_zone": "Little Italy/NoLiTa",
       "nearest_subway": {
         "name": "Canal St",
         "routes": "J Z",
@@ -2034,6 +2128,7 @@ const MASTER = {
       "shootings_23_plus": 18,
       "lpc_landmarks_in_nta": 18,
       "film_permits_in_pct": 451,
+      "taxi_zone": "Two Bridges/Seward Park",
       "nearest_subway": {
         "name": "Delancey St-Essex St",
         "routes": "M J Z",
@@ -2175,6 +2270,7 @@ const MASTER = {
       "shootings_23_plus": 4,
       "lpc_landmarks_in_nta": 30,
       "film_permits_in_pct": 1506,
+      "taxi_zone": "SoHo",
       "nearest_subway": {
         "name": "Canal St",
         "routes": "1",
@@ -2316,6 +2412,7 @@ const MASTER = {
       "shootings_23_plus": 4,
       "lpc_landmarks_in_nta": 103,
       "film_permits_in_pct": 1506,
+      "taxi_zone": "Battery Park City",
       "nearest_subway": {
         "name": "WTC Cortlandt",
         "routes": "1",
@@ -2457,6 +2554,7 @@ const MASTER = {
       "shootings_23_plus": 4,
       "lpc_landmarks_in_nta": 8,
       "film_permits_in_pct": 1506,
+      "taxi_zone": "Battery Park",
       "nearest_subway": {
         "name": "Bowling Green",
         "routes": "4 5",
@@ -2597,6 +2695,7 @@ const MASTER = {
       "shootings_23_plus": 4,
       "lpc_landmarks_in_nta": 59,
       "film_permits_in_pct": 560,
+      "taxi_zone": "Union Sq",
       "nearest_subway": {
         "name": "23 St",
         "routes": "R W",
@@ -2738,6 +2837,7 @@ const MASTER = {
       "shootings_23_plus": 1,
       "lpc_landmarks_in_nta": 21,
       "film_permits_in_pct": 718,
+      "taxi_zone": "West Village",
       "nearest_subway": {
         "name": "Christopher St-Stonewall",
         "routes": "1",
@@ -2879,6 +2979,7 @@ const MASTER = {
       "shootings_23_plus": 1,
       "lpc_landmarks_in_nta": 21,
       "film_permits_in_pct": 718,
+      "taxi_zone": "Meatpacking/West Village West",
       "nearest_subway": {
         "name": "8 Av",
         "routes": "L",
@@ -3020,6 +3121,7 @@ const MASTER = {
       "shootings_23_plus": 14,
       "lpc_landmarks_in_nta": 8,
       "film_permits_in_pct": 2436,
+      "taxi_zone": "Clinton East",
       "nearest_subway": {
         "name": "50 St",
         "routes": "C E",
@@ -3164,6 +3266,7 @@ const MASTER = {
       "shootings_23_plus": 0,
       "lpc_landmarks_in_nta": 19,
       "film_permits_in_pct": 327,
+      "taxi_zone": "Murray Hill",
       "nearest_subway": {
         "name": "Grand Central-42 St",
         "routes": "7",
@@ -3310,6 +3413,7 @@ const MASTER = {
       "shootings_23_plus": 0,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": 327,
+      "taxi_zone": "UN/Turtle Bay South",
       "nearest_subway": {
         "name": "Grand Central-42 St",
         "routes": "7",
@@ -3445,6 +3549,7 @@ const MASTER = {
       "shootings_23_plus": 13,
       "lpc_landmarks_in_nta": 59,
       "film_permits_in_pct": 1380,
+      "taxi_zone": "Midtown South",
       "nearest_subway": {
         "name": "34 St-Herald Sq",
         "routes": "N Q R W",
@@ -3586,6 +3691,7 @@ const MASTER = {
       "shootings_23_plus": 0,
       "lpc_landmarks_in_nta": 37,
       "film_permits_in_pct": 327,
+      "taxi_zone": "UN/Turtle Bay South",
       "nearest_subway": {
         "name": "Grand Central-42 St",
         "routes": "7",
@@ -3727,6 +3833,7 @@ const MASTER = {
       "shootings_23_plus": 7,
       "lpc_landmarks_in_nta": 22,
       "film_permits_in_pct": 798,
+      "taxi_zone": "Lenox Hill West",
       "nearest_subway": {
         "name": "77 St",
         "routes": "6",
@@ -3868,6 +3975,7 @@ const MASTER = {
       "shootings_23_plus": 0,
       "lpc_landmarks_in_nta": 2,
       "film_permits_in_pct": 452,
+      "taxi_zone": "Central Park",
       "nearest_subway": {
         "name": "86 St",
         "routes": "4 5 6",
@@ -4006,6 +4114,7 @@ const MASTER = {
       "shootings_23_plus": 10,
       "lpc_landmarks_in_nta": 42,
       "film_permits_in_pct": 1073,
+      "taxi_zone": "Upper West Side South",
       "nearest_subway": {
         "name": "86 St",
         "routes": "1",
@@ -4147,13 +4256,14 @@ const MASTER = {
       "shootings_23_plus": 52,
       "lpc_landmarks_in_nta": 48,
       "film_permits_in_pct": 93,
+      "taxi_zone": "Central Harlem North",
       "nearest_subway": {
         "name": "125 St",
         "routes": "2 3",
         "dist_m": 436
       },
       "gta_image": "img/north_holland_gta.png",
-      "nyc_image": null,
+      "nyc_image": "img/north_holland_nyc.jpg",
       "lpc_landmark_examples": [
         "Historic Street Lampposts (060)",
         "Historic Street Lampposts (061)",
@@ -4289,6 +4399,7 @@ const MASTER = {
       "shootings_23_plus": 38,
       "lpc_landmarks_in_nta": 13,
       "film_permits_in_pct": 433,
+      "taxi_zone": "East Harlem North",
       "nearest_subway": {
         "name": "116 St",
         "routes": "6",
@@ -4430,13 +4541,14 @@ const MASTER = {
       "shootings_23_plus": 33,
       "lpc_landmarks_in_nta": 9,
       "film_permits_in_pct": 246,
+      "taxi_zone": "Washington Heights South",
       "nearest_subway": {
         "name": "168 St",
         "routes": "A C",
         "dist_m": 111
       },
       "gta_image": "img/northwood_gta.png",
-      "nyc_image": null,
+      "nyc_image": "img/northwood_nyc.jpg",
       "lpc_landmark_examples": [
         "935 St. Nicholas Avenue Building",
         "Historic Street Lampposts (107)",
@@ -4571,6 +4683,7 @@ const MASTER = {
       "shootings_23_plus": 4,
       "lpc_landmarks_in_nta": 8,
       "film_permits_in_pct": 1506,
+      "taxi_zone": "Governor's Island/Ellis Island/Liberty Island",
       "nearest_subway": null,
       "gta_image": "img/happiness_island_gta.png",
       "nyc_image": "img/happiness_island_nyc.jpg",
@@ -4702,13 +4815,14 @@ const MASTER = {
       "shootings_23_plus": 17,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": 127,
+      "taxi_zone": "Brighton Beach",
       "nearest_subway": {
         "name": "Brighton Beach",
         "routes": "B Q",
         "dist_m": 3
       },
       "gta_image": "img/hove_beach_gta.png",
-      "nyc_image": null,
+      "nyc_image": "img/hove_beach_nyc.jpg",
       "lpc_landmark_examples": [],
       "local_businesses": [
         {
@@ -4840,6 +4954,7 @@ const MASTER = {
       "shootings_23_plus": 17,
       "lpc_landmarks_in_nta": 6,
       "film_permits_in_pct": 127,
+      "taxi_zone": "Coney Island",
       "nearest_subway": {
         "name": "Ocean Pkwy",
         "routes": "Q",
@@ -4985,6 +5100,7 @@ const MASTER = {
       "shootings_23_plus": 109,
       "lpc_landmarks_in_nta": 2,
       "film_permits_in_pct": 28,
+      "taxi_zone": "Brownsville",
       "nearest_subway": {
         "name": "Rockaway Av",
         "routes": "3",
@@ -5131,13 +5247,14 @@ const MASTER = {
       "shootings_23_plus": 9,
       "lpc_landmarks_in_nta": 40,
       "film_permits_in_pct": 475,
+      "taxi_zone": "DUMBO/Vinegar Hill",
       "nearest_subway": {
         "name": "York St",
         "routes": "F",
         "dist_m": 240
       },
       "gta_image": "img/boabo_gta.png",
-      "nyc_image": null,
+      "nyc_image": "img/boabo_nyc.jpg",
       "lpc_landmark_examples": [
         "Public School 15 Annex",
         "Brooklyn Edison Building",
@@ -5275,6 +5392,7 @@ const MASTER = {
       "shootings_23_plus": 9,
       "lpc_landmarks_in_nta": 40,
       "film_permits_in_pct": 475,
+      "taxi_zone": "Downtown Brooklyn/MetroTech",
       "nearest_subway": {
         "name": "Jay St-MetroTech",
         "routes": "A C F",
@@ -5419,13 +5537,14 @@ const MASTER = {
       "shootings_23_plus": 10,
       "lpc_landmarks_in_nta": 8,
       "film_permits_in_pct": 468,
+      "taxi_zone": "Prospect Park",
       "nearest_subway": {
         "name": "Prospect Park",
         "routes": "B Q S",
         "dist_m": 592
       },
       "gta_image": "img/outlook_park_gta.jpg",
-      "nyc_image": null,
+      "nyc_image": "img/outlook_park_nyc.jpg",
       "lpc_landmark_examples": [
         "Brooklyn Central Office, Bureau of Fire Communications",
         "Brooklyn Institute of Arts and Sciences",
@@ -5564,6 +5683,7 @@ const MASTER = {
       "shootings_23_plus": 10,
       "lpc_landmarks_in_nta": 7,
       "film_permits_in_pct": 468,
+      "taxi_zone": "Park Slope",
       "nearest_subway": {
         "name": "7 Av",
         "routes": "F G",
@@ -5704,6 +5824,7 @@ const MASTER = {
       "shootings_23_plus": 72,
       "lpc_landmarks_in_nta": 4,
       "film_permits_in_pct": 22,
+      "taxi_zone": "Erasmus",
       "nearest_subway": {
         "name": "Church Av",
         "routes": "2 5",
@@ -5844,6 +5965,7 @@ const MASTER = {
       "shootings_23_plus": 72,
       "lpc_landmarks_in_nta": 1,
       "film_permits_in_pct": 22,
+      "taxi_zone": "East Flatbush/Remsen Village",
       "nearest_subway": {
         "name": "Sutter Av-Rutland Rd",
         "routes": "3",
@@ -5981,6 +6103,7 @@ const MASTER = {
       "shootings_23_plus": 17,
       "lpc_landmarks_in_nta": 13,
       "film_permits_in_pct": 507,
+      "taxi_zone": "Red Hook",
       "nearest_subway": {
         "name": "Smith-9 Sts",
         "routes": "F G",
@@ -6125,6 +6248,7 @@ const MASTER = {
       "shootings_23_plus": 28,
       "lpc_landmarks_in_nta": 11,
       "film_permits_in_pct": 896,
+      "taxi_zone": "Clinton Hill",
       "nearest_subway": {
         "name": "Clinton-Washington Avs",
         "routes": "G",
@@ -6180,6 +6304,7 @@ const MASTER = {
       "shootings_23_plus": null,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": null,
+      "taxi_zone": null,
       "nearest_subway": {
         "name": "Fulton St",
         "routes": "2 3",
@@ -6227,6 +6352,7 @@ const MASTER = {
       "shootings_23_plus": null,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": null,
+      "taxi_zone": null,
       "nearest_subway": {
         "name": "East Broadway",
         "routes": "F",
@@ -6365,6 +6491,7 @@ const MASTER = {
       "shootings_23_plus": 37,
       "lpc_landmarks_in_nta": 1,
       "film_permits_in_pct": 620,
+      "taxi_zone": "Astoria",
       "nearest_subway": {
         "name": "30 Av",
         "routes": "N W",
@@ -6497,6 +6624,7 @@ const MASTER = {
       "shootings_23_plus": 16,
       "lpc_landmarks_in_nta": 1,
       "film_permits_in_pct": 69,
+      "taxi_zone": "Flushing Meadows-Corona Park",
       "nearest_subway": {
         "name": "Mets-Willets Point",
         "routes": "7",
@@ -6629,6 +6757,7 @@ const MASTER = {
       "shootings_23_plus": 0,
       "lpc_landmarks_in_nta": 2,
       "film_permits_in_pct": 37,
+      "taxi_zone": "Forest Hills",
       "nearest_subway": {
         "name": "Forest Hills-71 Av",
         "routes": "E F M R",
@@ -6762,6 +6891,7 @@ const MASTER = {
       "shootings_23_plus": 12,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": 60,
+      "taxi_zone": "Jackson Heights",
       "nearest_subway": {
         "name": "82 St-Jackson Hts",
         "routes": "7",
@@ -6892,6 +7022,7 @@ const MASTER = {
       "shootings_23_plus": 51,
       "lpc_landmarks_in_nta": 1,
       "film_permits_in_pct": 9,
+      "taxi_zone": "South Jamaica",
       "nearest_subway": {
         "name": "Jamaica Center-Parsons/Archer",
         "routes": "E J Z",
@@ -7024,6 +7155,7 @@ const MASTER = {
       "shootings_23_plus": 51,
       "lpc_landmarks_in_nta": 1,
       "film_permits_in_pct": 9,
+      "taxi_zone": "JFK Airport",
       "nearest_subway": null,
       "gta_image": null,
       "nyc_image": "img/francis_international_airport_nyc.jpg",
@@ -7154,6 +7286,7 @@ const MASTER = {
       "shootings_23_plus": 37,
       "lpc_landmarks_in_nta": 22,
       "film_permits_in_pct": 620,
+      "taxi_zone": "Roosevelt Island",
       "nearest_subway": {
         "name": "Roosevelt Island",
         "routes": "M",
@@ -7201,6 +7334,7 @@ const MASTER = {
       "shootings_23_plus": null,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": null,
+      "taxi_zone": null,
       "nearest_subway": {
         "name": "Astoria Blvd",
         "routes": "N W",
@@ -7331,13 +7465,14 @@ const MASTER = {
       "shootings_23_plus": 94,
       "lpc_landmarks_in_nta": 10,
       "film_permits_in_pct": 137,
+      "taxi_zone": "Mott Haven/Port Morris",
       "nearest_subway": {
         "name": "3 Av-138 St",
         "routes": "6",
         "dist_m": 313
       },
       "gta_image": "img/south_bohan_gta.png",
-      "nyc_image": null,
+      "nyc_image": "img/south_bohan_nyc.jpg",
       "lpc_landmark_examples": [
         "Bronx Opera House",
         "Samuel Gompers Industrial High School",
@@ -7472,13 +7607,14 @@ const MASTER = {
       "shootings_23_plus": 43,
       "lpc_landmarks_in_nta": 4,
       "film_permits_in_pct": 48,
+      "taxi_zone": "Hunts Point",
       "nearest_subway": {
         "name": "Longwood Av",
         "routes": "6",
         "dist_m": 1023
       },
       "gta_image": "img/chase_point_gta.png",
-      "nyc_image": null,
+      "nyc_image": "img/chase_point_nyc.jpg",
       "lpc_landmark_examples": [
         "Joseph Rodman Drake Park and Enslaved People's Burial Ground",
         "New York Public Library, Hunts Point Branch",
@@ -7612,6 +7748,7 @@ const MASTER = {
       "shootings_23_plus": 149,
       "lpc_landmarks_in_nta": 1,
       "film_permits_in_pct": 39,
+      "taxi_zone": "Bedford Park",
       "nearest_subway": {
         "name": "Fordham Rd",
         "routes": "B D",
@@ -7749,9 +7886,10 @@ const MASTER = {
       "shootings_23_plus": 17,
       "lpc_landmarks_in_nta": 3,
       "film_permits_in_pct": 58,
+      "taxi_zone": "Pelham Bay Park",
       "nearest_subway": null,
       "gta_image": "img/bohan_beach_northern_gardens_gta.png",
-      "nyc_image": null,
+      "nyc_image": "img/bohan_beach_northern_gardens_nyc.jpg",
       "lpc_landmark_examples": [
         "Robert and Marie Lorillard Bartow House",
         "Orchard Beach Bath House and Promenade",
@@ -7884,13 +8022,14 @@ const MASTER = {
       "shootings_23_plus": 37,
       "lpc_landmarks_in_nta": 22,
       "film_permits_in_pct": 620,
+      "taxi_zone": "Roosevelt Island",
       "nearest_subway": {
         "name": "Roosevelt Island",
         "routes": "M",
         "dist_m": 409
       },
       "gta_image": "img/colony_island_gta.png",
-      "nyc_image": null,
+      "nyc_image": "img/colony_island_nyc.jpg",
       "lpc_landmark_examples": [
         "First Hungarian Reformed Church",
         "National Society of Colonial Dames in New York State Headquarters",
@@ -8019,13 +8158,14 @@ const MASTER = {
       "shootings_23_plus": 54,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": 58,
+      "taxi_zone": "Randalls Island",
       "nearest_subway": {
         "name": "Cypress Av",
         "routes": "6",
         "dist_m": 1486
       },
       "gta_image": "img/charge_island_gta.png",
-      "nyc_image": null,
+      "nyc_image": "img/charge_island_nyc.jpg",
       "lpc_landmark_examples": [],
       "local_businesses": [],
       "radio_match": "Liberty City Radio",
@@ -8057,6 +8197,7 @@ const MASTER = {
       "shootings_23_plus": null,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": null,
+      "taxi_zone": null,
       "nearest_subway": null,
       "gta_image": "img/alderney_city_gta.png",
       "nyc_image": "img/alderney_city_nyc.jpg",
@@ -8103,6 +8244,7 @@ const MASTER = {
       "shootings_23_plus": null,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": null,
+      "taxi_zone": null,
       "nearest_subway": null,
       "gta_image": "img/acter_industrial_park_gta.png",
       "nyc_image": null,
@@ -8146,6 +8288,7 @@ const MASTER = {
       "shootings_23_plus": null,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": null,
+      "taxi_zone": null,
       "nearest_subway": null,
       "gta_image": "img/westdyke_gta.png",
       "nyc_image": null,
@@ -8193,6 +8336,7 @@ const MASTER = {
       "shootings_23_plus": null,
       "lpc_landmarks_in_nta": 0,
       "film_permits_in_pct": null,
+      "taxi_zone": null,
       "nearest_subway": {
         "name": "34 St-Hudson Yards",
         "routes": "7",
@@ -9199,8 +9343,9 @@ function buildPopup(loc) {
     const sh06 = loc.shootings_06_08 !== null ? loc.shootings_06_08 : "—";
     const sh23 = loc.shootings_23_plus !== null ? loc.shootings_23_plus : "—";
     const films = loc.film_permits_in_pct ? loc.film_permits_in_pct.toLocaleString() : "—";
+    const tz = loc.taxi_zone ? ` · Taxi Zone: ${loc.taxi_zone}` : "";
     nypdHtml = `<div class="stat">
-      <b>NYPD Precinct ${loc.nypd_precinct}</b> · NTA: ${loc.nta ? loc.nta.ntaname : "—"}<br/>
+      <b>NYPD Precinct ${loc.nypd_precinct}</b> · NTA: ${loc.nta ? loc.nta.ntaname : "—"}${tz}<br/>
       <b>2006–08 (GTA IV Era) Complaints:</b> ${c06}<br/>
       <b>2023–25 Complaints:</b> ${c23}${chg}<br/>
       <b>Shootings (06–08 vs 23+):</b> ${sh06} vs ${sh23} · <b>Film Shoots:</b> ${films}<br/>
@@ -9378,6 +9523,9 @@ const CREATOR_DEEP_CUTS = [
   { title: "Roman Bellic & Houston St. Banners", sub: "Jason Zumwalt (Roman) · lNvpa7uJau8", body: "Zumwalt recalled huge GTA IV banners right across from Rockstar's Houston St. office in NYC, and how GTA IV & Uncharted pioneered full-performance mocap—including one improv line that broke up Dan Houser in the room." },
   { title: "Rockstar Co-Founder on Moving to NYC", sub: "Jamie King · QmCSZeKmE-I", body: "King described moving to New York with Sam Houser at 27, all living in the same apartment, bringing Sam's 70s/80s rock & film obsession into GTA's DNA." },
   { title: "Co-Writing GTA IV Radio with Dan Houser", sub: "Lazlow × Opie & Anthony · jiEu9Ms6CvY / _7_1GzvMkD4", body: "Lazlow explained he co-wrote all the spoof radio with Dan Houser and produced it himself—pulling real NYC shock-jock hosts into Liberty City's airwaves." },
+  { title: "60 Artists, Sky Time-Lapses & Census Data", sub: "Dan Houser · IGN 'Building a Brave New World' (Mar 28, 2008)", body: "Houser revealed 60 Rockstar North artists came to NYC early on, backed by a full-time NYC team capturing sky time-lapses, traffic-flow video, and checking Census data so neighborhood demographics felt authentic—plus 400–500 fake brands." },
+  { title: "Why Rockstar Never Copies Street-for-Street", sub: "Aaron Garbut (Art Director) · Eurogamer (Apr 2008)", body: "Garbut explained Liberty City is an 'impression' of New York rather than a brick-for-brick clone, balancing memory, lighting, physics, and mood—echoing the guesswork of building GTA III on new hardware." },
+  { title: "Inside Rockstar North (Deleted Blog)", sub: "Obbe Vermeij · Nov 2023 (Wayback Machine Archive)", body: "9 archived posts from Rockstar North's former Technical Director detailing GTA III–IV streaming tech, weather systems, car spawns, cut prototypes, and studio pressure." },
   { title: "In-Game TV Was Born on GTA IV", sub: "Lazlow · Kinda Funny (00:44:33)", body: "PS3/Xbox 360 disc space let Lazlow and Dan Houser create full animated TV shows (Republican Space Rangers, Princess Robot Bubblegum) and made 2008 the year critics started calling GTA art." }
 ];
 
