@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallipoli (Gelibolu) April 24–25 Commemorations — Real Map & Infographic</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #161d24;
+      --card: #1d2630;
+      --border: #2a3644;
+      --text: #e8eef5;
+      --muted: #93a4b7;
+      --tr: #e63946;
+      --anzac: #f4a261;
+      --shared: #a855f7;
+      --allied: #38bdf8;
+      --staging: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .title-block h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .title-block p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: #4b5e73; }
+    .filter-btn.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+    .main {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+      background: #0b1015;
+    }
+    .sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .quote-card {
+      background: #121820;
+      border: 1px solid var(--border);
+      border-left: 3px solid #60a5fa;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+    .quote-card a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 4px;
+    }
+    .quote-card a:hover { text-decoration: underline; }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 6px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+    }
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--anzac);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .step-num {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--anzac);
+      margin-bottom: 3px;
+    }
+    .step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .step-body {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.48;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 2px solid #fff;
+    }
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .event-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--muted);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .event-card:hover {
+      background: #232e3b;
+      transform: translateX(2px);
+    }
+    .event-card.tr { border-left-color: var(--tr); }
+    .event-card.anzac { border-left-color: var(--anzac); }
+    .event-card.shared { border-left-color: var(--shared); }
+    .event-card.allied { border-left-color: var(--allied); }
+    .event-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge.tr { background: rgba(230,57,70,0.18); color: #ff7b86; }
+    .badge.anzac { background: rgba(244,162,97,0.18); color: #f7b884; }
+    .badge.shared { background: rgba(168,85,247,0.18); color: #d8b4fe; }
+    .badge.allied { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+    .event-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .event-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    .info-box ul {
+      padding-left: 16px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .info-box strong { color: #fff; }
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.55);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+    }
+    .leaflet-popup-content-wrapper {
+      background: #161d24;
+      color: #e8eef5;
+      border: 1px solid #2a3644;
+      border-radius: 10px;
+    }
+    .leaflet-popup-tip { background: #161d24; }
+    .popup-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .popup-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .popup-time { font-size: 12px; color: #93c5fd; font-weight: 600; margin-bottom: 6px; }
+    .popup-body { font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+    @media (max-width: 900px) {
+      .main { grid-template-columns: 1fr; grid-template-rows: 52vh 1fr; }
+      .sidebar { border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-block">
+      <h1>Gallipoli (Gelibolu) — April 24–25 Commemorations Map</h1>
+      <p>How Turkish, ANZAC, British &amp; French ceremonies are laid out across the peninsula (click any card or pin)</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">All Events</button>
+      <button class="filter-btn" onclick="setFilter('apr24', this)">Apr 24 (South Tip)</button>
+      <button class="filter-btn" onclick="setFilter('apr25dawn', this)">Apr 25 Dawn</button>
+      <button class="filter-btn" onclick="setFilter('apr25morning', this)">Apr 25 Morning</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div id="map"></div>
+
+    <aside class="sidebar">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('recommended', this)">⭐ Recommended</button>
+        <button class="tab-btn" onclick="switchTab('overview', this)">All Orgs</button>
+      </div>
+
+      <div id="tab-recommended" class="tab-pane active">
+        <div class="info-box" style="border-color:rgba(245,158,11,0.55)">
+          <strong>⭐ Your Recommended Full Plan (Own / Rental Car)</strong><br/>
+          Combines <strong>Apr 24 Turkish + UK/FR</strong> (drive) with <strong>Apr 25 ANZAC Dawn + Chunuk Bair / Conkbayırı</strong> (park at Car Park → shuttle/walk → shuttle back to car).<br/>
+          <span style="color:#fca5a5;font-weight:700">Red shaded zone on map</span> = <strong>Cars Forbidden</strong> on Apr 25 (~03:00–14:00).
+        </div>
+
+        <div class="step-card" style="border-left-color:var(--tr)" onclick="focusLoc('abide')">
+          <div class="step-num">1 · Apr 24, 09:30 – 11:00 (DRIVE OK)</div>
+          <div class="step-title">Eceabat → Çanakkale Şehitler Abidesi (~30 km)</div>
+          <div class="step-body">Drive south to Morto Bay for the Turkish official ceremony + SOLOTÜRK. <strong>No public pass needed</strong> (expect checkpoints).</div>
+        </div>
+
+        <div class="step-card" style="border-left-color:var(--allied)" onclick="focusLoc('helles')">
+          <div class="step-num">2 · Apr 24, Afternoon (DRIVE OK)</div>
+          <div class="step-title">Cape Helles / French Cemetery (~4 km)</div>
+          <div class="step-body">Optional afternoon visit right nearby, then drive back to <strong>Eceabat</strong> (~30 km) for dinner &amp; early sleep (e.g. 19:00–23:45).</div>
+        </div>
+
+        <div class="step-card" style="border-left-color:#38bdf8" onclick="focusLoc('carpark')">
+          <div class="step-num">3 · Apr 24 Night, before 03:00 AM (CAR STOPS HERE)</div>
+          <div class="step-title">Eceabat → Attendee Car Park (~20 km)</div>
+          <div class="step-body">Drive to the designated car park (outside the red car-free zone). Park here, then take the <strong>free event shuttle + ~1 km walk</strong> through bag check (<strong>DVA pass + photo ID required</strong>, no liquids &gt;100 ml).</div>
+        </div>
+
+        <div class="step-card" style="border-left-color:var(--anzac)" onclick="focusLoc('anzaccove')">
+          <div class="step-num">4 · Apr 25, 05:30 – 06:30 (CAR-FREE ZONE)</div>
+          <div class="step-title">Anzac Cove Dawn Service</div>
+          <div class="step-body">Wait on sloped grass, then Dawn Service (05:30–06:30). Atatürk's 1934 letter is read in Turkish &amp; English; Turkish officials are on stage.</div>
+        </div>
+
+        <div class="step-card" style="border-left-color:var(--shared)" onclick="focusLoc('conkbayiri')">
+          <div class="step-num">5 · Apr 25, 06:45 – 12:30 (WALK ONCE → SHUTTLE BACK)</div>
+          <div class="step-title">Walk ~6.4 km Uphill → Chunuk Bair / Conkbayırı (11:30)</div>
+          <div class="step-body">Walk <strong>~2–2.5 hrs uphill</strong> past Lone Pine (skipping 10:00 AU service). Arrive ~09:00–09:30 as Turkish 57. Alay wraps up, attend <strong>11:30 NZ service</strong>, then take the <strong>free shuttle bus down to your car</strong> (~12:30+).</div>
+        </div>
+
+        <div class="section-title">Verified Quotes &amp; Video References</div>
+
+        <div class="quote-card">
+          <em>"luckily on Friday at about 4 p.m. as in less than 48 hours ago this was literally the only tour that was running... Crowded House Tours is the name."</em> (Signal that tour transport can still be bookable even late—grab the free DVA pass early, then book coach/car once confirmed.)<br/>
+          <a href="https://www.youtube.com/watch?v=0V6-T9bmU04&t=564s" target="_blank" rel="noopener">▶ Alone in Gallipoli on ANZAC Day! (09:24) — Late Tour Booking Signal</a>
+        </div>
+
+        <div class="quote-card">
+          <em>"we got to Eceabat... went to bed early so that we could get up at 12:00 a.m... they helped us park our rental car... we're going to now get a shuttle and be taken to the dawn service area... they asked us to pour out all of our water... it would be more like a 2 to 2 and 1/2 hour walk and more like six maybe 5 and 1/2 km to Chunuk Bair"</em><br/>
+          <a href="https://www.youtube.com/watch?v=-NhII1DSbyU" target="_blank" rel="noopener">▶ Ebony &amp; Ivory Travels — What you need to know before Anzac Day at Gallipoli</a>
+        </div>
+
+        <div class="quote-card">
+          <em>"we were sleeping outside in the cold and sleeping bags on a weird kind of incline sliding down the hill... airport-style screening... you couldn't have liquids over 100 mils... the Turkish representatives there because it is a really tight relationship between the three countries"</em><br/>
+          <a href="https://www.youtube.com/watch?v=CkubU3nMp58" target="_blank" rel="noopener">▶ Travel Talk Tours #5 — ANZAC Day Gallipoli Dawn Service</a>
+        </div>
+
+        <div class="quote-card">
+          <em>"acknowledge our official guests... Murat Çiçek, District Governor of Eceabat, Türkiye... those who were once our adversaries are now our firm friends."</em><br/>
+          <a href="https://www.youtube.com/watch?v=QctrurOQ9VM" target="_blank" rel="noopener">▶ ABC Australia — Gallipoli Dawn Service 2024 Official Broadcast</a>
+        </div>
+
+        <div class="quote-card">
+          <em>"Bu memleketin toprakları üzerinde kanlarını döken kahramanlar, burada bir dost vatanın toprağındasınız... artık bizim evlatlarımız olmuşlardır."</em><br/>
+          <a href="https://www.youtube.com/watch?v=0etJR0mHSmg" target="_blank" rel="noopener">▶ Anzak Koyu Şafak Töreni — Atatürk's 1934 Letter Reading</a>
+        </div>
+
+        <div class="quote-card">
+          <em>"tören geçişini kabul etmek üzere Türkiye Cumhuriyeti Kültür ve Turizm Bakan yardımcısı ve Fransa devleti... göklerin çılgın Türkü SOLOTÜRK Çanakkale semalarında"</em><br/>
+          <a href="https://www.youtube.com/watch?v=TKDzue_797c" target="_blank" rel="noopener">▶ Şehitler Abidesi — Apr 24 Çanakkale Land Battles Ceremony</a>
+        </div>
+
+        <div class="quote-card">
+          <em>"Anzakların şafak ayinini görmek istedik. Oraya katıldık... Kocadere kamp alanına geldik. Ancak 07.55 itibarıyla korteji kaçırdık. Şu an kortej önümüzde."</em><br/>
+          <a href="https://www.youtube.com/watch?v=ca2mrnANO7g" target="_blank" rel="noopener">▶ Gitmiş Kadar Oldum — Apr 25, 2026 Anzac Dawn &amp; 57. Alay Vlog</a>
+        </div>
+
+        <div class="quote-card">
+          <strong>Official DVA Rules:</strong> Mandatory free individual Attendance Pass, valid photo ID, 22:30 site opening, 03:00 AM road cutoff, 05:30 Dawn Service, 11:30 Chunuk Bair NZ service, no public transport.<br/>
+          <a href="https://www.dva.gov.au/recognition-and-commemoration/commemoration-services/overseas-commemorative-services/anzac-day-gallipoli-turkiye" target="_blank" rel="noopener">🔗 Australian Dept. of Veterans' Affairs (DVA) Official Page</a>
+        </div>
+      </div>
+
+      <div id="tab-overview" class="tab-pane">
+        <div>
+          <div class="section-title">Legend</div>
+          <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:var(--tr)"></span> Turkish (GSB / Alan Bşk.)</div>
+            <div class="legend-item"><span class="dot" style="background:var(--anzac)"></span> ANZAC (DVA)</div>
+            <div class="legend-item"><span class="dot" style="background:var(--shared)"></span> Shared Ridge (TR + NZ)</div>
+            <div class="legend-item"><span class="dot" style="background:var(--allied)"></span> UK / FR (CWGC)</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">Chronological Flow (April 24 → 25)</div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <script>
+    const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 18
+    });
+    const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenTopoMap (CC-BY-SA)',
+      maxZoom: 17
+    });
+    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 18
+    });
+
+    const map = L.map('map', {
+      center: [40.16, 26.27],
+      zoom: 11,
+      layers: [topo]
+    });
+
+    L.control.layers({
+      'Terrain / Topo': topo,
+      'Satellite': sat,
+      'Street Map': osm
+    }).addTo(map);
+
+    const colors = {
+      tr: '#e63946',
+      anzac: '#f4a261',
+      shared: '#a855f7',
+      allied: '#38bdf8',
+      staging: '#64748b'
+    };
+
+    const locations = [
+      {
+        id: 'abide',
+        name: 'Çanakkale Şehitler Abidesi (Martyrs’ Memorial)',
+        coords: [40.0508, 26.2192],
+        type: 'tr',
+        label: 'TR',
+        phase: 'apr24',
+        time: 'Apr 24 · ~09:30–11:00',
+        badge: 'Turkish Official',
+        summary: 'Main Turkish official Land Battles commemoration: wreath-laying, military parade, Mehteran, Quran recitation, SOLOTÜRK / Türk Yıldızları air show.'
+      },
+      {
+        id: 'french',
+        name: 'Morto Bay French National Cemetery',
+        coords: [40.05747, 26.21102],
+        type: 'allied',
+        label: 'FR',
+        phase: 'apr24',
+        time: 'Apr 24 · Afternoon',
+        badge: 'French',
+        summary: 'French commemoration honoring the French expeditionary corps that fought at Morto Bay and Seddülbahir.'
+      },
+      {
+        id: 'helles',
+        name: 'Cape Helles Memorial',
+        coords: [40.04545, 26.17927],
+        type: 'allied',
+        label: 'UK',
+        phase: 'apr24',
+        time: 'Apr 24 · Afternoon',
+        badge: 'Commonwealth',
+        summary: 'British, Irish & Commonwealth service at the southern tip where British/French forces landed on April 25, 1915.'
+      },
+      {
+        id: 'anzaccove',
+        name: 'Anzac Commemorative Site (North Beach)',
+        coords: [40.2369, 26.2775],
+        type: 'anzac',
+        label: 'AZ',
+        phase: 'apr25dawn',
+        time: 'Apr 24 22:30 → Apr 25 05:30',
+        badge: 'ANZAC Dawn',
+        summary: 'Gates open 22:30; pre-service docs 01:30; road cutoff 03:00; Dawn Service 05:30. Atatürk’s 1934 "Johnnies & Mehmets" letter is read in Turkish & English.'
+      },
+      {
+        id: 'kocadere',
+        name: 'Kocadere Kamp Alanı (57. Alay Start)',
+        coords: [40.2100, 26.3300],
+        type: 'tr',
+        label: '57',
+        phase: 'apr25dawn',
+        time: 'Apr 25 · ~05:30–06:30',
+        badge: 'Turkish Dawn',
+        summary: 'Starting point of the 57. Alay Vefa Yürüyüşü. Participants pray sabah namazı, eat broken wheat soup (kırık buğday çorbası), and march ~5.5 km uphill to Conkbayırı.'
+      },
+      {
+        id: 'reg57',
+        name: '57. Alay Şehitliği (57th Regiment Memorial)',
+        coords: [40.2390, 26.2915],
+        type: 'tr',
+        label: '57',
+        phase: 'apr25morning',
+        time: 'Along ridge route',
+        badge: 'Turkish Memorial',
+        summary: 'Monument to the legendary 57th Infantry Regiment along the Kabatepe–Conkbayırı ridgeline.'
+      },
+      {
+        id: 'conkbayiri',
+        name: 'Conkbayırı / Chunuk Bair (Shared Ridge)',
+        coords: [40.25197, 26.30850],
+        type: 'shared',
+        label: '★',
+        phase: 'apr25morning',
+        time: 'Apr 25 · 08:00 (TR) & 11:30 (NZ)',
+        badge: 'Shared Hilltop',
+        summary: '08:00–08:30: Turkish 57. Alay Flag Handover (Sancak Devir Teslim) at Atatürk Monument. 11:30: New Zealand National Service at Chunuk Bair Memorial steps away.'
+      },
+      {
+        id: 'lonepine',
+        name: 'Lone Pine Cemetery (Kanlısırt)',
+        coords: [40.23036, 26.28794],
+        type: 'anzac',
+        label: 'AU',
+        phase: 'apr25morning',
+        time: 'Apr 25 · 10:00 AM',
+        badge: 'Australian',
+        summary: 'Australian National Service (~3.5–4 km uphill walk from Anzac Cove). No vehicle access, no shade. Attendees must choose Lone Pine OR Chunuk Bair.'
+      },
+      {
+        id: 'eceabat',
+        name: 'Eceabat (Ferry & Staging Hub)',
+        coords: [40.1842, 26.3578],
+        type: 'staging',
+        label: 'F',
+        phase: 'all',
+        time: 'Staging Town (~20 km)',
+        badge: 'Logistics',
+        summary: 'Closest town on the Gallipoli peninsula with ferries across the Dardanelles to Çanakkale.'
+      },
+      {
+        id: 'carpark',
+        name: 'ANZAC Attendee Car Park (Car Drop-off)',
+        coords: [40.2050, 26.2710],
+        type: 'staging',
+        label: 'P',
+        phase: 'recommended',
+        time: 'Apr 24 Night (before 03:00 AM)',
+        badge: 'Car Stops Here',
+        summary: 'Park your rental/own car here outside the inner cordon. Free event shuttle buses take you toward North Beach (and bring you back down from Chunuk Bair after 12:30 PM).'
+      }
+    ];
+
+    const routes = [
+      {
+        name: 'Car Route: Eceabat ↔ Şehitler Abidesi ↔ Cape Helles → Car Park',
+        phase: 'recommended',
+        color: '#38bdf8',
+        dash: 'none',
+        points: [
+          [40.1842, 26.3578],
+          [40.0508, 26.2192],
+          [40.04545, 26.17927],
+          [40.1842, 26.3578],
+          [40.2050, 26.2710]
+        ]
+      },
+      {
+        name: '57. Alay Vefa Yürüyüşü (~5.5 km uphill)',
+        phase: 'apr25dawn',
+        color: '#e63946',
+        dash: '6, 6',
+        points: [
+          [40.2100, 26.3300],
+          [40.2280, 26.3180],
+          [40.2410, 26.3110],
+          [40.25197, 26.30850]
+        ]
+      },
+      {
+        name: 'ANZAC → Lone Pine Walk (~3.5–4 km uphill)',
+        phase: 'apr25morning',
+        color: '#f4a261',
+        dash: '6, 6',
+        points: [
+          [40.2369, 26.2775],
+          [40.2335, 26.2820],
+          [40.23036, 26.28794]
+        ]
+      },
+      {
+        name: 'Anzac Cove → Kocadere Walk (~5.5–6 km, Apr 25 2026 vlog route)',
+        phase: 'combo2',
+        color: '#10b981',
+        dash: '8, 5',
+        points: [
+          [40.2369, 26.2775],
+          [40.2140, 26.2720],
+          [40.1995, 26.2760],
+          [40.2035, 26.3040],
+          [40.2100, 26.3300]
+        ]
+      },
+      {
+        name: 'ANZAC → Chunuk Bair Direct Walk (~5.5–7 km uphill)',
+        phase: 'apr25morning',
+        color: '#a855f7',
+        dash: '4, 7',
+        points: [
+          [40.2369, 26.2775],
+          [40.2430, 26.2890],
+          [40.2480, 26.2990],
+          [40.25197, 26.30850]
+        ]
+      }
+    ];
+
+    const carFreeZone = L.polygon([
+      [40.262, 26.268],
+      [40.262, 26.320],
+      [40.220, 26.310],
+      [40.220, 26.268]
+    ], {
+      color: '#ef4444',
+      weight: 2,
+      dashArray: '5, 5',
+      fillColor: '#ef4444',
+      fillOpacity: 0.14
+    }).bindTooltip('Car-Forbidden Zone on Apr 25 (~03:00–14:00): Shuttle & Walk Only', { sticky: true });
+
+    const markerMap = {};
+    const routeLayers = [];
+
+    locations.forEach(loc => {
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="custom-pin" style="width:28px;height:28px;background:${colors[loc.type]}">${loc.label}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14]
+      });
+
+      const marker = L.marker(loc.coords, { icon }).addTo(map);
+      marker.bindPopup(`
+        <div style="max-width:250px">
+          <span class="popup-tag" style="background:${colors[loc.type]}33;color:#fff;border:1px solid ${colors[loc.type]}">${loc.badge}</span>
+          <div class="popup-title">${loc.name}</div>
+          <div class="popup-time">${loc.time}</div>
+          <div class="popup-body">${loc.summary}</div>
+        </div>
+      `);
+      markerMap[loc.id] = { marker, loc };
+    });
+
+    routes.forEach(r => {
+      const line = L.polyline(r.points, {
+        color: r.color,
+        weight: 3.5,
+        opacity: 0.9,
+        dashArray: r.dash
+      }).addTo(map);
+      line.bindTooltip(r.name, { sticky: true });
+      routeLayers.push({ line, route: r });
+    });
+
+    function renderTimeline(filter) {
+      const container = document.getElementById('timeline');
+      container.innerHTML = '';
+      locations
+        .filter(l => l.type !== 'staging' && (filter === 'all' || l.phase === filter))
+        .forEach(loc => {
+          const card = document.createElement('div');
+          card.className = `event-card ${loc.type}`;
+          card.innerHTML = `
+            <div class="event-meta">
+              <span>${loc.time}</span>
+              <span class="badge ${loc.type}">${loc.badge}</span>
+            </div>
+            <div class="event-title">${loc.name}</div>
+            <div class="event-desc">${loc.summary}</div>
+          `;
+          card.onclick = () => {
+            map.flyTo(loc.coords, 14, { duration: 0.8 });
+            markerMap[loc.id].marker.openPopup();
+          };
+          container.appendChild(card);
+        });
+    }
+
+    function setFilter(filter, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const visibleCoords = [];
+      Object.values(markerMap).forEach(({ marker, loc }) => {
+        const show = filter === 'all' || loc.phase === filter || loc.type === 'staging';
+        if (show) {
+          if (!map.hasLayer(marker)) marker.addTo(map);
+          if (loc.type !== 'staging') visibleCoords.push(loc.coords);
+        } else {
+          if (map.hasLayer(marker)) map.removeLayer(marker);
+        }
+      });
+
+      routeLayers.forEach(({ line, route }) => {
+        const show = filter === 'all' || route.phase === filter || (filter === 'apr25dawn' && route.phase === 'apr25dawn');
+        if (show) {
+          if (!map.hasLayer(line)) line.addTo(map);
+        } else {
+          if (map.hasLayer(line)) map.removeLayer(line);
+        }
+      });
+
+      if (visibleCoords.length > 0) {
+        map.fitBounds(L.latLngBounds(visibleCoords), { padding: [55, 55], maxZoom: 14 });
+      }
+      renderTimeline(filter);
+    }
+
+    function focusLoc(id) {
+      const item = markerMap[id];
+      if (!item) return;
+      if (!map.hasLayer(item.marker)) item.marker.addTo(map);
+      map.flyTo(item.loc.coords, 14, { duration: 0.8 });
+      item.marker.openPopup();
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${tab}`).classList.add('active');
+
+      const tabConfigs = {
+        recommended: {
+          ids: ['eceabat', 'abide', 'helles', 'carpark', 'anzaccove', 'conkbayiri'],
+          phases: ['recommended', 'apr25morning'],
+          showCarFree: true,
+          maxZoom: 12
+        },
+        dva: {
+          ids: ['eceabat', 'carpark', 'anzaccove', 'lonepine', 'conkbayiri'],
+          phases: ['apr25morning'],
+          showCarFree: true,
+          maxZoom: 13
+        },
+        turkish: {
+          ids: ['abide', 'kocadere', 'reg57', 'conkbayiri'],
+          phases: ['apr25dawn'],
+          showCarFree: false,
+          maxZoom: 13
+        },
+        ukfr: {
+          ids: ['helles', 'french', 'abide'],
+          phases: [],
+          showCarFree: false,
+          maxZoom: 14
+        },
+        combo1: {
+          ids: ['abide', 'helles', 'french', 'eceabat', 'anzaccove', 'lonepine'],
+          phases: ['apr25morning'],
+          showCarFree: true,
+          maxZoom: 12
+        },
+        combo2: {
+          ids: ['anzaccove', 'kocadere', 'conkbayiri'],
+          phases: ['apr25dawn', 'apr25morning', 'combo2'],
+          showCarFree: true,
+          maxZoom: 13
+        }
+      };
+
+      if (tab === 'overview') {
+        if (map.hasLayer(carFreeZone)) map.removeLayer(carFreeZone);
+        setFilter('all', document.querySelector('.filter-btn'));
+        return;
+      }
+
+      const cfg = tabConfigs[tab];
+      if (cfg.showCarFree) {
+        if (!map.hasLayer(carFreeZone)) carFreeZone.addTo(map);
+      } else {
+        if (map.hasLayer(carFreeZone)) map.removeLayer(carFreeZone);
+      }
+      const coords = [];
+      Object.values(markerMap).forEach(({ marker, loc }) => {
+        if (cfg.ids.includes(loc.id)) {
+          if (!map.hasLayer(marker)) marker.addTo(map);
+          coords.push(loc.coords);
+        } else {
+          if (map.hasLayer(marker)) map.removeLayer(marker);
+        }
+      });
+      routeLayers.forEach(({ line, route }) => {
+        if (cfg.phases.includes(route.phase)) {
+          if (!map.hasLayer(line)) line.addTo(map);
+        } else {
+          if (map.hasLayer(line)) map.removeLayer(line);
+        }
+      });
+      if (coords.length > 0) {
+        map.fitBounds(L.latLngBounds(coords), { padding: [55, 55], maxZoom: cfg.maxZoom });
+      }
+    }
+
+    renderTimeline('all');
+    switchTab('recommended', document.querySelector('.tab-btn'));
+  </script>
+</body>
+</html>
