@@ -9725,17 +9725,25 @@ renderNuggets();
 
 // Section 2: GTA IV Missions & Crime Archetypes vs 2006-2008 NYPD Reports
 const mc = MASTER.mission_crime_matches || [];
-document.getElementById("missionCrimeGrid").innerHTML = mc.map(m => `
+document.getElementById("missionCrimeGrid").innerHTML = mc.map(m => {
+  const gtaSlug = encodeURIComponent(m.place.split("→")[0].trim().split("/")[0].trim().replace(/ /g, "_"));
+  const wikiHref = `https://www.grandtheftwiki.com/${gtaSlug}`;
+  const nypdHref = `https://data.cityofnewyork.us/resource/qgea-i56i.json?%24select=ofns_desc,count(*)&%24where=addr_pct_cd%3D%27${m.precinct}%27%20AND%20cmplnt_fr_dt%20between%20%272006-01-01T00:00:00%27%20and%20%272008-12-31T23:59:59%27&%24group=ofns_desc&%24order=count%20DESC`;
+  return `
   <div class="nugget-card">
     <div class="ntitle">${m.place} <span style="color:var(--muted);font-size:11px;">(NYPD Pct ${m.precinct})</span></div>
     <div class="nsub">${m.archetype}</div>
     <div style="color:#cbd5e1;font-size:12px;margin-bottom:6px;"><b>Missions:</b> ${m.missions}</div>
-    <div style="background:#15171d;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:12px;">
+    <div style="background:#15171d;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:12px;margin-bottom:6px;">
       <div><b>2006–08 ${m.offense_1}:</b> <span style="color:var(--gold)">${m.count_1.toLocaleString()}</span></div>
       <div><b>2006–08 ${m.offense_2}:</b> <span style="color:var(--blue)">${m.count_2.toLocaleString()}</span></div>
     </div>
-  </div>
-`).join("");
+    <div style="font-size:11px;display:flex;gap:10px;">
+      <a href="${wikiHref}" target="_blank" style="color:var(--amber);text-decoration:none;">Wiki Source ↗</a>
+      <a href="${nypdHref}" target="_blank" style="color:var(--blue);text-decoration:none;">NYPD 2006–08 API ↗</a>
+    </div>
+  </div>`;
+}).join("");
 </script>
 </body>
 </html>
