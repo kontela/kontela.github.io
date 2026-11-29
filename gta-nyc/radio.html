@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GTA IV Complete Radio Tracklists (398 Tracks)</title>
+<style>
+  :root { --bg:#0c0d10; --card:#15171d; --border:#262a34; --text:#eceef2; --muted:#9aa0ad; --amber:#f59e0b; --gold:#fbbf24; --blue:#38bdf8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:24px; max-width:1100px; margin:0 auto; }
+  h1 { font-size:28px; color:var(--gold); margin-bottom:6px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:16px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; align-items:center; position:sticky; top:0; background:var(--bg); padding:10px 0; border-bottom:1px solid var(--border); z-index:10; }
+  input[type="search"] { flex:1; min-width:220px; background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-size:14px; }
+  button { background:var(--amber); color:#0c0d10; border:none; border-radius:8px; padding:9px 14px; font-weight:700; cursor:pointer; font-size:13px; }
+  .pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+  .pill { background:var(--card); color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:5px 11px; font-size:12px; cursor:pointer; font-weight:600; }
+  .pill.active { border-color:var(--amber); color:var(--text); background:rgba(245,158,11,0.14); }
+  .station { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .station h2 { font-size:18px; color:var(--gold); margin-bottom:4px; }
+  .station .meta { font-size:12px; color:var(--muted); margin-bottom:10px; }
+  .track { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 4px; border-bottom:1px dashed var(--border); font-size:14px; }
+  .track:last-child { border-bottom:none; }
+  .track label { display:flex; align-items:center; gap:8px; cursor:pointer; flex:1; }
+  .track a { color:var(--blue); text-decoration:none; font-size:12px; font-weight:600; white-space:nowrap; }
+  .player { background:linear-gradient(135deg,#181b24,#1f1912); border:1px solid var(--amber); border-radius:12px; padding:16px; margin-bottom:18px; }
+  .player h2 { font-size:16px; color:var(--gold); margin-bottom:10px; }
+  .player audio { width:100%; margin-bottom:10px; }
+  .pt-list { display:flex; flex-wrap:wrap; gap:8px; }
+  .pt-btn { background:var(--card); color:var(--text); border:1px solid var(--border); padding:6px 12px; border-radius:8px; font-size:13px; cursor:pointer; }
+  .pt-btn.playing { border-color:var(--amber); background:rgba(245,158,11,0.18); color:var(--gold); }
+</style>
+</head>
+<body>
+  <h1>GTA IV + DLCs — Complete Radio Tracklists</h1>
+  <p class="sub">398 tracks across 17 stations. Check your favorites and click "Copy Selected" to build your walking playlist.</p>
+  <div class="player" id="playerBox" style="display:none;">
+    <h2 id="nowPlaying">Offline Walking Mix</h2>
+    <audio id="audioEl" controls preload="metadata"></audio>
+    <div class="pt-list" id="ptList"></div>
+  </div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search artist, song, or station..." />
+    <button id="copyBtn">Copy Selected (0)</button>
+  </div>
+  <div class="pills" id="pills"></div>
+  <div id="list"></div>
+<script>
+const DATA = {
+  "total_stations": 17,
+  "total_tracks": 398,
+  "stations": [
+    {
+      "station": "Electro-Choc",
+      "dj": "",
+      "genre": "Electro house, post-punk (GTA IV)Fidget house, electro house, hip house (TBOGT)",
+      "track_count": 31,
+      "tracks": [
+        "Padded Cell - \"Signal Failure\" (2005)",
+        "Black Devil Disco Club - \"The Devil in Us (Dub)\" (2006)",
+        "One + One - \"No Pressure (Deadmau5 Remix)\" (2007)",
+        "Alex Gopher - \"Brain Leech\" (Bugged Mind remix) (2006)",
+        "K.I.M. - \"B.T.T.T.T.R.Y.\" (Bag Raiders remix) (2007)",
+        "Simian Mobile Disco - \"Tits and Acid\" (2006)",
+        "Nitzer Ebb - \"Let Your Body Learn\" (1986)",
+        "Kavinsky - \"Testarossa Autodrive (SebastiAn remix)\" (2007)",
+        "Chris Lake vs. Deadmau5 - \"I Thought Inside Out\" (original mix) (2007)",
+        "Boys Noize - \"& Down\" (2007)",
+        "Justice - \"Waters of Nazareth\" (2005)",
+        "Killing Joke - \"Turn to Red\" (1979)",
+        "Playgroup - \"Make It Happen\" (instrumental version) (2000)",
+        "Liquid Liquid – \"Optimo\" (1983)",
+        "Major Lazer (feat. Leftside & Supahype) - \"Jump Up\" (2009)",
+        "Daniel Haaksman (feat. MC Miltinho) - \"Kid Conga\" (2009)",
+        "Crookers (feat. Kardinal Offishall & Carla-Marie) - \"Put Your Hands on Me\" (a capella) (2009)",
+        "Boy 8-Bit - \"A City Under Siege\" (2009)",
+        "The Chemical Brothers - \"Nude Night\" (2003)",
+        "Crookers (feat. Solo) - \"Bad Men\" (2009)",
+        "Miike Snow - \"Animal (a capella)\" (2009)",
+        "Jahcoozi - \"Watching You\" (Oliver $ remix) (2009)",
+        "Crookers (feat. Nic Sarno) - \"Boxer\" (2009)",
+        "SonicC - \"Stickin\" (2009)",
+        "Black Noise - \"Knock You Out\" (Andy George remix) (2009)",
+        "Mixhell (feat. Jen Lasher & Oh Snap) - \"Boom Da\" (Crookers mix) (2009)",
+        "Crookers (feat. Kelis) - \"No Security\" (2009)",
+        "Italian: \"Hellmix live, di legendary mala suerte Crookers! Electro-Choc!\"",
+        "English: \"Hellmix live, of legendary bad luck Crookers! Electro-Choc!\"",
+        "SF-UR, a radio station in Grand Theft Auto: San Andreas that plays house music, though dating from the late eighties and early nineties.",
+        "{{amazon-iv-radio}}"
+      ]
+    },
+    {
+      "station": "Fusion FM",
+      "dj": "",
+      "genre": "Jazz fusion, jazz-funk, jazz-rock",
+      "track_count": 12,
+      "tracks": [
+        "David McCallum - \"The Edge\" (1967)",
+        "Gong - \"Heavy Tune\" (1978)",
+        "Roy Ayers - \"Funk in the Hole\" (2005)",
+        "David Axelrod - \"Holy Thursday\" (1968)",
+        "Grover Washington Jr - \"Knucklehead\" (1975)",
+        "Aleksander Maliszewski - \"Pokusa\"",
+        "Ryo Kawasaki - \"Raisins\" (1976)",
+        "Marc Moulin - \"Stomp\" (1974)",
+        "Billy Cobham - \"Stratus\" (1973)",
+        "Tom Scott & The L.A. Express - \"Sneakin' in the Back\" (1974)",
+        "Truth + Soul, a radio station in Grand Theft Auto: Chinatown Wars that plays jazz-funk.",
+        "{{amazon-iv-radio}}"
+      ]
+    },
+    {
+      "station": "International Funk 99",
+      "dj": "",
+      "genre": "Funk, afrobeat",
+      "track_count": 13,
+      "tracks": [
+        "Fela Kuti - \"Sorrow, Tears & Blood\" (1977)",
+        "Femi Kuti - \"Truth Don Die\" (1998)",
+        "Fela Kuti - \"Zombie\" (1977)",
+        "Lonnie Liston Smith - \"A Chance for Peace\" (1975)",
+        "War - \"Galaxy\" (1977)",
+        "The O'Jays - \"Give the People What They Want\" (1975)",
+        "Gil Scott-Heron - \"Home Is Where the Hatred Is\" (1971)",
+        "The Meters - \"Just Kissed My Baby\" (1974)",
+        "Mandrill - \"Livin' It Up\" (1975)",
+        "Manu Dibango - \"New Bell\" (1972)",
+        "Creative Source - \"Who Is He And What Is He To You\" (1974)",
+        "Hummingbird - \"You Can't Hide Love\" (1977)",
+        "{{amazon-iv-radio}}"
+      ]
+    },
+    {
+      "station": "Jazz Nation Radio 108.5",
+      "dj": "",
+      "genre": "Bebop, hard bop, big band, free jazz",
+      "track_count": 12,
+      "tracks": [
+        "Count Basie - \"April in Paris\" (1955)",
+        "Chet Baker - \"Let's Get Lost\" (1964)",
+        "John Coltrane - \"Giant Steps\" (1960)",
+        "Art Blakey and The Jazz Messengers - \"Moanin'\" (1958)",
+        "Miles Davis - \"Move\" (1958)",
+        "Charlie Parker - \"Night and Day\" (1957)",
+        "Roy Haynes - \"Snap Crackle\" (1962)",
+        "Sonny Rollins - \"St. Thomas\" (1956)",
+        "Dizzy Gillespie - \"Whisper Not (Big Band)\" (1957)",
+        "Duke Ellington - \"Take The 'A' Train\" (1941)",
+        "The \"american.gxt\" data file in The Lost and Damned lists a jazz standard, Billie Holiday - \"Fine and Mellow\" (1939), hinting that JNR was planned, but dropped, as one of the radio stations to be updated by downloadable content.",
+        "{{amazon-iv-radio}}"
+      ]
+    },
+    {
+      "station": "K109 The Studio",
+      "dj": "",
+      "genre": "Disco",
+      "track_count": 36,
+      "tracks": [
+        "Electrik Funk - \"On a Journey\" (1982)",
+        "Don Ray - \"Standing in the Rain\" (1978)",
+        "Cerrone - \"Supernature\" (1977)",
+        "Peter Brown - \"Burning Love Breakdown\" (1977)",
+        "Tamiko Jones - \"Can't Live Without Your Love\" (1979)",
+        "Gino Soccio - \"Dancer\" (1979)",
+        "Suzy Q - \"Get On Up and Do It Again\" (1981)",
+        "Rainbow Brown - \"Till You Surrender\" (1981)",
+        "Harry Thumann - \"Underwater\" (1979)",
+        "Skatt Brothers - \"Walk the Night\" (1980)",
+        "Change - \"A Lover's Holiday\" (1980)",
+        "Rufus (feat. Chaka Khan) - \"Any Love\" (1979)",
+        "The Fatback Band - \"(Are You Ready) Do the Bus Stop\" (1975)",
+        "A Taste of Honey - \"Boogie Oogie Oogie\" (1978)",
+        "The Trammps - \"Disco Inferno\" (1976)",
+        "Creme D'Cocoa - \"Doin' the Dog\" (1979)",
+        "Chic - \"Everybody Dance\" (1978)",
+        "Sister Sledge - \"He's the Greatest Dancer\" (1978)",
+        "Sylvester - \"I Need You\" (1980)",
+        "Patrick Cowley - \"Menergy\" (1981)",
+        "Stephanie Mills - \"Put Your Body in It\" (1979)",
+        "Dan Hartman - \"Relight My Fire\" (1979)",
+        "Peaches &amp; Herb - \"Shake Your Groove Thing\" (1978)",
+        "Rose Royce - \"Still in Love\" (1982)",
+        "Machine - \"There But For the Grace of God Go I\" (1979)",
+        "Candi Staton - \"Young Hearts Run Free\" (1976)",
+        "Alicia Bridges - \"I Love the Nightlife (Disco Round)\" (1978)",
+        "Chic - \"My Forbidden Lover\" (1979)",
+        "Gloria Gaynor - \"Never Can Say Goodbye\" (1974)",
+        "GQ - \"Disco Nights (Rock-Freak)\" (1978)",
+        "Hamilton Bohannon - \"Let's Start the Dance\" (1978)",
+        "Michael Zager Band - \"Let's All Chant\" (1977)",
+        "Peaches &amp; Herb - \"Funtime\" (1980)",
+        "The O'Jays - \"I Love Music\" (1975)",
+        "Vicki Sue Robinson - \"Turn the Beat Around\" (1976)",
+        "{{amazon-iv-radio}}"
+      ]
+    },
+    {
+      "station": "Liberty City Hardcore",
+      "dj": "",
+      "genre": "Harcore punk, crossover thrash, punk rock (GTA IV)Death metal, black metal, thrash metal (TLAD)",
+      "track_count": 23,
+      "tracks": [
+        "Murphy's Law - \"A Day in the Life\" (1986)",
+        "Maximum Penalty - \"All Your Boyz\" (2006)",
+        "Underdog - \"Back to Back\" (1989)",
+        "Leeway - \"Enforcer\" (1988)",
+        "Sick of It All - \"Injustice System\" (1989)",
+        "Cro-Mags - \"It's the Limit\" (1985)",
+        "Sheer Terror - \"Just Can't Hate Enough\" (1989)",
+        "Bad Brains - \"Right Brigade\" (1982)",
+        "Killing Time - \"Tell Tale\" (1989)",
+        "Agnostic Front - \"Victim in Pain\" (1984)",
+        "At the Gates - \"Slaughter of the Soul\" (1995)",
+        "Drive By Audio - \"Jailbait\" (2009)",
+        "Celtic Frost - \"Inner Sanctum\" (1987)",
+        "Entombed - \"Drowned\" (1990)",
+        "Sepultura - \"Dead Embryonic Cells\" (1991)",
+        "Soulfly - Blood Fire War Hate (2008) (Only the introduction was played for the station's feature ident.)",
+        "Deicide - \"Dead by Dawn\" (1990)",
+        "Cannibal Corpse - \"I Cum Blood\" (1992)",
+        "Bathory - \"Call from the Grave\" (1987)",
+        "Kreator - \"Awakening of the Gods\" (1986)",
+        "Terrorizer - \"Fear of Napalm\" (1989)",
+        "{{amazon-iv-radio}}",
+        "V-Rock, a radio station in Grand Theft Auto: Vice City which plays thrash metal, among other things."
+      ]
+    },
+    {
+      "station": "Liberty Rock Radio 97.8",
+      "dj": "",
+      "genre": "Hard rock, pop rock, blues rock (GTA IV)Hard rock, heavy metal (TLAD)",
+      "track_count": 63,
+      "tracks": [
+        "The Smashing Pumpkins - \"1979\" (1995)",
+        "Steve Marriott's Scrubbers - \"Cocaine\" (1996)",
+        "Hello - \"New York Groove\" (1975)",
+        "Godley &amp; Creme - \"Cry\" (1985)",
+        "The Sisters of Mercy - \"Dominion/Mother Russia\" (1988)",
+        "Stevie Nicks - \"Edge of Seventeen\" (1981)",
+        "Electric Light Orchestra - \"Evil Woman\" (1975)",
+        "David Bowie - \"Fascination\" (1975)",
+        "Q Lazzarus - \"Goodbye Horses\" (1988)",
+        "Black Sabbath - \"Heaven and Hell\" (1980)",
+        "Bob Seger &amp; The Silver Bullet Band - \"Her Strut\" (1980)",
+        "The Stooges - \"I Wanna Be Your Dog\" (1969)",
+        "Thin Lizzy - \"Jailbreak\" (1976)",
+        "Genesis - \"Mama\" (1983)",
+        "Queen - \"One Vision\" (1985)",
+        "The Black Crowes - \"Remedy\" (1992)",
+        "Joe Walsh - \"Rocky Mountain Way\" (1973)",
+        "The Who - \"The Seeker\" (1970)",
+        "Elton John - \"Street Kids\" (1975)",
+        "Heart - \"Straight On\" (1978)",
+        "ZZ Top - \"Thug\" (1983)",
+        "R.E.M. - \"Turn You Inside-Out\" (1988)",
+        "Nazareth - \"Hair of the Dog\" (1975)",
+        "Styx - \"Renegade\" (1978)",
+        "Rod Stewart - \"Every Picture Tells a Story\" (1971)",
+        "Lynyrd Skynyrd - \"Saturday Night Special\" (1975)",
+        "The James Gang - \"Funk #49\" (1970)",
+        "The Edgar Winter Group - \"Free Ride\" (1972)",
+        "Aerosmith - \"Lord of the Thighs\" (1974)",
+        "Deep Purple - \"Highway Star\" (1972)",
+        "AC/DC - \"Touch Too Much\" (1979)",
+        "Foghat - \"Drivin' Wheel\" (1976)",
+        "The Doors - \"Five to One\" (1968)",
+        "Alice Cooper - \"Go to Hell\" (1976)",
+        "Jefferson Starship - \"Jane\" (1979)",
+        "Iron Maiden - \"Run to the Hills\" (1982)",
+        "Mötley Crüe - \"Wild Side\" (1987)",
+        "Saxon - \"Wheels of Steel\" (1980)",
+        "The Doobie Brothers - \"China Grove\" (1973)",
+        "Bon Jovi - \"Wanted Dead or Alive\" (1986)",
+        "Steppenwolf - \"Ride with Me\" (1971)",
+        "Tubeway Army - \"Bombers\" (1978)",
+        "Nazareth - \"Changin' Times\" (1975)",
+        "Black Oak Arkansas - \"Hot and Nasty\" (1971)",
+        "Breakwater - \"Release the Beast\" (1980)",
+        "New York Dolls - \"Private World\" (1973)",
+        "The Doobie Brothers - \"Long Train Runnin'\" (1973)",
+        "Warren Zevon - \"Lawyers, Guns and Money\" (1978)",
+        "Python Lee Jackson feat. Rod Stewart - \"In a Broken Dream\" (1972)",
+        "Rare Earth - \"(I Know) I'm Losing You\" (1970)",
+        "Robin Trower - \"Day of the Eagle\" (1974)",
+        "Billy Squier - \"The Stroke\" (1981)",
+        "Ted Nugent - \"Hey Baby\" (1975)",
+        "The Cult - \"Born to Be Wild\" (1987)",
+        "Love and Rockets - \"Motorcycle\" (1989)",
+        "Motörhead - \"Ace of Spades\" (1980)",
+        "Iron Maiden - \"The Trooper\" (1983)",
+        "Mötley Crüe - \"Kickstart My Heart\" (1989)",
+        "Judas Priest - \"Breaking the Law\" (1980)",
+        "Lou Reed - \"Vicious\" (1972)",
+        "{{amazon-iv-radio}}",
+        "V-Rock, a radio station in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories which plays heavy metal and hard rock.",
+        "K-DST, Grand Theft Auto: San Andreas equivalent."
+      ]
+    },
+    {
+      "station": "Massive B Soundsystem 96.9",
+      "dj": "",
+      "genre": "Dancehall, ragga, dub",
+      "track_count": 17,
+      "tracks": [
+        "Burro Banton - \"Badder Den Dem\" (2007)",
+        "Choppa Chop - \"Set It Off\" (2007)",
+        "Mavado - \"Real McKoy with a Full Clip\" (2007)",
+        "Jabba - \"Raise It Up\" (2007)",
+        "Bunji Garlin - \"Brrrt\" (2006)",
+        "Richie Spice - \"Youth Dem Cold\" (2007)",
+        "Chuck Fenda - \"All About da Weed\" (2008)",
+        "Chezidek - \"Call Pon Dem\" (2006)",
+        "Mavado - \"Last Night\" (a-capella) (2007)",
+        "Spragga Benz - \"Da Order\" (2008)",
+        "Bounty Killer - \"Bullet Proof Skin\" (a-capella) (2007)",
+        "Shaggy - \"Church Heathen\" (2007)",
+        "Munga - \"No Fraid A\" (2008)",
+        "Buju Banton - \"Driver\" (2008)",
+        "{{amazon-iv-radio}}",
+        "K-JAH, a radio station in Grand Theft Auto III and Grand Theft Auto: San Andreas which plays dub.",
+        "K-JAH West, a radio station in Grand Theft Auto: San Andreas which plays dancehall and dub."
+      ]
+    },
+    {
+      "station": "Radio Broker",
+      "dj": "",
+      "genre": "Alternative rock, indie rock",
+      "track_count": 45,
+      "tracks": [
+        "The Boggs - \"Arm in Arm\" (Shy Child mix) (2008)",
+        "Cheeseburger - \"Cocaine\" (2005)",
+        "Get Shakes - \"Disneyland, Pt 1\" (2007)",
+        "LCD Soundsystem - \"Get Innocuous\" (2007)",
+        "The Prairie Cartel - \"Homicide\" (2008)",
+        "Juliette &amp; The Licks - \"Inside the Cage\" (David Gilmour Girls remix) (2008)",
+        "Unkle feat. The Duke Spirit - \"Mayday\" (2007)",
+        "The Rapture - \"No Sex for Ben\" (2008)",
+        "Tom Vek - \"One Horse Race\" (2005)",
+        "Teenager - \"Pony\" (2006)",
+        "Les Savy Fav - \"Raging in the Plague Age\" (2007)",
+        "White Light Parade - \"Riot in the City\" (2007)",
+        "Deluka - \"Sleep Is Impossible\" (2007)",
+        "The Black Keys - \"Strange Times\" (2008)",
+        "The Pistolas - \"Take It with a Kiss\" (2007)",
+        "Ralph Myerz - \"The Teacher\" (2006)",
+        "Greenskeepers - \"Vagabond\" (2008)",
+        "Whitey - \"Wrap It Up\" (2006)",
+        "!!! - \"Yadnus\" (Still Going to the Roadhouse mix) (2007)",
+        "Blonde Acid Cult - \"Shake It Loose\" (2007)",
+        "Kill Memory Crash - \"Hell on Wheels\" (2008)",
+        "Magic Dirt - \"Get Ready to Die\" (2009)",
+        "Brazilian Girls - \"Nouveau Americain\" (2008)",
+        "Freeland - \"Borderline\" (2009)",
+        "Kreeps - \"The Hunger (Blood in My Mouth)\" (2009)",
+        "Japanther - \"Radical Businessman\" (2008)",
+        "Foxylane - \"Command\" (2009)",
+        "Monotonix - \"Body Language\" (2008)",
+        "Game Rebellion - \"Dance Girl\" (GTA mix) (2009)",
+        "The Yelling - \"Blood on the Steps\" (2008)",
+        "The Jane Shermans - \"I Walk Alone\" (2009)",
+        "The Virgins - \"One Week of Danger\" (2008)",
+        "Celebration - \"Fly the Fly\" (Holy Fuck remix) (2007)",
+        "Blonde Acid Cult - \"Calypso\" (2009)",
+        "Free Blood - \"Quick and Painful\" (2007)",
+        "The Carps - \"Porgie & Bess (Big Booty Girls)\" (2008)",
+        "The Carps - \"Veronica Belmont\" (2008)",
+        "TK Webb & The Visions - \"Shame\" (2008)",
+        "Scissors for Lefty - \"Consumption Junction\" (2008)",
+        "The Soft Pack - \"Nightlife\" (2009)",
+        "Foxylane - \"Same Shirt\" (2007)",
+        "Kudu - \"Give Me Your Head\" (2009)",
+        "Tame Impala - \"Half-Full Glass of Wine\" (2008)",
+        "The Bronx - \"Knifeman\" (2008)",
+        "{{amazon-iv-radio}}"
+      ]
+    },
+    {
+      "station": "San Juan Sounds",
+      "dj": "",
+      "genre": "Reggaeton (GTA IV)Reggaeton, merengue (TBOGT)",
+      "track_count": 17,
+      "tracks": [
+        "Calle 13 - \"Atrévete-te-te\" (2006)",
+        "Daddy Yankee - \"Impacto\" (2007)",
+        "Hector El Father - \"Maldades\" (2006)",
+        "Voltio feat. Jowell & Randy - \"Pónmela\" (2007)",
+        "Don Omar - \"Salio El Sol\" (2006)",
+        "Wisin & Yandel - \"Sexy Movimiento\" (2007)",
+        "Tito el Bambino - \"Siente El Boom\" (remix) (2007)",
+        "Angel y Khriz - \"Ven Báilalo\" (2004)",
+        "Ivy Queen - \"Dime\" (2004)",
+        "Aventura - \"El Desprecio\" (2009)",
+        "Fulanito - \"Guallando\" (1997)",
+        "Tego Calderón (feat. Oscar D'León) - \"Llora, Llora\" (2006)",
+        "Wisin & Yandel (feat. DJ Nesty) - \"Me Estás Tentando\" (2008)",
+        "Angel y Khriz (feat. Gocho & John Eric) - \"Na De Na\" (2008)",
+        "Elvis Crespo - \"Suavemente\" (1998)",
+        "Don Omar - \"Virtual Diva\" (2009)",
+        "{{amazon-iv-radio}}"
+      ]
+    },
+    {
+      "station": "The Beat 102.7",
+      "dj": "",
+      "genre": "contemporary rap, hip hop, R&B",
+      "track_count": 35,
+      "tracks": [
+        "Styles P - \"What's the Problem\" (2008)",
+        "Uncle Murda - \"Anybody Can Get It\" (2008)",
+        "Qadir - \"Nickname\" (2008)",
+        "Busta Rhymes - \"Where's My Money\" (2008)",
+        "Maino - \"Getaway Driver\" (2008)",
+        "Red Cafe - \"Stick'm\" (2008)",
+        "Tru Life - \"Wet 'Em Up\" (2008)",
+        "Johnny Polygon - \"Price on Your Head\" (2008)",
+        "Swizz Beatz - \"Top Down\" (2007)",
+        "Nas - \"War Is Necessary\" (2008)",
+        "Kanye West feat. Dwele - \"Flashing Lights\" (2007)",
+        "Joell Ortiz feat. Jadakiss & Saigon - \"Hip Hop\" (remix) (2008)",
+        "Fat Joe feat. Lil Wayne - \"Crackhouse\" (2008)",
+        "Mobb Deep feat. Havoc & Prodigy from H.N.I.C. Part 2 Sessions - \"Dirty New Yorker D\" (2008)",
+        "Ghostface Killah feat. Kid Capri - \"We Celebrate\" (2007)",
+        "Styles P feat. Sheek Louch & Jadakiss - \"Blow Your Mind\" (remix) (2008)",
+        "Papoose - \"Stylin'\" (2008)",
+        "Busta Rhymes feat. Ron Browz - \"Arab Money\" (2008)",
+        "Busta Rhymes feat. Young Jeezy & Jadakiss - \"Conglomerate\" (2009)",
+        "Ron Browz - \"Jumping (Out the Window)\" (2008)",
+        "T.I. feat. Swizz Beatz - \"Swing Ya Rag\" (2008)",
+        "DJ Khaled feat Kanye West & T-Pain - \"Go Hard\" (2008)",
+        "Kardinal Offishall feat. Akon & Sean Paul - \"Dangerous (Remix)\" (2008)",
+        "John Legend feat. Andre 3000 - \"Green Light\" (2008)",
+        "Kanye West - \"Love Lockdown\" (2008)",
+        "B.o.B. - \"Auto Tune\" (2009)",
+        "Termanology - \"Here in Liberty City\" (2009)",
+        "Freeway - \"Carjack\" (2009)",
+        "Saigon - \"Spit\" (2009)",
+        "Consequence - \"I Hear Footsteps\" (2009)",
+        "Skyzoo - \"The Chase Is On\" (2009)",
+        "Talib Kweli - \"My Favorite Song\" (2009)",
+        "The station is a replication of Hot 97, an urban contemporary radio station in New York. The stations both play contemporary hip-hop and have mixshows by DJs Green Lantern, Mister Cee and Funkmaster Flex, one of the on-air DJ's on Hot 97, plus the stations both use Eric Edwards as their imaging voice.",
+        "The Beat's digits 102.7 are the same as the real life station Fresh !02.7 which plays fresh music in the New York tri-state area.",
+        "{{amazon-iv-radio}}"
+      ]
+    },
+    {
+      "station": "The Classics 104.1",
+      "dj": "",
+      "genre": "East Coast hip hop, golden age hip hop, new school hip hop",
+      "track_count": 16,
+      "tracks": [
+        "Group Home - \"Supa Star\" (1994)",
+        "Brand Nubian - \"All for One\" (1990)",
+        "Special Ed - \"I Got It Made\" (1989)",
+        "Jeru the Damaja - \"D. Original\" (1994)",
+        "Marley Marl feat. Craig G - \"Droppin' Science\" (1988)",
+        "MC Lyte - \"Cha Cha Cha\" (1989)",
+        "Audio 2 - \"Top Billin'\" (1987)",
+        "Stetsasonic - \"Go Stetsa\" (1986)",
+        "T La Rock & Jazzy Jay - \"It's Yours\" (1984)",
+        "Gang Starr - \"Who's Gonna Take the Weight?\" (1990)",
+        "Main Source feat. Nas, Joe Fatal & Akinyele - \"Live at the Barbeque\" (1991)",
+        "M.O.P. - \"Downtown Swinga\" (1996)",
+        "M.O.P. - \"How About Some Hardcore\" (1993)",
+        "Run-DMC - \"Sucker MC's\" (1983)",
+        "Fat Joe - \"Shit Is Real\" (1993)",
+        "{{amazon-iv-radio}}"
+      ]
+    },
+    {
+      "station": "The Journey",
+      "dj": "",
+      "genre": "New Age, chill-out, minimalism",
+      "track_count": 11,
+      "tracks": [
+        "Global Communication - \"5:23 (Maiden Voyage)\" (1994)",
+        "Terry Riley - \"A Rainbow in Curved Air\" (1967)",
+        "Steve Roach - \"Arrival\" (1986)",
+        "Michael Shrieve - \"Communique 'Approach Spiral'\" (1984)",
+        "Jean Michel Jarre - \"Oxygène, Pt 4\" (1976)",
+        "Philip Glass - \"Pruit Igoe\" (1983)",
+        "Tangerine Dream - \"Remote Viewing\" (1981)",
+        "Aphex Twin - \"Z Twig\" (1994)",
+        "Ray Lynch - \"The Oh of Pleasure\" (1984)",
+        "A Macintosh computer was used to produce the voice of the computer DJ of \"The Journey\"; which is evidenced as the \"Vicki\" voice from Apple's PlainTalk speech software can be heard as the voice of the computerized DJ. It is the first time text-to-speech software was used in the Grand Theft Auto series.",
+        "{{amazon-iv-radio}}"
+      ]
+    },
+    {
+      "station": "The Vibe 98.8",
+      "dj": "",
+      "genre": "Contemporary R&B, Soul",
+      "track_count": 19,
+      "tracks": [
+        "Ne-Yo - \"Because of You\" (2007)",
+        "R. Kelly - \"Bump n' Grind\" (1993)",
+        "Mtume - \"C.O.D. (I'll Deliver)\" (1984)",
+        "Alexander O'Neal - \"Criticize\" (1987)",
+        "RAMP - \"Daylight\" (1977)",
+        "The Isley Brothers - \"Footsteps in the Dark\" (1977)",
+        "Jodeci - \"Freek'n You\" (1995)",
+        "Lloyd - \"Get It Shawty\" (2007)",
+        "Jill Scott - \"Golden\" (2004)",
+        "Loose Ends - \"Hangin' on a String (Contemplating)\" (1985)",
+        "Freddie Jackson - \"Have You Ever Loved Somebody\" (1986)",
+        "Dru Hill - \"In My Bed\" (So So Def remix) (1996)",
+        "Marvin Gaye - \"Inner City Blues (Make Me Wanna Holler)\" (1971)",
+        "Minnie Riperton - \"Inside My Love\" (1975)",
+        "Barry White - \"It's Only Love Doing its Thing\" (1978)",
+        "C.J. - \"I Want You\" (2008)",
+        "The SOS Band - \"Just Be Good to Me\" (1983)",
+        "Ginuwine - \"Pony\" (1996)",
+        "Raheem DeVaughn - \"You\" (2005)"
+      ]
+    },
+    {
+      "station": "Tuff Gong Radio",
+      "dj": "",
+      "genre": "Reggae, dub",
+      "track_count": 12,
+      "tracks": [
+        "Stephen Marley - \"Chase Dem\" (2005)",
+        "Bob Marley and the Wailers - \"Concrete Jungle\" (The Unreleased Original Jamaican Version) (1973)",
+        "Bob Marley and the Wailers - \"Pimper's Paradise\" (1980)",
+        "Bob Marley and the Wailers - \"Rat Race\" (1975)",
+        "Bob Marley and the Wailers - \"Rebel Music (3 O'Clock Roadblock)\" (1978)",
+        "Bob Marley and the Wailers - \"Satisfy My Soul\" (1978)",
+        "Bob Marley and the Wailers - \"So Much Trouble In The World\" (1979)",
+        "Damian Marley - \"Stand Up Jamrock\" (2005)",
+        "Bob Marley and the Wailers - \"Wake Up and Live\" (Parts 1 & 2) (1979)",
+        "{{amazon-iv-radio}}",
+        "K-JAH, a radio station in Grand Theft Auto III and Grand Theft Auto: Liberty City Stories that plays reggae and dub.",
+        "K-JAH West, a radio station in Grand Theft Auto: San Andreas that plays reggae and dub."
+      ]
+    },
+    {
+      "station": "Vladivostok FM",
+      "dj": "",
+      "genre": "Eastern European (GTA IV)Dance house, eurodance, nu-disco (TBOGT)",
+      "track_count": 31,
+      "tracks": [
+        "Ruslana - \"Wild Dances\" (Ukranian FM Version) (2004)",
+        "Kino - \"Группа крови\" [Gruppa Krovi] (1988)",
+        "Marakesh - \"Ждать\" [Zhdat] (2006)",
+        "Zveri - \"Квартира\" [Kvartira] (2006)",
+        "Seryoga - \"King Ring\" (2005)",
+        "Seryoga - \"Liberty City: The Invasion\" [Вторжение] (2008)",
+        "Splean - \"Линия жизни\" [Liniya Zhizni] (1994)",
+        "Basta - \"Мама\" [Mama] (1997)",
+        "Leningrad - \"Никого не жалко\" [Nikogo ne Zhalko] (1999)",
+        "Ranetki Girls - \"О тебе\" [O Tebe] (2006)",
+        "Dolphin - \"РЭП\" [RAP] (2008)",
+        "Glukoza - \"Швайне\" [Schweine] (2005)",
+        "Oleg Kvasha - \"Зеленоглазое такси\" [Zelenoglazoe Taksi] (Global Deejays club remix) (2007)",
+        "David Morales feat. Lea-Lorien - \"How Would U Feel\" (2004)",
+        "Steve Mac - \"Lovin' You More\" (Freemasons Vocal Club Mix) (2005)",
+        "Sucker DJs - \"Salvation\" (eSQUIRE Mix) (2008)",
+        "Stonebridge (feat. Therese) - \"Put 'Em High\" (JJ's Club Mix) (2004)",
+        "Marly - \"You Never Know\" (Morjac Extended Mix) (2004)",
+        "Shape: UK - \"Lola's Theme\" (2003)",
+        "Freemasons feat. Amanda Wilson - \"Love on My Mind\" (2005)",
+        "Soulsearcher - \"Can't Get Enough\" (1998)",
+        "Michael Gray - \"The Weekend\" (2004)",
+        "Jonathan Peters feat. Maya Azucena - \"Music\" (2005)",
+        "J Majik & Wickaman - \"Crazy World\" (Fonzerelli Mix) (2008)",
+        "Booty Luv - \"Boogie 2Nite\" (Seamus Haji Big Love Mix) (2006)",
+        "Hook n Sling - \"The Best Thing\" (2008)",
+        "Eric Prydz - \"Pjanoo\" (Club Mix) (2008)",
+        "David Guetta feat. Kelly Rowland - \"When Love Takes Over\" (2009)",
+        "DJ Paul mispronounces Guetta's name when he says \"Straight out of France this is David Gu-wetta\".",
+        "Electro-Choc, another radio station in GTA IV and Episodes from Liberty City that plays electronic dance music.",
+        "SF-UR, a radio station in Grand Theft Auto: San Andreas that plays house music."
+      ]
+    },
+    {
+      "station": "WKTT Radio",
+      "dj": "",
+      "genre": "",
+      "track_count": 5,
+      "tracks": [
+        "Just or Unjust - a radio courtroom drama hosted by Judge Grady, parodying Eye for an Eye.",
+        "The Richard Bastion Show - A right wing talk radio show--or rather, a parody thereof. Hosted by Richard Bastion (played by Jason Sudeikis). Bastion takes calls from listeners and responds to their opinions while exposing his own viewpoints. He is a parody of Rush Limbaugh, right down to the prescription drug addiction. Fans of the show are called \"Bastion's Buddies\".",
+        "Fizz! - A parody of entertainment news shows such as Entertainment Tonight. Between pieces of celebrity gossip related to the fictional TV shows and characters in the GTA IV world are interviews with comedians Ricky Gervais and Katt Williams.",
+        "The Martin Serious Show - Introduced in The Lost and Damned episode pack, it is a parody of shock jock style radio shows, such as The Howard Stern Show. The show features Smithy the Stunt Boy, a cast member who kisses up to Martin by performing dangerous stunts such as burning off his pubic hair with a blowtorch and having a M80 put up his rear-end, Lisa Lynn, a token black transvestite who is a target of Martin's racial and sexual humor, possibly a parody of Robin Quivers, and Mark the station manager, who tries to keep Martin's raunchy humor at bay and serves as the straight man on the show.",
+        "Conspire - A conspiracy theory show, originally introduced in The Ballad of Gay Tony and made available in the Episodes from Liberty City editions of The Lost and Damned and The Ballad of Gay Tony. Hosted by John Smith, the show follows a standard format similar to Area 53, but also includes an interview with conspiracy writer Abigail Grayson."
+      ]
+    }
+  ]
+};
+const LOCAL_AUDIO = [{"label": "Jill Scott Golden", "src": "audio/jill_scott_golden.mp3"}, {"label": "Lloyd Get It Shawty", "src": "audio/lloyd_get_it_shawty.mp3"}, {"label": "Stevie Nicks Edge Of Seventeen", "src": "audio/stevie_nicks_edge_of_seventeen.mp3"}];
+let activeStation = "ALL";
+const selected = new Set();
+
+if (LOCAL_AUDIO.length) {
+  document.getElementById("playerBox").style.display = "block";
+  const audioEl = document.getElementById("audioEl");
+  const ptList = document.getElementById("ptList");
+  let curIdx = 0;
+  function loadTrack(idx, autoPlay) {
+    curIdx = (idx + LOCAL_AUDIO.length) % LOCAL_AUDIO.length;
+    const t = LOCAL_AUDIO[curIdx];
+    audioEl.src = t.src;
+    document.getElementById("nowPlaying").textContent = "Offline Mix: " + t.label;
+    document.querySelectorAll(".pt-btn").forEach((b, i) => b.classList.toggle("playing", i === curIdx));
+    if (autoPlay) audioEl.play();
+  }
+  LOCAL_AUDIO.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.className = "pt-btn";
+    b.textContent = (i + 1) + ". " + t.label;
+    b.onclick = () => loadTrack(i, true);
+    ptList.appendChild(b);
+  });
+  audioEl.addEventListener("ended", () => loadTrack(curIdx + 1, true));
+  loadTrack(0, false);
+}
+
+const pills = document.getElementById("pills");
+["ALL", ...DATA.stations.map(s => s.station)].forEach(name => {
+  const b = document.createElement("button");
+  b.className = "pill" + (name === "ALL" ? " active" : "");
+  b.textContent = name;
+  b.onclick = () => {
+    activeStation = name;
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    b.classList.add("active");
+    render();
+  };
+  pills.appendChild(b);
+});
+
+function updateCopyBtn() {
+  document.getElementById("copyBtn").textContent = `Copy Selected (${selected.size})`;
+}
+document.getElementById("copyBtn").onclick = () => {
+  const txt = [...selected].join("\n");
+  navigator.clipboard.writeText(txt).then(() => alert(`Copied ${selected.size} tracks!`));
+};
+document.getElementById("q").oninput = render;
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  DATA.stations.forEach(s => {
+    if (activeStation !== "ALL" && s.station !== activeStation) return;
+    const tracks = s.tracks.filter(t => !q || t.toLowerCase().includes(q) || s.station.toLowerCase().includes(q));
+    if (!tracks.length) return;
+    const card = document.createElement("div");
+    card.className = "station";
+    const meta = [s.genre, s.dj ? "DJ: " + s.dj : "", tracks.length + " tracks"].filter(Boolean).join(" · ");
+    card.innerHTML = `<h2>${s.station}</h2><div class="meta">${meta}</div>`;
+    tracks.forEach(t => {
+      const row = document.createElement("div");
+      row.className = "track";
+      const yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent(t);
+      const chk = selected.has(t) ? "checked" : "";
+      row.innerHTML = `<label><input type="checkbox" ${chk} /> <span>${t}</span></label><a href="${yt}" target="_blank">YouTube ↗</a>`;
+      row.querySelector("input").onchange = e => {
+        if (e.target.checked) selected.add(t); else selected.delete(t);
+        updateCopyBtn();
+      };
+      card.appendChild(row);
+    });
+    list.appendChild(card);
+  });
+}
+render();
+</script>
+</body>
+</html>
