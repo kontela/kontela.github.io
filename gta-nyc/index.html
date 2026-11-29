@@ -211,7 +211,14 @@
   </div>
   <div class="map-grid">
     <div id="map"></div>
-    <div class="sidebar" id="sidebar"></div>
+    <div class="sidebar">
+      <div style="display:flex;gap:6px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:2;">
+        <button class="pill active" id="sideTabLocs" style="flex:1;">Locations</button>
+        <button class="pill" id="sideTabNuggets" style="flex:1;">Nuggets</button>
+      </div>
+      <div id="sidebar"></div>
+      <div id="sidebarNuggets" style="display:none;"></div>
+    </div>
   </div>
 </section>
 
@@ -624,7 +631,15 @@ const MASTER = {
         "Heckscher Building (now the Crown Building)",
         "AT&T Corporate Headquarters Building (later Sony Plaza, now 550 Madison Avenue)",
         "Sidewalk Clock, 522 Fifth Avenue"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Middle Park",
@@ -752,7 +767,15 @@ const MASTER = {
       "lpc_landmark_examples": [
         "Metropolitan Museum of Art",
         "The Arsenal"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Rotterdam Tower",
@@ -886,7 +909,15 @@ const MASTER = {
         "55 West 28th Street Building, Tin Pan Alley",
         "53 West 28th Street Building, Tin Pan Alley",
         "51 West 28th Street Building, Tin Pan Alley"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Zirconium Building",
@@ -1019,7 +1050,15 @@ const MASTER = {
         "Historic Street Lampposts (056)",
         "Historic Street Lampposts (082)",
         "Historic Street Lampposts (054)"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "GetaLife Building",
@@ -1150,7 +1189,15 @@ const MASTER = {
         "Historic Street Lampposts (056)",
         "Historic Street Lampposts (082)",
         "Historic Street Lampposts (054)"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Grand Easton Terminal",
@@ -1283,7 +1330,15 @@ const MASTER = {
         "Historic Street Lampposts (056)",
         "Historic Street Lampposts (082)",
         "Historic Street Lampposts (054)"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "The Exchange",
@@ -1414,7 +1469,15 @@ const MASTER = {
         "Historic Street Lampposts (015)",
         "Historic Street Lampposts (013)",
         "Historic Street Lampposts (012)"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "City Hall",
@@ -1545,7 +1608,15 @@ const MASTER = {
         "Historic Street Lampposts (091)",
         "(Former) Firehouse, Engine Company 29",
         "315 Broadway Building"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Chinatown",
@@ -1676,7 +1747,19 @@ const MASTER = {
         "Citizens Savings Bank",
         "Edward Ridley & Sons Department Store Buildings",
         "Loew's Canal Street Theatre"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Pawn Star",
+          "based_on": "the real-life pawn shop \"NY Pawnbrokers, INC\" located on 177 Rivington street, in the Lowe"
+        },
+        {
+          "name": "S&M Auto Sales",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Little Italy",
@@ -1807,7 +1890,15 @@ const MASTER = {
         "Saint Patrick's Chancery Office",
         "Saint Patrick's Old Cathedral",
         "Young Men's Institute Building"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Lower Easton",
@@ -1940,7 +2031,15 @@ const MASTER = {
         "Bowery Mission",
         "Historic Street Lampposts (084)",
         "Neighborhood Playhouse"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Suffolk",
@@ -2071,7 +2170,15 @@ const MASTER = {
         "Saint Patrick's Chancery Office",
         "Saint Patrick's Old Cathedral",
         "Young Men's Institute Building"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Castle Garden City",
@@ -2202,7 +2309,15 @@ const MASTER = {
         "Historic Street Lampposts (015)",
         "Historic Street Lampposts (013)",
         "Historic Street Lampposts (012)"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Castle Gardens",
@@ -2333,7 +2448,15 @@ const MASTER = {
         "Commanding Officer's Quarters",
         "Post Hospital",
         "Fort Jay"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "The Triangle",
@@ -2464,7 +2587,15 @@ const MASTER = {
         "55 West 28th Street Building, Tin Pan Alley",
         "53 West 28th Street Building, Tin Pan Alley",
         "51 West 28th Street Building, Tin Pan Alley"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Westminster",
@@ -2595,7 +2726,15 @@ const MASTER = {
         "The Caffe Cino",
         "Historic Street Lampposts (045)",
         "Historic Street Lampposts (092)"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "The Meat Quarter",
@@ -2726,7 +2865,15 @@ const MASTER = {
         "The Caffe Cino",
         "Historic Street Lampposts (045)",
         "Historic Street Lampposts (092)"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Purgatory",
@@ -2857,7 +3004,15 @@ const MASTER = {
         "McGraw-Hill Building",
         "Actors Studio",
         "Hearst Magazine Building"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Lancet",
@@ -2991,7 +3146,15 @@ const MASTER = {
         "Public Baths",
         "Bowery Savings Bank Building",
         "Allerton 39th Street House"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Civilization Committee",
@@ -3121,7 +3284,15 @@ const MASTER = {
       },
       "gta_image": null,
       "nyc_image": "img/civilization_committee_nyc.jpg",
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Easton",
@@ -3252,7 +3423,15 @@ const MASTER = {
         "55 West 28th Street Building, Tin Pan Alley",
         "53 West 28th Street Building, Tin Pan Alley",
         "51 West 28th Street Building, Tin Pan Alley"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Hatton Gardens",
@@ -3383,7 +3562,15 @@ const MASTER = {
         "Historic Street Lampposts (056)",
         "Historic Street Lampposts (082)",
         "Historic Street Lampposts (054)"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Lancaster",
@@ -3514,7 +3701,15 @@ const MASTER = {
         "City and Suburban Homes Company, Avenue A (York Avenue) Estate",
         "Amendment to City & Suburban Homes Company, First Avenue Estate: 429 East 64th Street and 430 East 65th Street",
         "City and Suburban Homes Company, First Avenue Estate"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Middle Park East",
@@ -3642,7 +3837,15 @@ const MASTER = {
       "lpc_landmark_examples": [
         "Metropolitan Museum of Art",
         "The Arsenal"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Middle Park West",
@@ -3773,7 +3976,15 @@ const MASTER = {
         "Isaac L. and Julia B. Rice Mansion",
         "Charles A. Vissani House",
         "Pomander Walk"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "North Holland",
@@ -3904,7 +4115,15 @@ const MASTER = {
         "Historic Street Lampposts (068)",
         "Historic Street Lampposts (066)",
         "Historic Street Lampposts (067)"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "East Holland",
@@ -4036,7 +4255,15 @@ const MASTER = {
         "Saint Paul Roman Catholic Church",
         "Thomas Jefferson Play Center",
         "Church of All Saints Complex"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Northwood",
@@ -4167,7 +4394,15 @@ const MASTER = {
         "United Palace (Formerly Loew's 175th Street Theatre)",
         "Jeffrey's Hook Lighthouse",
         "Fort Washington Presbyterian Church"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Hsin Jaoming's Penthouse",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Integrity 2.0 / WKTT / Liberty Rock / The Beat 102.7",
+      "creator_nugget": "Houser spent 2005 wandering Manhattan with cops & reporters; artists spent heavily on memory cards so every street had its own texture."
     },
     {
       "gta_name": "Happiness Island",
@@ -4294,7 +4529,10 @@ const MASTER = {
         "Commanding Officer's Quarters",
         "Post Hospital",
         "Fort Jay"
-      ]
+      ],
+      "local_businesses": [],
+      "radio_match": "Liberty City Radio",
+      "creator_nugget": ""
     },
     {
       "gta_name": "Hove Beach",
@@ -4419,7 +4657,19 @@ const MASTER = {
       },
       "gta_image": "img/hove_beach_gta.png",
       "nyc_image": "img/hove_beach_nyc.jpg",
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [
+        {
+          "name": "Skin Care & Nails",
+          "based_on": "a real-life nail salon with {{URL|https://maps"
+        },
+        {
+          "name": "Express Car Service",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC."
     },
     {
       "gta_name": "Firefly Island",
@@ -4550,7 +4800,20 @@ const MASTER = {
         "Wonder Wheel",
         "Child's Restaurant Building",
         "Coney Island Theater Building"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Island Grocery",
+          "based_on": "a beer/lotto store with the {{URL|https://maps"
+        },
+        {
+          "name": "Law Offices",
+          "based_on": "a defunct law firm of the same name formerly located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC.",
+      "fdny_radio_clip": "FDNY Brooklyn Box 1612: 1230 St Marks Ave off Rochester Ave, 3rd Alarm"
     },
     {
       "gta_name": "Firefly Projects",
@@ -4678,7 +4941,20 @@ const MASTER = {
       "lpc_landmark_examples": [
         "Brooklyn Public Library, Stone Avenue Branch",
         "Betsy Head Play Center"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Island Grocery",
+          "based_on": "a beer/lotto store with the {{URL|https://maps"
+        },
+        {
+          "name": "Law Offices",
+          "based_on": "a defunct law firm of the same name formerly located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC.",
+      "fdny_radio_clip": "FDNY Brooklyn Box 1612: 1230 St Marks Ave off Rochester Ave, 3rd Alarm"
     },
     {
       "gta_name": "BOABO",
@@ -4813,7 +5089,19 @@ const MASTER = {
         "Harriet and Thomas Truesdell House",
         "Offerman Building",
         "Thomson Meter Company Building"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Island Grocery",
+          "based_on": "a beer/lotto store with the {{URL|https://maps"
+        },
+        {
+          "name": "Law Offices",
+          "based_on": "a defunct law firm of the same name formerly located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC."
     },
     {
       "gta_name": "Downtown (Broker)",
@@ -4944,7 +5232,19 @@ const MASTER = {
         "Harriet and Thomas Truesdell House",
         "Offerman Building",
         "Thomson Meter Company Building"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Island Grocery",
+          "based_on": "a beer/lotto store with the {{URL|https://maps"
+        },
+        {
+          "name": "Law Offices",
+          "based_on": "a defunct law firm of the same name formerly located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC."
     },
     {
       "gta_name": "Outlook Park",
@@ -5075,7 +5375,20 @@ const MASTER = {
         "Laboratory Administration Building, Brooklyn Botanic Garden",
         "Edwin Clarke and Grace Hill Litchfield House, Grace Hill",
         "Croquet Shelter"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Island Grocery",
+          "based_on": "a beer/lotto store with the {{URL|https://maps"
+        },
+        {
+          "name": "Law Offices",
+          "based_on": "a defunct law firm of the same name formerly located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC.",
+      "fdny_radio_clip": "FDNY Brooklyn Box 1612: 1230 St Marks Ave off Rochester Ave, 3rd Alarm"
     },
     {
       "gta_name": "South Slopes",
@@ -5206,7 +5519,15 @@ const MASTER = {
         "Brooklyn Public Library, Park Slope Branch",
         "Public Bath No. 7",
         "Public School 39"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "South Slopes Drug Factory",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC."
     },
     {
       "gta_name": "Schottler",
@@ -5336,7 +5657,16 @@ const MASTER = {
         "Erasmus Hall Academy",
         "Erasmus Hall High School",
         "Flatbush Town Hall"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Mr. Wong's Laundrette (HD Universe)",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC.",
+      "fdny_radio_clip": "FDNY Brooklyn Box 3735: 2547 Bedford Ave (Ave D to Clarendon Rd), 10-75 All Hands"
     },
     {
       "gta_name": "Beechwood City",
@@ -5463,7 +5793,16 @@ const MASTER = {
       "nyc_image": "img/beechwood_city_nyc.jpg",
       "lpc_landmark_examples": [
         "Pieter Claesen Wyckoff House"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Circuit And See",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC.",
+      "fdny_radio_clip": "FDNY Brooklyn Box 3735: 2547 Bedford Ave (Ave D to Clarendon Rd), 10-75 All Hands"
     },
     {
       "gta_name": "East Hook",
@@ -5594,7 +5933,19 @@ const MASTER = {
         "Gowanus Canal Flushing Tunnel Pumping Station and Gate House",
         "Montauk Paint Manufacturing Company Building",
         "Somers Brothers Tinware Factory (later American Can Company)"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Island Grocery",
+          "based_on": "a beer/lotto store with the {{URL|https://maps"
+        },
+        {
+          "name": "Law Offices",
+          "based_on": "a defunct law firm of the same name formerly located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC."
     },
     {
       "gta_name": "Rotterdam Hill",
@@ -5725,7 +6076,19 @@ const MASTER = {
         "Pratt Institute: Main Building Complex",
         "Saint Mary's Episcopal Church",
         "4th Police Precinct Station House"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "Island Grocery",
+          "based_on": "a beer/lotto store with the {{URL|https://maps"
+        },
+        {
+          "name": "Law Offices",
+          "based_on": "a defunct law firm of the same name formerly located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC."
     },
     {
       "gta_name": "Broker Bridge",
@@ -5761,7 +6124,19 @@ const MASTER = {
       },
       "gta_image": "img/broker_bridge_gta.jpg",
       "nyc_image": "img/broker_bridge_nyc.jpg",
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [
+        {
+          "name": "Island Grocery",
+          "based_on": "a beer/lotto store with the {{URL|https://maps"
+        },
+        {
+          "name": "Law Offices",
+          "based_on": "a defunct law firm of the same name formerly located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC."
     },
     {
       "gta_name": "Algonquin Bridge",
@@ -5795,7 +6170,19 @@ const MASTER = {
       },
       "gta_image": "img/algonquin_bridge_gta.jpg",
       "nyc_image": "img/algonquin_bridge_nyc.jpg",
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [
+        {
+          "name": "Island Grocery",
+          "based_on": "a beer/lotto store with the {{URL|https://maps"
+        },
+        {
+          "name": "Law Offices",
+          "based_on": "a defunct law firm of the same name formerly located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Vladivostok FM (Hove Beach) / Massive B (Schottler) / Radio Broker (DUMBO)",
+      "creator_nugget": "Dan Houser modeled Niko's arrival in Hove Beach/Broker on Brighton Beach & immigrant transplant life in NYC."
     },
     {
       "gta_name": "Steinway",
@@ -5922,7 +6309,10 @@ const MASTER = {
       "nyc_image": "img/steinway_nyc.jpg",
       "lpc_landmark_examples": [
         "Famous Players-Lasky Studio"
-      ]
+      ],
+      "local_businesses": [],
+      "radio_match": "Massive B / Liberty Rock / San Juan Sounds",
+      "creator_nugget": "Rockstar's NYC artist reference trip captured Queens' elevated trains, parks & airports in high definition."
     },
     {
       "gta_name": "Meadows Park",
@@ -6049,7 +6439,10 @@ const MASTER = {
       "nyc_image": "img/meadows_park_nyc.jpg",
       "lpc_landmark_examples": [
         "Unisphere and Surrounding Reflecting Pool"
-      ]
+      ],
+      "local_businesses": [],
+      "radio_match": "Massive B / Liberty Rock / San Juan Sounds",
+      "creator_nugget": "Rockstar's NYC artist reference trip captured Queens' elevated trains, parks & airports in high definition."
     },
     {
       "gta_name": "Meadow Hills",
@@ -6177,7 +6570,10 @@ const MASTER = {
       "lpc_landmark_examples": [
         "Ridgewood Savings Bank, Forest Hills Branch",
         "Firehouse, Engine Company 305 and Hook & Ladder 151"
-      ]
+      ],
+      "local_businesses": [],
+      "radio_match": "Massive B / Liberty Rock / San Juan Sounds",
+      "creator_nugget": "Rockstar's NYC artist reference trip captured Queens' elevated trains, parks & airports in high definition."
     },
     {
       "gta_name": "Cerveza Heights",
@@ -6302,7 +6698,10 @@ const MASTER = {
       },
       "gta_image": "img/cerveza_heights_gta.png",
       "nyc_image": "img/cerveza_heights_nyc.jpg",
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [],
+      "radio_match": "Massive B / Liberty Rock / San Juan Sounds",
+      "creator_nugget": "Rockstar's NYC artist reference trip captured Queens' elevated trains, parks & airports in high definition."
     },
     {
       "gta_name": "Willis",
@@ -6429,7 +6828,10 @@ const MASTER = {
       "nyc_image": "img/willis_nyc.jpg",
       "lpc_landmark_examples": [
         "Public School 48"
-      ]
+      ],
+      "local_businesses": [],
+      "radio_match": "Massive B / Liberty Rock / San Juan Sounds",
+      "creator_nugget": "Rockstar's NYC artist reference trip captured Queens' elevated trains, parks & airports in high definition."
     },
     {
       "gta_name": "Francis International Airport",
@@ -6552,7 +6954,10 @@ const MASTER = {
       "nyc_image": "img/francis_international_airport_nyc.jpg",
       "lpc_landmark_examples": [
         "Trans World Airlines Flight Center at New York International Airport"
-      ]
+      ],
+      "local_businesses": [],
+      "radio_match": "Massive B / Liberty Rock / San Juan Sounds",
+      "creator_nugget": "Rockstar's NYC artist reference trip captured Queens' elevated trains, parks & airports in high definition."
     },
     {
       "gta_name": "Dukes Bay Bridge",
@@ -6685,7 +7090,10 @@ const MASTER = {
         "City and Suburban Homes Company, Avenue A (York Avenue) Estate",
         "Amendment to City & Suburban Homes Company, First Avenue Estate: 429 East 64th Street and 430 East 65th Street",
         "City and Suburban Homes Company, First Avenue Estate"
-      ]
+      ],
+      "local_businesses": [],
+      "radio_match": "Massive B / Liberty Rock / San Juan Sounds",
+      "creator_nugget": "Rockstar's NYC artist reference trip captured Queens' elevated trains, parks & airports in high definition."
     },
     {
       "gta_name": "East Borough Bridge",
@@ -6721,7 +7129,10 @@ const MASTER = {
       },
       "gta_image": "img/east_borough_bridge_gta.jpg",
       "nyc_image": "img/east_borough_bridge_nyc.jpg",
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [],
+      "radio_match": "Massive B / Liberty Rock / San Juan Sounds",
+      "creator_nugget": "Rockstar's NYC artist reference trip captured Queens' elevated trains, parks & airports in high definition."
     },
     {
       "gta_name": "South Bohan",
@@ -6852,7 +7263,15 @@ const MASTER = {
         "Estey Piano Company Factory",
         "Haffen Building",
         "Fire Hook and Ladder Company 17"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "S&M Auto Sales",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "San Juan Sounds / The Beat 102.7",
+      "creator_nugget": "South Bohan reflects Houser's notes on tight-knit South Bronx blocks and housing projects."
     },
     {
       "gta_name": "Chase Point",
@@ -6982,7 +7401,15 @@ const MASTER = {
         "New York Public Library, Hunts Point Branch",
         "American Bank Note Company Printing Plant",
         "Peter S. Hoe House, Sunnyslope"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "S&M Auto Sales",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "San Juan Sounds / The Beat 102.7",
+      "creator_nugget": "South Bohan reflects Houser's notes on tight-knit South Bronx blocks and housing projects."
     },
     {
       "gta_name": "Fortside",
@@ -7109,7 +7536,15 @@ const MASTER = {
       "nyc_image": null,
       "lpc_landmark_examples": [
         "Loew's Paradise Theater"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "S&M Auto Sales",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "San Juan Sounds / The Beat 102.7",
+      "creator_nugget": "South Bohan reflects Houser's notes on tight-knit South Bronx blocks and housing projects."
     },
     {
       "gta_name": "Bohan Beach (Northern Gardens)",
@@ -7234,7 +7669,15 @@ const MASTER = {
         "Robert and Marie Lorillard Bartow House",
         "Orchard Beach Bath House and Promenade",
         "Robert and Marie Lorillard Bartow House, expanded site"
-      ]
+      ],
+      "local_businesses": [
+        {
+          "name": "S&M Auto Sales",
+          "based_on": ""
+        }
+      ],
+      "radio_match": "San Juan Sounds / The Beat 102.7",
+      "creator_nugget": "South Bohan reflects Houser's notes on tight-knit South Bronx blocks and housing projects."
     },
     {
       "gta_name": "Colony Island",
@@ -7365,7 +7808,10 @@ const MASTER = {
         "City and Suburban Homes Company, Avenue A (York Avenue) Estate",
         "Amendment to City & Suburban Homes Company, First Avenue Estate: 429 East 64th Street and 430 East 65th Street",
         "City and Suburban Homes Company, First Avenue Estate"
-      ]
+      ],
+      "local_businesses": [],
+      "radio_match": "Liberty City Radio",
+      "creator_nugget": ""
     },
     {
       "gta_name": "Charge Island",
@@ -7490,7 +7936,10 @@ const MASTER = {
       },
       "gta_image": "img/charge_island_gta.png",
       "nyc_image": null,
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [],
+      "radio_match": "Liberty City Radio",
+      "creator_nugget": ""
     },
     {
       "gta_name": "Alderney City",
@@ -7520,7 +7969,19 @@ const MASTER = {
       "nearest_subway": null,
       "gta_image": "img/alderney_city_gta.png",
       "nyc_image": "img/alderney_city_nyc.jpg",
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [
+        {
+          "name": "Cash for Games",
+          "based_on": "the original, with references to , , and  repl"
+        },
+        {
+          "name": "Rabbit Beauty Salon",
+          "based_on": "both the name of Fox Beauty Salon and the color scheme of the now-demolished New Star Beau"
+        }
+      ],
+      "radio_match": "Liberty Rock Radio / LCHC",
+      "creator_nugget": "Obbe Vermeij: 'By GTA 4, it was driven by New York'—Jersey City/Newark across the Hudson became its own state."
     },
     {
       "gta_name": "Acter Industrial Park",
@@ -7553,7 +8014,19 @@ const MASTER = {
       "nearest_subway": null,
       "gta_image": "img/acter_industrial_park_gta.png",
       "nyc_image": null,
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [
+        {
+          "name": "Cash for Games",
+          "based_on": "the original, with references to , , and  repl"
+        },
+        {
+          "name": "Insurance - Travel - Real Estate - Legal",
+          "based_on": "the former Campo Agency located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Liberty Rock Radio / LCHC",
+      "creator_nugget": "Obbe Vermeij: 'By GTA 4, it was driven by New York'—Jersey City/Newark across the Hudson became its own state."
     },
     {
       "gta_name": "Westdyke",
@@ -7583,7 +8056,19 @@ const MASTER = {
       "nearest_subway": null,
       "gta_image": "img/westdyke_gta.png",
       "nyc_image": null,
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [
+        {
+          "name": "Cash for Games",
+          "based_on": "the original, with references to , , and  repl"
+        },
+        {
+          "name": "Insurance - Travel - Real Estate - Legal",
+          "based_on": "the former Campo Agency located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Liberty Rock Radio / LCHC",
+      "creator_nugget": "Obbe Vermeij: 'By GTA 4, it was driven by New York'—Jersey City/Newark across the Hudson became its own state."
     },
     {
       "gta_name": "Booth Tunnel",
@@ -7621,7 +8106,19 @@ const MASTER = {
       },
       "gta_image": "img/booth_tunnel_gta.jpg",
       "nyc_image": null,
-      "lpc_landmark_examples": []
+      "lpc_landmark_examples": [],
+      "local_businesses": [
+        {
+          "name": "Cash for Games",
+          "based_on": "the original, with references to , , and  repl"
+        },
+        {
+          "name": "Insurance - Travel - Real Estate - Legal",
+          "based_on": "the former Campo Agency located at {{URL|https://maps"
+        }
+      ],
+      "radio_match": "Liberty Rock Radio / LCHC",
+      "creator_nugget": "Obbe Vermeij: 'By GTA 4, it was driven by New York'—Jersey City/Newark across the Hudson became its own state."
     }
   ],
   "lcpd_notes": [
@@ -7991,6 +8488,126 @@ const MASTER = {
         "based_on": "the  lineup of sports cars, which are manufactured by {{",
         "location": "",
         "snippet": "Invetero is an American automotive manufacturer featured in the  of the ."
+      },
+      {
+        "name": "Island Grocery",
+        "based_on": "a beer/lotto store with the {{URL|https://maps",
+        "location": "",
+        "snippet": "Island Grocery is a chain of grocery stores in ,  and  based in Broker, Liberty City."
+      },
+      {
+        "name": "JIZZ!",
+        "based_on": "the one used by the Ariel detergent and the logo is similar to th",
+        "location": "",
+        "snippet": "JIZZ! is a laundry detergent appearing in Grand Theft Auto IV."
+      },
+      {
+        "name": "Jakey's Lager",
+        "based_on": "the Australian beer , which is very similar to Jakey's in name, c",
+        "location": "",
+        "snippet": "Jakey's Lager is a brand of lager in the HD Universe of the ."
+      },
+      {
+        "name": "Jens GIN-GER",
+        "based_on": "the Scottish soft drink  made by {{WP|A",
+        "location": "",
+        "snippet": "Jens GIN-GER is a soft drink brand that appears in ."
+      },
+      {
+        "name": "Jo Jo's Cola",
+        "based_on": "cheaper Cola brands instead of the more expensive  and",
+        "location": "",
+        "snippet": "Jo Jo's Cola is a carbonated soft drink brand in  and ."
+      },
+      {
+        "name": "Jobuilt",
+        "based_on": "the real-life truck manufacturer ; the Jobuilt logo resembles the Peterbil",
+        "location": "",
+        "snippet": "JoBuilt (formerly stylized as Jobuilt) is an American heavy-duty truck and airplane manufacturer appearing in the  of the ."
+      },
+      {
+        "name": "Kakagawa",
+        "based_on": ", with possible inspiration from other Japanese electronics manufacturer",
+        "location": "",
+        "snippet": "Kakagawa (Japanese: カカガワ) is a Japanese electronics company that appears in  and the  of the ."
+      },
+      {
+        "name": "Karin",
+        "based_on": ", with secondary inspiration seemingly drawn from , in which Toy",
+        "location": "",
+        "snippet": "Karin (Japanese: カリン)カリン is the official Japanese spelling of Karin from the Calico GTF mural art from the \"Super Chibi\" style Auto Shop interior design from..."
+      },
+      {
+        "name": "Krapea",
+        "based_on": "Swedish furniture manufacturer , whose products have often been criticized for",
+        "location": "",
+        "snippet": "Krapea is a Swedish major furniture manufacturer store in . The player can buy stocks from them on the Lcn-exchange.com website."
+      },
+      {
+        "name": "L.C.C. Taxis",
+        "based_on": "the real-life  service, with a similar livery, vehic",
+        "location": "",
+        "snippet": "L.C.C. Taxi is a taxi service operating in Liberty City and Alderney, appearing in  and ."
+      },
+      {
+        "name": "Laundromat (chain)",
+        "based_on": "a laundromat of the same name (pre-2024) located at {{URL|https://maps",
+        "location": "",
+        "snippet": "Laundromat is a chain of laundromats in ,  and ."
+      },
+      {
+        "name": "Law Offices",
+        "based_on": "a defunct law firm of the same name formerly located at {{URL|https://maps",
+        "location": "",
+        "snippet": "Law Offices is a law firm in ,  and  based in Broker, Liberty City."
+      },
+      {
+        "name": "Le Chien",
+        "based_on": ", a popular fragance and high-end clothing brand",
+        "location": "",
+        "snippet": "Le Chien (\"The Dog\" in French) is a high fashion clothing company in Grand Theft Auto IV, Grand Theft Auto V and Grand Theft Auto Online."
+      },
+      {
+        "name": "Lennies Fireproof Door Co.",
+        "based_on": "that of the defunct Statewide Fireproof Door Co",
+        "location": "",
+        "snippet": "Lennies Fireproof Door Co. is a chain of fire door providers in ,  and  based in Liberty City and Alderney."
+      },
+      {
+        "name": "Liberty Chop Shop",
+        "based_on": ", sporting a similar round logo to the real-world brand",
+        "location": "",
+        "snippet": "Liberty Chop Shop is a vehicle manufacturer appearing in ."
+      },
+      {
+        "name": "Liberty City Transport Authority",
+        "based_on": "the , the primary transit provider of {{WP|New",
+        "location": "",
+        "snippet": "The Liberty City Transport Authority (also known as the Liberty Transport Authority (LTA) and formerly LTA Lines) is the transport authority network featured..."
+      },
+      {
+        "name": "Liberty Electrical Company",
+        "based_on": "energy company , commonly abbreviated as Con",
+        "location": "",
+        "snippet": "The Liberty Electrical Company, commonly abbreviated as LibEl, is an electricity company that appears in , its episodes and ."
+      },
+      {
+        "name": "Liberty Tree (HD Universe)",
+        "based_on": "the real-life ' newspaper serving , founde",
+        "location": "",
+        "snippet": "The Liberty Tree is a newspaper appearing in , , ,  and ."
+      },
+      {
+        "name": "Limit",
+        "based_on": "the  credit card brand, employing a similar use of orange, wi",
+        "location": "",
+        "snippet": "Limit is a credit card company appearing in the  of the ."
+      },
+      {
+        "name": "Little Bitches",
+        "based_on": "the infamous  doll line, which has faced controversy for marketing sexualized",
+        "location": "",
+        "snippet": "Little Bitches is a doll line advertised in , , and ."
       }
     ],
     "businesses_total": 149,
@@ -8467,12 +9084,25 @@ function buildPopup(loc) {
       ${loc.nyc_image ? `<div class="img-col"><img src="${loc.nyc_image}" loading="lazy" alt="Real NYC" /><div class="cap">Real NYC</div></div>` : ""}
     </div>`;
   }
+  const bizHtml = (loc.local_businesses && loc.local_businesses.length)
+    ? `<div style="margin-top:6px;font-size:12px;"><b>Local Businesses:</b> ${loc.local_businesses.map(b => b.based_on ? `${b.name} (<i>${b.based_on}</i>)` : b.name).join(" · ")}</div>`
+    : "";
+  const radioHtml = loc.radio_match
+    ? `<div style="margin-top:4px;font-size:12px;color:#38bdf8"><b>Hood Radio:</b> ${loc.radio_match}</div>`
+    : "";
+  const creatorHtml = loc.creator_nugget
+    ? `<div style="margin-top:4px;font-size:11px;color:#d6d9e0;border-left:2px solid #f59e0b;padding-left:6px;">${loc.creator_nugget}</div>`
+    : "";
+  const fdnyClipHtml = loc.fdny_radio_clip
+    ? `<div style="margin-top:4px;font-size:11px;color:#fbbf24;"><b>Real FDNY Radio:</b> ${loc.fdny_radio_clip}</div>`
+    : "";
   return `<div class="popup-box">
     <h3>${loc.gta_name} → ${loc.nyc_name}</h3>
     <div class="meta">${loc.gta_borough} (${loc.nyc_borough}) · ${loc.category}</div>
     ${imgHtml}
     <div><b>Factions:</b> ${loc.gangs.join(", ")}</div>
     ${loc.wiki_snippet ? `<p style="margin-top:6px;color:#cbd5e1">${loc.wiki_snippet}</p>` : ""}
+    ${bizHtml}${radioHtml}${creatorHtml}${fdnyClipHtml}
     <p style="margin-top:6px"><b>New Year Tip:</b> ${loc.new_year_note}</p>
     ${subHtml}${lpcHtml}${nypdHtml}
     <a href="${gmaps}" target="_blank">Open in Google Maps ↗</a>
@@ -8523,7 +9153,35 @@ function render() {
     };
     sidebar.appendChild(div);
   });
+
+  // Also render filtered nuggets in map sidebar
+  const sideNug = document.getElementById("sidebarNuggets");
+  const n = MASTER.nuggets || {};
+  const allSideNugs = [
+    ...(n.soundtrack_guide || []).map(s => ({ tag: "RADIO", title: `${s.station} → ${s.nyc_hood}`, body: s.vibe })),
+    ...(n.businesses || []).slice(0, 30).map(b => ({ tag: "BIZ", title: b.name + (b.based_on ? ` (${b.based_on})` : ""), body: b.snippet })),
+    ...(n.radio_logs || []).map(r => ({ tag: "FDNY", title: r.title, body: r.excerpt }))
+  ].filter(item => !q || `${item.title} ${item.body}`.toLowerCase().includes(q));
+  sideNug.innerHTML = allSideNugs.slice(0, 40).map(item => `
+    <div class="loc-item" style="cursor:default;">
+      <div class="title"><span class="badge" style="background:var(--amber);color:#0c0d10">${item.tag}</span> ${item.title}</div>
+      <div class="sub">${item.body || ""}</div>
+    </div>
+  `).join("") || `<div style="color:var(--muted);padding:10px;">No matching nuggets.</div>`;
 }
+
+document.getElementById("sideTabLocs").onclick = () => {
+  document.getElementById("sideTabLocs").classList.add("active");
+  document.getElementById("sideTabNuggets").classList.remove("active");
+  document.getElementById("sidebar").style.display = "block";
+  document.getElementById("sidebarNuggets").style.display = "none";
+};
+document.getElementById("sideTabNuggets").onclick = () => {
+  document.getElementById("sideTabNuggets").classList.add("active");
+  document.getElementById("sideTabLocs").classList.remove("active");
+  document.getElementById("sidebar").style.display = "none";
+  document.getElementById("sidebarNuggets").style.display = "block";
+};
 
 render();
 
