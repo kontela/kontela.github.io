@@ -183,11 +183,10 @@
   .nugget-card { background: #0c0d10; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 13px; }
   .nugget-card .ntitle { font-weight: 700; color: var(--gold); margin-bottom: 4px; }
   .nugget-card .nsub { font-size: 11px; color: var(--blue); margin-bottom: 6px; }
-  .radio-bar { margin-top: 16px; background: rgba(12,13,16,0.85); border: 1px solid var(--amber); border-radius: 12px; padding: 12px 16px; }
-  .radio-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-  .radio-bar audio { width: 100%; height: 36px; margin-bottom: 8px; }
-  .rt-list { display: flex; flex-wrap: wrap; gap: 6px; }
-  .rt-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+  .radio-bar { margin-top: 12px; background: rgba(12,13,16,0.9); border: 1px solid var(--amber); border-radius: 999px; padding: 5px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .radio-bar audio { height: 28px; width: 210px; flex-shrink: 0; }
+  .rt-list { display: flex; flex-wrap: wrap; gap: 4px; }
+  .rt-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 3px 8px; border-radius: 999px; font-size: 11px; cursor: pointer; }
   .rt-btn.playing { border-color: var(--amber); background: rgba(245,158,11,0.18); color: var(--gold); }
   footer { padding: 20px 24px 40px; color: var(--muted); font-size: 12px; text-align: center; border-top: 1px solid var(--border); }
 </style>
@@ -203,15 +202,11 @@
       NYPD precinct data (2006–2008 Houser research era vs. 2023–2025), and insights from Dan Houser, Obbe Vermeij, and Lazlow.
     </p>
     <div class="radio-bar" id="radioBar" style="display:none;">
-      <div class="radio-top">
-        <div>
-          <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--amber);font-weight:700;">Liberty City FM · Custom Walking Mix</span>
-          <div id="nowPlayingMain" style="font-size:14px;font-weight:700;color:var(--gold);">Select a track</div>
-        </div>
-        <a href="radio.html" style="color:var(--blue);font-size:12px;font-weight:600;text-decoration:none;">Browse all 398 tracks ↗</a>
-      </div>
+      <span style="font-size:11px;color:var(--amber);font-weight:700;white-space:nowrap;">📻 Liberty City FM</span>
       <audio id="mainAudioEl" controls preload="metadata"></audio>
       <div class="rt-list" id="mainRtList"></div>
+      <span id="nowPlayingMain" style="display:none;"></span>
+      <a href="radio.html" style="color:var(--blue);font-size:11px;font-weight:600;text-decoration:none;margin-left:auto;white-space:nowrap;">398 tracks ↗</a>
     </div>
     <div class="kpis" id="kpis"></div>
   </div>
@@ -9237,7 +9232,7 @@ const HOODS = {"type": "FeatureCollection", "features": [{"type": "Feature", "ge
 const LOCAL_AUDIO = [{"label": "Jill Scott Golden", "station": "The Vibe 98.8", "src": "audio/jill_scott_golden.mp3"}, {"label": "Lloyd Get It Shawty", "station": "The Beat 102.7", "src": "audio/lloyd_get_it_shawty.mp3"}, {"label": "Stevie Nicks Edge Of Seventeen", "station": "Liberty Rock 97.8", "src": "audio/stevie_nicks_edge_of_seventeen.mp3"}];
 
 if (LOCAL_AUDIO.length) {
-  document.getElementById("radioBar").style.display = "block";
+  document.getElementById("radioBar").style.display = "flex";
   const aEl = document.getElementById("mainAudioEl");
   const listEl = document.getElementById("mainRtList");
   let idx = 0;
