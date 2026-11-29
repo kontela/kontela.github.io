@@ -266,6 +266,16 @@
     <h3 style="color:var(--amber);margin-bottom:8px;">NYC 311 Street &amp; Nightlife Pulse by Borough (Recent)</h3>
     <div id="pulse311" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;font-size:12px;"></div>
   </div>
+  <div class="grid-2" style="margin-top:16px;">
+    <div class="card">
+      <h3 style="color:var(--pink);margin-bottom:8px;">NY Active Liquor Licenses by NYC Borough (Bars, Clubs &amp; Restaurants)</h3>
+      <div id="liquorStats" style="font-size:13px;"></div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--green);margin-bottom:8px;">Busiest MTA Subway Stations (Nov 2024 Ridership)</h3>
+      <div id="mtaTop" style="font-size:13px;"></div>
+    </div>
+  </div>
 </section>
 
 <section class="wrap">
@@ -9511,6 +9521,19 @@ document.getElementById("pulse311").innerHTML = Object.keys(p311).sort().map(b =
     ${p311[b].map(x => `<div style="color:#cbd5e1">${x.type}: <b>${x.cnt.toLocaleString()}</b></div>`).join("")}
   </div>
 `).join("");
+
+// NY Active Liquor Licenses by Borough
+const liq = MASTER.liquor_licenses_by_boro || {};
+document.getElementById("liquorStats").innerHTML = Object.entries(liq)
+  .sort((a, b) => b[1] - a[1])
+  .map(([b, cnt]) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #262a34;"><span>${b}</span><b>${cnt.toLocaleString()} active licenses</b></div>`)
+  .join("");
+
+// Top 10 Busiest MTA Subway Stations (Nov 2024)
+const mta = (MASTER.mta_top_stations || []).slice(0, 10);
+document.getElementById("mtaTop").innerHTML = mta
+  .map((s, i) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #262a34;"><span>${i + 1}. ${s.station_complex} (${s.borough})</span><b>${Math.round(Number(s.total_ridership)).toLocaleString()}</b></div>`)
+  .join("");
 
 // Nugget Vault
 let activeTab = "businesses";
