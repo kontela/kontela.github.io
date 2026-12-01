@@ -27,6 +27,7 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
+    overflow-x: hidden;
   }
   header {
     background: linear-gradient(135deg, #111318 0%, #1c1917 60%, #271b0c 100%);
@@ -81,7 +82,7 @@
     font-size: 14px;
     outline: none;
   }
-  input[type="search"] { min-width: 240px; flex: 1; max-width: 360px; }
+  input[type="search"] { min-width: 0; width: 100%; flex: 1 1 220px; max-width: 360px; }
   .pill {
     background: var(--card);
     border: 1px solid var(--border);
@@ -134,7 +135,7 @@
   }
   .grid-2 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
     gap: 16px;
   }
   .card {
@@ -192,20 +193,70 @@
   .img-pair .img-col { background: #0c0d10; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
   .img-pair img { width: 100%; height: 88px; object-fit: cover; display: block; }
   .img-pair .cap { font-size: 10px; color: var(--muted); padding: 3px 6px; text-transform: uppercase; letter-spacing: 0.05em; }
-  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
   .gallery-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
   .gallery-card .img-pair img { height: 140px; }
-  .dispatch-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #0c0d10; border: 1px solid var(--border); border-radius: 8px; padding: 12px; color: #cbd5e1; }
+  .dispatch-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #0c0d10; border: 1px solid var(--border); border-radius: 8px; padding: 12px; color: #cbd5e1; overflow-x: auto; }
   .dispatch-box .code { color: var(--amber); font-weight: 700; }
-  .nugget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+  .nugget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; margin-top: 12px; }
   .nugget-card { background: #0c0d10; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 13px; }
   .nugget-card .ntitle { font-weight: 700; color: var(--gold); margin-bottom: 4px; }
   .nugget-card .nsub { font-size: 11px; color: var(--blue); margin-bottom: 6px; }
-  .radio-bar { margin-top: 12px; background: rgba(12,13,16,0.9); border: 1px solid var(--amber); border-radius: 999px; padding: 5px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .radio-bar audio { height: 28px; width: 210px; flex-shrink: 0; }
-  .rt-list { display: flex; flex-wrap: wrap; gap: 4px; }
-  .rt-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 3px 8px; border-radius: 999px; font-size: 11px; cursor: pointer; }
-  .rt-btn.playing { border-color: var(--amber); background: rgba(245,158,11,0.18); color: var(--gold); }
+  .radio-bar {
+    margin-top: 12px;
+    background: rgba(12,13,16,0.92);
+    border: 1px solid rgba(245,158,11,0.45);
+    border-radius: 12px;
+    padding: 6px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .radio-bar .rb-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+  .radio-bar select {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    text-overflow: ellipsis;
+  }
+  .radio-bar .rb-nav {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .radio-bar .rb-nav:hover { border-color: var(--amber); color: var(--gold); }
+  .radio-bar audio { height: 28px; width: 220px; flex-shrink: 0; }
+  @media (max-width: 640px) {
+    header { padding: 18px 14px 16px; }
+    section { padding: 16px 14px; }
+    .subtitle { font-size: 13px; }
+    h2 { font-size: 18px; }
+    #map { height: 480px; }
+    .sidebar { height: 360px; }
+    .leaflet-popup-content { margin: 10px 12px; max-width: calc(100vw - 88px) !important; }
+    .popup-box { max-width: calc(100vw - 88px); max-height: 270px; font-size: 12px; }
+    .img-pair img { height: 72px; }
+    .radio-bar { padding: 6px 8px; gap: 6px; }
+    .radio-bar .rb-top { flex: 1 1 100%; }
+    .radio-bar audio { width: 100%; height: 30px; }
+  }
   footer { padding: 20px 24px 40px; color: var(--muted); font-size: 12px; text-align: center; border-top: 1px solid var(--border); }
 </style>
 </head>
@@ -220,11 +271,15 @@
       NYPD precinct data (2006–2008 Houser research era vs. 2023–2025), and insights from Dan Houser, Obbe Vermeij, and Lazlow.
     </p>
     <div class="radio-bar" id="radioBar" style="display:none;">
-      <span style="font-size:11px;color:var(--amber);font-weight:700;white-space:nowrap;">📻 Liberty City FM</span>
+      <div class="rb-top">
+        <span style="font-size:11px;color:var(--amber);font-weight:700;white-space:nowrap;">📻 LC FM</span>
+        <button class="rb-nav" id="rbPrev" title="Previous track" aria-label="Previous track">◀</button>
+        <select id="mainTrackSelect" aria-label="Select Liberty City FM track"></select>
+        <button class="rb-nav" id="rbNext" title="Next track" aria-label="Next track">▶</button>
+        <a href="radio.html" style="color:var(--blue);font-size:11px;font-weight:600;text-decoration:none;white-space:nowrap;">398 ↗</a>
+      </div>
       <audio id="mainAudioEl" controls preload="metadata"></audio>
-      <div class="rt-list" id="mainRtList"></div>
       <span id="nowPlayingMain" style="display:none;"></span>
-      <a href="radio.html" style="color:var(--blue);font-size:11px;font-weight:600;text-decoration:none;margin-left:auto;white-space:nowrap;">398 tracks ↗</a>
     </div>
   </div>
 </header>
@@ -9769,23 +9824,25 @@ const LOCAL_AUDIO = [{"label": "Jill Scott Golden", "station": "The Vibe 98.8", 
 if (LOCAL_AUDIO.length) {
   document.getElementById("radioBar").style.display = "flex";
   const aEl = document.getElementById("mainAudioEl");
-  const listEl = document.getElementById("mainRtList");
+  const selEl = document.getElementById("mainTrackSelect");
   let idx = 0;
+  LOCAL_AUDIO.forEach((t, i) => {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = `${i + 1}. ${t.label}${t.station ? " · " + t.station : ""}`;
+    selEl.appendChild(opt);
+  });
   function loadMainTrack(i, playNow) {
     idx = (i + LOCAL_AUDIO.length) % LOCAL_AUDIO.length;
     const t = LOCAL_AUDIO[idx];
     aEl.src = t.src;
+    selEl.value = String(idx);
     document.getElementById("nowPlayingMain").textContent = t.label + (t.station ? ` (${t.station})` : "");
-    document.querySelectorAll(".rt-btn").forEach((b, j) => b.classList.toggle("playing", j === idx));
     if (playNow) aEl.play();
   }
-  LOCAL_AUDIO.forEach((t, i) => {
-    const b = document.createElement("button");
-    b.className = "rt-btn";
-    b.textContent = (i + 1) + ". " + t.label;
-    b.onclick = () => loadMainTrack(i, true);
-    listEl.appendChild(b);
-  });
+  selEl.onchange = () => loadMainTrack(Number(selEl.value), true);
+  document.getElementById("rbPrev").onclick = () => loadMainTrack(idx - 1, true);
+  document.getElementById("rbNext").onclick = () => loadMainTrack(idx + 1, true);
   aEl.addEventListener("ended", () => loadMainTrack(idx + 1, true));
   loadMainTrack(0, false);
 }
@@ -10020,6 +10077,12 @@ function render() {
 
   const filtered = MASTER.locations.filter(loc => matchesBoro(loc, activeBoro));
 
+  const isMobile = window.innerWidth <= 640;
+  const mapW = map.getSize().x || window.innerWidth;
+  const popMaxW = isMobile ? Math.max(210, Math.min(300, mapW - 56)) : 380;
+  const popMinW = isMobile ? Math.min(210, popMaxW) : 280;
+  const popMaxH = isMobile ? 290 : 430;
+
   filtered.forEach((loc, idx) => {
     const col = colorFor(loc.gta_borough);
     const marker = L.circleMarker([loc.lat, loc.lng], {
@@ -10029,12 +10092,12 @@ function render() {
       fillColor: col,
       fillOpacity: 0.9
     }).bindPopup(buildPopup(loc), {
-      maxWidth: 380,
-      minWidth: 280,
-      maxHeight: 430,
+      maxWidth: popMaxW,
+      minWidth: popMinW,
+      maxHeight: popMaxH,
       autoPan: true,
-      autoPanPaddingTopLeft: [20, 20],
-      autoPanPaddingBottomRight: [20, 20],
+      autoPanPaddingTopLeft: [16, 16],
+      autoPanPaddingBottomRight: [16, 16],
       keepInView: true
     });
     marker.addTo(markersLayer);
