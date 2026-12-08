@@ -110,6 +110,309 @@
       display: block;
     }
 
+    
+    /* Tab 0: Raw Pairs Table */
+    .pairs-hero {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pairs-hero h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--green);
+      letter-spacing: 0.02em;
+    }
+
+    .pairs-hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .pairs-hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      transition: all 0.15s ease;
+    }
+
+    .hero-link-btn:hover {
+      background: rgba(212, 163, 89, 0.24);
+    }
+
+    .hero-link-btn.secondary {
+      border-color: var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .hero-link-btn.secondary:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .pairs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pairs-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pair-filter-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pair-filter-btn:hover {
+      color: var(--text);
+      border-color: #3f485c;
+    }
+
+    .pair-filter-btn.active {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(107, 196, 138, 0.45);
+    }
+
+    .pairs-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pairs-search {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      width: 240px;
+      outline: none;
+    }
+
+    .pairs-search:focus {
+      border-color: var(--accent);
+    }
+
+    .pairs-count {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pairs-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .pairs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .pairs-table thead th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .pairs-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    .pairs-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .pairs-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .pairs-table td {
+      padding: 11px 12px;
+      vertical-align: top;
+    }
+
+    .pair-rank {
+      color: var(--muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      width: 36px;
+    }
+
+    .tablet-desig {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+
+    .tablet-loc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tablet-date {
+      font-size: 11.5px;
+      color: #7d8798;
+      margin-top: 2px;
+    }
+
+    .tablet-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .pill-link {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--blue);
+    }
+
+    .pill-link:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .pill-link.bdtns {
+      color: var(--green);
+      border-color: rgba(107, 196, 138, 0.3);
+      background: var(--green-soft);
+    }
+
+    .pill-link.bdtns:hover {
+      border-color: var(--green);
+    }
+
+    .prov-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .credited-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(107, 196, 138, 0.3);
+      margin-top: 5px;
+      white-space: nowrap;
+    }
+
+    .date-cmp-text {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .match-num {
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .match-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .compare-btn {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(212, 163, 89, 0.4);
+      white-space: nowrap;
+    }
+
+    .compare-btn:hover {
+      background: rgba(212, 163, 89, 0.25);
+    }
+
+    @media (max-width: 760px) {
+      .pairs-search { width: 100%; }
+      .pairs-search-wrap { width: 100%; justify-content: space-between; }
+    }
+
     /* Quote Tab Styles */
     .summary-box {
       background: linear-gradient(180deg, var(--surface-2), var(--surface));
@@ -598,6 +901,267 @@
       background: var(--accent);
     }
 
+    
+    /* Tab 4: Algorithm & Scoring */
+    .algo-funnel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .funnel-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .funnel-step.final {
+      border-top-color: var(--green);
+      background: linear-gradient(180deg, rgba(107, 196, 138, 0.08), var(--surface));
+    }
+
+    .funnel-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .funnel-num {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 4px 0 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .funnel-step.final .funnel-num {
+      color: var(--green);
+    }
+
+    .funnel-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .algo-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .algo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+
+    .algo-grid .algo-card {
+      margin-bottom: 0;
+    }
+
+    .algo-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .algo-card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .formula-box {
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      color: var(--text);
+      margin: 12px 0 14px;
+      line-height: 1.6;
+    }
+
+    .formula-box .hl {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .formula-box .hl-g {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .formula-box .hl-r {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .shingle-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .shingle-table th {
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shingle-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(42, 48, 61, 0.65);
+    }
+
+    .shingle-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono-tok {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .fate-keep {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .fate-drop {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(224, 122, 110, 0.14);
+      color: var(--red);
+    }
+
+    .df-sim {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .df-sim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .df-sim-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .df-sim-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .df-sim input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .df-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #0d1016;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .df-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green);
+      transition: width 0.12s ease, background 0.12s ease;
+    }
+
+    .df-sim-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .algo-steps-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .algo-steps-list li {
+      margin-bottom: 8px;
+    }
+
+    .algo-steps-list strong {
+      color: var(--text);
+    }
+
+    .algo-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .validation-highlight {
+      border-left: 3px solid var(--green);
+    }
+
+    .limits-highlight {
+      border-left: 3px solid var(--blue);
+    }
+
+    @media (max-width: 860px) {
+      .algo-grid, .algo-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Tab 3: Gallery & Physical Scale */
     .scale-card {
       background: var(--surface);
@@ -1036,17 +1600,62 @@
     </header>
 
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="quotes" role="tab" aria-selected="true">1. Verified Historian Quotes</button>
+      <button class="tab-btn active" data-tab="pairs" role="tab" aria-selected="true">0. All 35 Credited Pairs</button>
+      <button class="tab-btn" data-tab="quotes" role="tab" aria-selected="false">1. Verified Historian Quotes</button>
       <button class="tab-btn" data-tab="eras" role="tab" aria-selected="false">2. Interactive Era Map &amp; Timeline</button>
       <button class="tab-btn" data-tab="visuals" role="tab" aria-selected="false">3. Excavation Sites &amp; Tablet Sizes</button>
+      <button class="tab-btn" data-tab="algorithm" role="tab" aria-selected="false">4. How the Algorithm Works</button>
+    </div>
+
+    <!-- =========================================================
+         TAB 0: ALL 35 CREDITED PAIRS (RAW INDEX)
+         ========================================================= -->
+    <div id="tab-pairs" class="tab-panel active">
+      <div class="pairs-hero">
+        <div>
+          <h2>All 35 Reconnected Ur III Tablet Pairs — Credited in BDTNS</h2>
+          <p><strong>56 tablets · 693 exact BDTNS line correspondences</strong> (2,413 aligned lines) across museums worldwide. Every pair below is live in BDTNS Remarks and links directly to its side-by-side comparison, BDTNS records, and CDLI entries.</p>
+        </div>
+        <div class="pairs-hero-actions">
+          <a class="hero-link-btn" href="https://ermanreads.com/ur3/" target="_blank" rel="noopener">Open Full /ur3/ Viewer ↗</a>
+          <a class="hero-link-btn secondary" href="https://ermanreads.com/ur3/cdli/" target="_blank" rel="noopener">CDLI View ↗</a>
+        </div>
+      </div>
+
+      <div class="pairs-toolbar">
+        <div class="pairs-filters" id="pairFilters">
+          <button class="pair-filter-btn active" data-prov="all">All (35)</button>
+          <button class="pair-filter-btn" data-prov="Girsu">Girsu (23)</button>
+          <button class="pair-filter-btn" data-prov="Umma">Umma (9)</button>
+          <button class="pair-filter-btn" data-prov="Puzriš-Dagan">Puzriš-Dagan (3)</button>
+        </div>
+        <div class="pairs-search-wrap">
+          <input type="search" id="pairSearch" class="pairs-search" placeholder="Filter by tablet, museum, city, ID…" />
+          <span class="pairs-count" id="pairsCount">Showing 35 of 35</span>
+        </div>
+      </div>
+
+      <div class="pairs-table-wrap">
+        <table class="pairs-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tablet A</th>
+              <th>Tablet B</th>
+              <th>Archive &amp; Dates</th>
+              <th>Matches &amp; Compare</th>
+            </tr>
+          </thead>
+          <tbody id="pairsTbody"></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- =========================================================
          TAB 1: VERIFIED QUOTES
          ========================================================= -->
-    <div id="tab-quotes" class="tab-panel active">
+    <div id="tab-quotes" class="tab-panel">
       <div class="summary-box">
-        <h2>The Core Argument (Validated)</h2>
         <p><strong>One-sentence summary:</strong> By scanning all 135,254 transliterated cuneiform tablets in CDLI, I computationally reconnected <strong>35 scattered Ur III administrative tablet pairs (56 tablets, 693 line correspondences)</strong> across global museums — recurring rosters and periodic accounts from the same ancient offices split up by early-1900s looting — all now officially recorded and credited in BDTNS.</p>
         <div class="stats">
           <div class="stat">
@@ -1075,7 +1684,7 @@
           <div class="card-header">
             <div>
               <div class="author">Manuel Molina</div>
-              <div class="role">CSIC Madrid · Director of BDTNS (the scholar who credited your 35 Ur III pairs)</div>
+              <div class="role">CSIC Madrid · Director of BDTNS (the scholar who credited these 35 Ur III pairs)</div>
             </div>
             <span class="badge">Verified · Open Access</span>
           </div>
@@ -1311,7 +1920,7 @@
 
           <div class="map-legend">
             <span class="leg-item"><span class="leg-dot" style="background:#f0be6e;box-shadow:0 0 0 3px rgba(212,163,89,0.3);"></span> Capital</span>
-            <span class="leg-item"><span class="leg-dot" style="background:#6bc48a;"></span> Your tablet sites</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#6bc48a;"></span> Matched tablet sites</span>
             <span class="leg-item"><span class="leg-dot" style="background:#7aa7e8;"></span> Contemporary neighbors</span>
             <span class="leg-item" style="margin-left:auto;color:var(--accent);font-weight:600;" id="mapEraTag"></span>
           </div>
@@ -1372,7 +1981,7 @@
           <div class="photo-body">
             <div>
               <h3 class="photo-title">Inside the Ancient State Archive Rooms (Tablet Hill)</h3>
-              <p class="photo-desc">Newly exposed mudbrick archive rooms &amp; walls on Tablet Hill — literally titled <em>“Linking looted tablets with newly excavated tablets → Recontextualizing archival bureaus”</em> (the exact problem your algorithm attacks digitally).</p>
+              <p class="photo-desc">Newly exposed mudbrick archive rooms &amp; walls on Tablet Hill — literally titled <em>“Linking looted tablets with newly excavated tablets → Recontextualizing archival bureaus”</em> (the exact problem this algorithm attacks digitally).</p>
             </div>
             <div class="photo-meta">
               <span>Dr. Sébastien Rey · BISI Lecture (41:50)</span>
@@ -1529,6 +2138,148 @@
       </div>
     </div>
 
+    <!-- =========================================================
+         TAB 4: HOW THE ALGORITHM WORKS (WEIGHTING & SCORING)
+         ========================================================= -->
+    <div id="tab-algorithm" class="tab-panel">
+      <div class="summary-box" style="margin-bottom:22px;">
+        <p><strong>The core problem:</strong> Across <strong>135,254 transliterated tablets</strong> in CDLI, there are <strong>~9.15 billion</strong> possible pairs — and nearly all administrative tablets share standard bookkeeping boilerplate (barley measures, year names, totals). The pipeline eliminates boilerplate <em>by construction</em> using document-frequency cutoffs and inverse-document-frequency (IDF) weighting, then aligns surviving pairs line by line.</p>
+      </div>
+
+      <div class="algo-funnel">
+        <div class="funnel-step">
+          <div class="funnel-kicker">1. Full Corpus</div>
+          <div class="funnel-num">135,254</div>
+          <p class="funnel-desc">Transliterated CDLI tablets (~9.15B possible pairs). No images or OCR — pure published ATF text.</p>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-kicker">2. Rare 4-Grams</div>
+          <div class="funnel-num">df ≤ 12</div>
+          <p class="funnel-desc">Overlapping 4-token shingles. Any sequence appearing on &gt;12 tablets is dropped automatically.</p>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-kicker">3. Scored Pairs</div>
+          <div class="funnel-num">314,714</div>
+          <p class="funnel-desc">Pairs passing score ≥ 15 and ≥ 2 shared rare shingles after excluding known catalog composites.</p>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-kicker">4. Line Alignment</div>
+          <div class="funnel-num">Monotonic DP</div>
+          <p class="funnel-desc">Order-preserving line matching over BDTNS-verified transcriptions (≥50% shared tokens, ≥2 tokens).</p>
+        </div>
+        <div class="funnel-step final">
+          <div class="funnel-kicker">5. Verified Output</div>
+          <div class="funnel-num">35 Pairs</div>
+          <p class="funnel-desc">56 tablets, 693 exact BDTNS line correspondences — all checked and credited in BDTNS Remarks.</p>
+        </div>
+      </div>
+
+      <div class="algo-grid">
+        <div class="algo-card">
+          <h3>Real Corpus Weighting Examples (Gomi Validation Pair)</h3>
+          <p>Why generic accounting phrases never create false positives: every 4-token window is counted across all 135,254 tablets. Standard formulas appear on dozens or thousands of tablets and are discarded; rare personal-name + title sequences survive with high weight.</p>
+          <table class="shingle-table">
+            <thead>
+              <tr>
+                <th>4-Token Shingle (normalized ATF)</th>
+                <th>Tablets (df)</th>
+                <th>Weight</th>
+                <th>Fate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-tok">lu2-du10-ga engar | nu-banda3-gu4</td>
+                <td class="num-cell">2</td>
+                <td class="num-cell">11.12</td>
+                <td><span class="fate-keep">kept</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">dingir-saga engar | nu-banda3-gu4</td>
+                <td class="num-cell">2</td>
+                <td class="num-cell">11.12</td>
+                <td><span class="fate-keep">kept</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">gu4 | ur-{d}nin-a-zu engar</td>
+                <td class="num-cell">2</td>
+                <td class="num-cell">11.12</td>
+                <td><span class="fate-keep">kept</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">2(disz) | szunigin 1(gesz2)</td>
+                <td class="num-cell">13</td>
+                <td class="num-cell">0</td>
+                <td><span class="fate-drop">discarded</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">kusz gu4 mu 2(disz)</td>
+                <td class="num-cell">29</td>
+                <td class="num-cell">0</td>
+                <td><span class="fate-drop">discarded</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">| 1(disz) kusz gu4</td>
+                <td class="num-cell">90</td>
+                <td class="num-cell">0</td>
+                <td><span class="fate-drop">discarded</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">sze gur lugal |</td>
+                <td class="num-cell">4,352</td>
+                <td class="num-cell">0</td>
+                <td><span class="fate-drop">discarded</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="algo-card">
+          <h3>Scoring Formula &amp; Interactive Rarity Cutoff</h3>
+          <p>Each surviving shingle (<strong>2 ≤ df ≤ 12</strong>) receives an inverse-document-frequency weight, and a tablet pair's score is simply the sum of weights of all surviving shingles they share:</p>
+          <div class="formula-box">
+            weight(s) = <span class="hl-g">ln(135,254 / df(s))</span> &nbsp; if df(s) ≤ 12<br />
+            weight(s) = <span class="hl-r">0 (discarded)</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if df(s) &gt; 12<br /><br />
+            score(A, B) = <span class="hl">Σ weight(s)</span> &nbsp; for s ∈ A ∩ B
+          </div>
+
+          <div class="df-sim">
+            <div class="df-sim-head">
+              <span class="df-sim-label">Try a shingle frequency (df)</span>
+              <span class="df-sim-readout" id="dfSimReadout">df = 2 → weight 11.12</span>
+            </div>
+            <input type="range" id="dfSimSlider" min="2" max="40" value="2" />
+            <div class="df-bar-track">
+              <div class="df-bar-fill" id="dfBarFill" style="width:100%;"></div>
+            </div>
+            <div class="df-sim-note" id="dfSimNote">Appears on only 2 tablets in the entire corpus — maximum signal (11.12 pts).</div>
+          </div>
+
+          <ul class="algo-steps-list" style="margin-top:16px;">
+            <li><strong>Normalization:</strong> strips damage markers (<code># ? ! * [ ] &lt; &gt;</code>), lowercases tokens, and breaks windows at lacunae (<code>...</code>, <code>x</code>, <code>$</code>-lines) so no shingle spans a gap.</li>
+            <li><strong>Catalog exclusions:</strong> removes pairs sharing a CDLI <code>composite_id</code>, <code>&gt;&gt;Q</code> exemplar link, or matching publication designation before ranking.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="algo-two-col">
+        <div class="algo-card validation-highlight">
+          <h3>Blind Validation — Why the Scores Are Trustworthy</h3>
+          <p>Run on the full 135,254-tablet corpus <strong>without consulting any cross-reference fields</strong>, the exact same scorer independently rediscovered <strong>36 pairs already cross-referenced on CDLI</strong> — including <strong>BM 106045 ↔ BM 106041</strong> (<em>MCS 1, 54 // MCS 6, 10</em>, an Umma cowherd-hides duplicate previously recorded only in T. Gomi's 1984 collation footnote, scoring <strong>6,129.0</strong> across 570 surviving rare shingles).</p>
+          <p style="margin-bottom:0;">Known duplicates and newly discovered unrecorded pairs sit in the exact same score band — the only difference is that no catalog had linked the new ones yet. The entire pipeline (~400 lines of Python) runs on a single 2 GB machine in under 15 minutes.</p>
+        </div>
+
+        <div class="algo-card limits-highlight">
+          <h3>Honest Limitations</h3>
+          <ul class="algo-steps-list">
+            <li><strong>Editor transliteration variants:</strong> differing sign-reading conventions or determinative notation between editors can depress similarity between true parallels — a miss is not evidence of unrelatedness.</li>
+            <li><strong>Broken clay is invisible:</strong> joins between small fragments with little surviving overlap will not pass the shingle threshold.</li>
+            <li><strong>Collation aid, not a final edition:</strong> automatic line alignment locates candidate correspondences quickly, but every pair still requires scholarly verification against the original BDTNS/CDLI transcriptions or clay tablets.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div class="lightbox" id="lightbox" title="Click anywhere to close">
@@ -1651,7 +2402,7 @@
         rulers: 'Ur-Namma → Šulgi (48 yrs, built the bureaucracy) → Amar-Suen → Šu-Suen → Ibbi-Suen',
         influence: 'Core southern Iraq (provinces like Girsu & Umma paid rotating bala taxes to the crown) + military/tributary periphery across northern Iraq & western Iran.',
         whatHappened: 'King Šulgi reorganized the empire into a paper-heavy (clay-heavy) command economy. Every sheep, boat, workday, and barley ration was logged, summarized monthly/yearly, and copied (gaba-ri). That tiny ~108-year window produced ~120,000 surviving tablets — the single densest archive in ancient history.',
-        projectNote: '★ YOUR VERIFIED BDTNS SCOPE: All 35 submitted Ur III pairs (56/56 tablets, 693 line correspondences) are now live in BDTNS Remarks, credited to you by Manuel Molina.',
+        projectNote: '★ VERIFIED BDTNS SCOPE: All 35 submitted Ur III pairs (56/56 tablets, 693 line correspondences) are now live in BDTNS Remarks, credited by Manuel Molina.',
         hasPairs: true,
         capitals: ['ur'],
         projectSites: ['girsu', 'umma', 'drehem', 'ur'],
@@ -1757,7 +2508,7 @@
           [[30.96, 46.10], [26.23, 50.52], [23.59, 58.38], [27.33, 68.14]]
         ],
         civs: [
-          { name: 'Ur III Empire (Your BDTNS Pairs)', lat: 30.96, lon: 46.10, color: '#6bc48a', main: true, status: 'Written (~120,000 tablets)', cls: 'known', desc: 'Hyper-bureaucratic empire under Ur-Namma & Šulgi. Your 35 BDTNS-cited pairs come from here!' },
+          { name: 'Ur III Empire (35 BDTNS Pairs)', lat: 30.96, lon: 46.10, color: '#6bc48a', main: true, status: 'Written (~120,000 tablets)', cls: 'known', desc: 'Hyper-bureaucratic empire under Ur-Namma & Šulgi. All 35 BDTNS-cited pairs come from here.' },
           { name: 'Egypt: Middle Kingdom (Thebes)', lat: 25.70, lon: 32.65, color: '#7aa7e8', status: 'Written (Hieroglyphs)', cls: 'known', desc: 'First Intermediate Period ends as Mentuhotep II reunites Egypt (~2055 BC).' },
           { name: 'Elam (Shimashki)', lat: 32.19, lon: 48.26, color: '#e07a6e', status: 'Written / Rival', cls: 'known', desc: 'Major eastern rival — Elamite armies ultimately sack Ur in 2004 BC, ending Ur III.' },
           { name: 'Indus Valley ("Meluhha")', lat: 27.33, lon: 68.14, color: '#d4a359', status: 'Undeciphered Script', cls: 'arch', desc: 'Still active! Ur III tablets (e.g. UET 3, 1498 quoted by Molina) record "wood from Meluhha."' },
@@ -1880,9 +2631,11 @@
     // Tab switching
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = {
+      pairs: document.getElementById('tab-pairs'),
       quotes: document.getElementById('tab-quotes'),
       eras: document.getElementById('tab-eras'),
-      visuals: document.getElementById('tab-visuals')
+      visuals: document.getElementById('tab-visuals'),
+      algorithm: document.getElementById('tab-algorithm')
     };
 
     tabBtns.forEach(btn => {
@@ -1972,7 +2725,7 @@
           fillOpacity: 0.95
         }).addTo(mesoLayer);
 
-        marker.bindPopup(`<strong>${c.name}</strong> <span style="color:#666">(${c.sub})</span>${isCapital ? '<br/><em>★ Era Capital</em>' : ''}${isProject ? '<br/><em>★ Source of your matched tablets</em>' : ''}`);
+        marker.bindPopup(`<strong>${c.name}</strong> <span style="color:#666">(${c.sub})</span>${isCapital ? '<br/><em>★ Era Capital</em>' : ''}${isProject ? '<br/><em>★ Source of the matched tablets</em>' : ''}`);
 
         if (isCapital || isProject) {
           marker.bindTooltip(c.name, {
@@ -2109,6 +2862,111 @@
     });
     lb.addEventListener('click', () => lb.classList.remove('open'));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    // Tab 0: All 35 Credited Pairs
+    const PAIRS_DATA = [{"rank": 1, "id": "P135727_P212234", "score": 3073.4, "exported": 73, "aligned": 140, "prov": "Girsu", "date_cmp": "Same year; different months", "a": {"p": "P135727", "desig": "TUT 154", "museum": "VAT 02333", "city": "Berlin", "inst": "Vorderasiatisches Museum (Pergamon)", "date": "Amar-Suen.02.03.00 (us2 year)", "bdtns": "000504", "cdli_url": "https://cdli.earth/artifacts/135727", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P135727"}, "b": {"p": "P212234", "desig": "Hermitage 3, 025", "museum": "Erm 14976", "city": "St. Petersburg", "inst": "State Hermitage Museum", "date": "Amar-Suen.02.01.00 (us2 year)", "bdtns": "059383", "cdli_url": "https://cdli.earth/artifacts/212234", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P212234"}}, {"rank": 2, "id": "P108785_P202652", "score": 2523.2, "exported": 27, "aligned": 70, "prov": "Girsu", "date_cmp": "Different years", "a": {"p": "P108785", "desig": "CTNMC 53", "museum": "NMC 05406", "city": "Copenhagen", "inst": "National Museum of Denmark", "date": "Šulgi 34.00.00", "bdtns": "012174", "cdli_url": "https://cdli.earth/artifacts/108785", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108785"}, "b": {"p": "P202652", "desig": "PPAC 5, 0602", "museum": "BM 026952", "city": "London", "inst": "British Museum", "date": "Šulgi.33.00.00", "bdtns": "054695", "cdli_url": "https://cdli.earth/artifacts/202652", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P202652"}}, {"rank": 3, "id": "P122012_P144084", "score": 2385.3, "exported": 22, "aligned": 56, "prov": "Umma", "date_cmp": "Same year; different months", "a": {"p": "P122012", "desig": "Nik 2, 329", "museum": "GMII —", "city": "Moscow", "inst": "Pushkin State Museum of Fine Arts", "date": "Amar-Suen.05.07.00", "bdtns": "004568", "cdli_url": "https://cdli.earth/artifacts/122012", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P122012"}, "b": {"p": "P144084", "desig": "SAT 2, 0884", "museum": "YBC 03666", "city": "New Haven, CT", "inst": "Yale Babylonian Collection", "date": "Amar-Suen.05.05.00", "bdtns": "049067", "cdli_url": "https://cdli.earth/artifacts/144084", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P144084"}}, {"rank": 4, "id": "P134309_P212191", "score": 2187.3, "exported": 45, "aligned": 86, "prov": "Umma", "date_cmp": "Catalogue date incomplete", "a": {"p": "P134309", "desig": "TLB 03, 169", "museum": "LB 2436", "city": "Leiden", "inst": "Liagre Böhl Collection (NINO)", "date": "--.--.00.00", "bdtns": "014514", "cdli_url": "https://cdli.earth/artifacts/134309", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P134309"}, "b": {"p": "P212191", "desig": "SANTAG 6, 019", "museum": "Erm 14903", "city": "St. Petersburg", "inst": "State Hermitage Museum", "date": "Šulgi.38.00.00 (us2 year)", "bdtns": "047818", "cdli_url": "https://cdli.earth/artifacts/212191", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P212191"}}, {"rank": 5, "id": "P118426_P131591", "score": 1847.3, "exported": 42, "aligned": 74, "prov": "Puzriš-Dagan", "date_cmp": "Same year/month; different days", "a": {"p": "P118426", "desig": "MVN 15, 146", "museum": "RMC 033", "city": "Ithaca, NY", "inst": "Cornell University Library", "date": "Šulgi.47.02.21 (us2 year)", "bdtns": "034169", "cdli_url": "https://cdli.earth/artifacts/118426", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P118426"}, "b": {"p": "P131591", "desig": "TCL 02, 5501", "museum": "AO 05501", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Šulgi.47.02.22 (us2 year)", "bdtns": "002254", "cdli_url": "https://cdli.earth/artifacts/131591", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P131591"}}, {"rank": 6, "id": "P102171_P130376", "score": 1686.5, "exported": 35, "aligned": 69, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P102171", "desig": "ASJ 05, 081 1", "museum": "BM 017742", "city": "London", "inst": "British Museum", "date": "Amar-Suen.01.12.00", "bdtns": "025886", "cdli_url": "https://cdli.earth/artifacts/102171", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P102171"}, "b": {"p": "P130376", "desig": "STA 26", "museum": "PUL Ex 0154", "city": "Princeton, NJ", "inst": "Princeton University Library", "date": "--.--.03.00", "bdtns": "006160", "cdli_url": "https://cdli.earth/artifacts/130376", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P130376"}}, {"rank": 7, "id": "P102684_P429759", "score": 1640.2, "exported": 14, "aligned": 44, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P102684", "desig": "ASJ 19, 142 127", "museum": "BM 093831", "city": "London", "inst": "British Museum", "date": "Šulgi.36.00.00", "bdtns": "044692", "cdli_url": "https://cdli.earth/artifacts/102684", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P102684"}, "b": {"p": "P429759", "desig": "JCS 63, 036", "museum": "SM 1909.05.321", "city": "Cambridge, MA", "inst": "Harvard Museum of the Ancient Near East", "date": "", "bdtns": "173083", "cdli_url": "https://cdli.earth/artifacts/429759", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P429759"}}, {"rank": 8, "id": "P120437_P130355", "score": 1443.6, "exported": 27, "aligned": 78, "prov": "Umma", "date_cmp": "Same year/month; day unknown", "a": {"p": "P120437", "desig": "MVN 21, 200", "museum": "Erm 14975", "city": "St. Petersburg", "inst": "State Hermitage Museum", "date": "Amar-Suen.02.13.00 (intercalated)", "bdtns": "046002", "cdli_url": "https://cdli.earth/artifacts/120437", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P120437"}, "b": {"p": "P130355", "desig": "STA 05", "museum": "PUL Ex 0663", "city": "Princeton, NJ", "inst": "Princeton University Library", "date": "Amar-Suen.02.13.00 (intercalated)", "bdtns": "006139", "cdli_url": "https://cdli.earth/artifacts/130355", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P130355"}}, {"rank": 9, "id": "P108839_P134010", "score": 1417.4, "exported": 17, "aligned": 119, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P108839", "desig": "DAS 050", "museum": "AO 02680", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Ibbi-Suen.03.00.00", "bdtns": "028419", "cdli_url": "https://cdli.earth/artifacts/108839", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108839"}, "b": {"p": "P134010", "desig": "TIM 06, 05", "museum": "IM 052218", "city": "Baghdad", "inst": "Iraq Museum", "date": "Šulgi.--.00.00 (us2 year)", "bdtns": "016661", "cdli_url": "https://cdli.earth/artifacts/134010", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P134010"}}, {"rank": 10, "id": "P108840_P110743", "score": 1298.7, "exported": 8, "aligned": 146, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P108840", "desig": "DAS 051", "museum": "AO 02681", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Amar-Suen.08.00.00", "bdtns": "028420", "cdli_url": "https://cdli.earth/artifacts/108840", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108840"}, "b": {"p": "P110743", "desig": "ITT 2, 00873", "museum": "Ist L 00873", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "--.--.00.00", "bdtns": "031797", "cdli_url": "https://cdli.earth/artifacts/110743", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P110743"}}, {"rank": 11, "id": "P106553_P201727", "score": 1262.7, "exported": 20, "aligned": 59, "prov": "Umma", "date_cmp": "Same year; month unknown", "a": {"p": "P106553", "desig": "BIN 05, 119", "museum": "NBC 01335", "city": "New Haven, CT", "inst": "Nies Babylonian Collection (Yale)", "date": "Amar-Suen.08.00.00", "bdtns": "009703", "cdli_url": "https://cdli.earth/artifacts/106553", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P106553"}, "b": {"p": "P201727", "desig": "Nisaba 11, 21", "museum": "BM 104755", "city": "London", "inst": "British Museum", "date": "Amar-Suen.08.00.00", "bdtns": "057417", "cdli_url": "https://cdli.earth/artifacts/201727", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P201727"}}, {"rank": 12, "id": "P132408_P134010", "score": 1260.0, "exported": 18, "aligned": 70, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P132408", "desig": "TCTI 2, 02815", "museum": "Ist L 02815", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "--.--.00.00", "bdtns": "043586", "cdli_url": "https://cdli.earth/artifacts/132408", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P132408"}, "b": {"p": "P134010", "desig": "TIM 06, 05", "museum": "IM 052218", "city": "Baghdad", "inst": "Iraq Museum", "date": "Šulgi.--.00.00 (us2 year)", "bdtns": "016661", "cdli_url": "https://cdli.earth/artifacts/134010", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P134010"}}, {"rank": 13, "id": "P108850_P132403", "score": 1250.7, "exported": 52, "aligned": 81, "prov": "Girsu", "date_cmp": "Same year/month; different days", "a": {"p": "P108850", "desig": "DAS 068", "museum": "AO 02447", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Šū-Suen.02.04.05 (us2 year)", "bdtns": "028430", "cdli_url": "https://cdli.earth/artifacts/108850", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108850"}, "b": {"p": "P132403", "desig": "TCTI 2, 02810", "museum": "Ist L 02810", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Šū-Suen.02.04.26 (us2 year)", "bdtns": "043581", "cdli_url": "https://cdli.earth/artifacts/132403", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P132403"}}, {"rank": 14, "id": "P115836_P129486", "score": 1236.4, "exported": 32, "aligned": 59, "prov": "Puzriš-Dagan", "date_cmp": "Same year/month; day unknown", "a": {"p": "P115836", "desig": "MVN 09, 196", "museum": "Cherkasky 02", "city": "Brooklyn, New York, NY", "inst": "Brooklyn Museum", "date": "Šū-Suen.06.12d.00 (intercalated)", "bdtns": "022559", "cdli_url": "https://cdli.earth/artifacts/115836", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P115836"}, "b": {"p": "P129486", "desig": "SET 076", "museum": "Anonymous 129486", "city": "", "inst": "", "date": "Šū-Suen.06.12d.00 (intercalated)", "bdtns": "013998", "cdli_url": "https://cdli.earth/artifacts/129486", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P129486"}}, {"rank": 15, "id": "P144992_P212235", "score": 1212.1, "exported": 15, "aligned": 37, "prov": "Umma", "date_cmp": "Same year; month unknown", "a": {"p": "P144992", "desig": "SAT 3, 1792", "museum": "YBC 09801", "city": "New Haven, CT", "inst": "Yale Babylonian Collection", "date": "Šū-Suen.07.00.00", "bdtns": "049975", "cdli_url": "https://cdli.earth/artifacts/144992", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P144992"}, "b": {"p": "P212235", "desig": "SANTAG 6, 321", "museum": "Erm 14977", "city": "St. Petersburg", "inst": "State Hermitage Museum", "date": "Šū-Suen.07.00.00", "bdtns": "048120", "cdli_url": "https://cdli.earth/artifacts/212235", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P212235"}}, {"rank": 16, "id": "P110767_P134010", "score": 1181.7, "exported": 17, "aligned": 96, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P110767", "desig": "ITT 2, 00897", "museum": "Ist L 00897", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Ibbi-Suen.03.00.00", "bdtns": "031812", "cdli_url": "https://cdli.earth/artifacts/110767", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P110767"}, "b": {"p": "P134010", "desig": "TIM 06, 05", "museum": "IM 052218", "city": "Baghdad", "inst": "Iraq Museum", "date": "Šulgi.--.00.00 (us2 year)", "bdtns": "016661", "cdli_url": "https://cdli.earth/artifacts/134010", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P134010"}}, {"rank": 17, "id": "P100987_P128649", "score": 1181.0, "exported": 3, "aligned": 46, "prov": "Puzriš-Dagan", "date_cmp": "Uncertain catalogue date", "a": {"p": "P100987", "desig": "Amorites 22", "museum": "OIM A02790", "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)", "date": "Šū-Suen.06.00.20", "bdtns": "015044", "cdli_url": "https://cdli.earth/artifacts/100987", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P100987"}, "b": {"p": "P128649", "desig": "SA 085", "museum": "Souvay 72", "city": "Chicago, IL", "inst": "DePaul University Special Collections", "date": "Šū-Suen.06.00.00 ?", "bdtns": "006299", "cdli_url": "https://cdli.earth/artifacts/128649", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P128649"}}, {"rank": 18, "id": "P110797_P320470", "score": 1159.6, "exported": 4, "aligned": 30, "prov": "Girsu", "date_cmp": "Same year/month; day unknown", "a": {"p": "P110797", "desig": "ITT 2, 00927", "museum": "Ist L 00927", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Amar-Suen.08.05.00", "bdtns": "031828", "cdli_url": "https://cdli.earth/artifacts/110797", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P110797"}, "b": {"p": "P320470", "desig": "CM 26, 095", "museum": "BM 019357", "city": "London", "inst": "British Museum", "date": "Amar-Suen.08.05.21", "bdtns": "040837", "cdli_url": "https://cdli.earth/artifacts/320470", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P320470"}}, {"rank": 19, "id": "P108839_P110767", "score": 1111.2, "exported": 15, "aligned": 91, "prov": "Girsu", "date_cmp": "Same year; month unknown", "a": {"p": "P108839", "desig": "DAS 050", "museum": "AO 02680", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Ibbi-Suen.03.00.00", "bdtns": "028419", "cdli_url": "https://cdli.earth/artifacts/108839", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108839"}, "b": {"p": "P110767", "desig": "ITT 2, 00897", "museum": "Ist L 00897", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Ibbi-Suen.03.00.00", "bdtns": "031812", "cdli_url": "https://cdli.earth/artifacts/110767", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P110767"}}, {"rank": 20, "id": "P125371_P201728", "score": 1101.5, "exported": 3, "aligned": 20, "prov": "Umma", "date_cmp": "Catalogue date incomplete", "a": {"p": "P125371", "desig": "OrSP 47-49, 482", "museum": "VAT 07038", "city": "Berlin", "inst": "Vorderasiatisches Museum (Pergamon)", "date": "--.--.00.00", "bdtns": "007540", "cdli_url": "https://cdli.earth/artifacts/125371", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P125371"}, "b": {"p": "P201728", "desig": "Nisaba 11, 24", "museum": "BM 104758", "city": "London", "inst": "British Museum", "date": "00.00.00.00", "bdtns": "057420", "cdli_url": "https://cdli.earth/artifacts/201728", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P201728"}}, {"rank": 21, "id": "P320470_P416115", "score": 1094.4, "exported": 3, "aligned": 31, "prov": "Girsu", "date_cmp": "Same year/month; different days", "a": {"p": "P320470", "desig": "CM 26, 095", "museum": "BM 019357", "city": "London", "inst": "British Museum", "date": "Amar-Suen.08.05.21", "bdtns": "040837", "cdli_url": "https://cdli.earth/artifacts/320470", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P320470"}, "b": {"p": "P416115", "desig": "TCTI 3, 06459", "museum": "Ist L 06459", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Amar-Suen.08.05.23", "bdtns": "191579", "cdli_url": "https://cdli.earth/artifacts/416115", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P416115"}}, {"rank": 22, "id": "P102390_P500226", "score": 1089.0, "exported": 24, "aligned": 49, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P102390", "desig": "ASJ 09, 335 11", "museum": "BM 017763", "city": "London", "inst": "British Museum", "date": "00.00.00.00", "bdtns": "029191", "cdli_url": "https://cdli.earth/artifacts/102390", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P102390"}, "b": {"p": "P500226", "desig": "CTPSM 1, 042", "museum": "GMII 0297", "city": "Moscow", "inst": "Pushkin State Museum of Fine Arts", "date": "Šulgi.47.02.00", "bdtns": "195028", "cdli_url": "https://cdli.earth/artifacts/500226", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P500226"}}, {"rank": 23, "id": "P108482_P109958", "score": 1073.2, "exported": 13, "aligned": 111, "prov": "Girsu", "date_cmp": "Different years", "a": {"p": "P108482", "desig": "CT 05, pl. 29-32, BM 019024", "museum": "BM 019024", "city": "London", "inst": "British Museum", "date": "Šulgi.45.00.00 (us2 year)", "bdtns": "000161", "cdli_url": "https://cdli.earth/artifacts/108482", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108482"}, "b": {"p": "P109958", "desig": "HLC 080 (pl. 034)", "museum": "OIM A31749", "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)", "date": "Šulgi.46.00.00", "bdtns": "000956", "cdli_url": "https://cdli.earth/artifacts/109958", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P109958"}}, {"rank": 24, "id": "P108478_P109958", "score": 1072.6, "exported": 14, "aligned": 110, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P108478", "desig": "CT 05, pl. 21-24, BM 012913", "museum": "BM 012913", "city": "London", "inst": "British Museum", "date": "Šulgi.--.00.00", "bdtns": "000157", "cdli_url": "https://cdli.earth/artifacts/108478", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108478"}, "b": {"p": "P109958", "desig": "HLC 080 (pl. 034)", "museum": "OIM A31749", "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)", "date": "Šulgi.46.00.00", "bdtns": "000956", "cdli_url": "https://cdli.earth/artifacts/109958", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P109958"}}, {"rank": 25, "id": "P132391_P320470", "score": 1067.2, "exported": 14, "aligned": 28, "prov": "Girsu", "date_cmp": "Same year/month; different days", "a": {"p": "P132391", "desig": "TCTI 2, 02797", "museum": "Ist L 02797", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Amar-Suen.08.05.22", "bdtns": "043569", "cdli_url": "https://cdli.earth/artifacts/132391", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P132391"}, "b": {"p": "P320470", "desig": "CM 26, 095", "museum": "BM 019357", "city": "London", "inst": "British Museum", "date": "Amar-Suen.08.05.21", "bdtns": "040837", "cdli_url": "https://cdli.earth/artifacts/320470", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P320470"}}, {"rank": 26, "id": "P108839_P132408", "score": 1037.6, "exported": 10, "aligned": 56, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P108839", "desig": "DAS 050", "museum": "AO 02680", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Ibbi-Suen.03.00.00", "bdtns": "028419", "cdli_url": "https://cdli.earth/artifacts/108839", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108839"}, "b": {"p": "P132408", "desig": "TCTI 2, 02815", "museum": "Ist L 02815", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "--.--.00.00", "bdtns": "043586", "cdli_url": "https://cdli.earth/artifacts/132408", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P132408"}}, {"rank": 27, "id": "P114023_P121686", "score": 1022.5, "exported": 9, "aligned": 29, "prov": "Umma", "date_cmp": "Different years", "a": {"p": "P114023", "desig": "MVN 04, 071", "museum": "IB 066", "city": "Rome", "inst": "Pontificio Istituto Biblico", "date": "Amar-Suen.06.00.00", "bdtns": "018541", "cdli_url": "https://cdli.earth/artifacts/114023", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P114023"}, "b": {"p": "P121686", "desig": "Nebraska 01", "museum": "UNSM —", "city": "Lincoln, NE", "inst": "University of Nebraska State Museum", "date": "Amar-Suen.05.09.00", "bdtns": "015256", "cdli_url": "https://cdli.earth/artifacts/121686", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P121686"}}, {"rank": 28, "id": "P320470_P416114", "score": 956.7, "exported": 13, "aligned": 32, "prov": "Girsu", "date_cmp": "Same year/month; different days", "a": {"p": "P320470", "desig": "CM 26, 095", "museum": "BM 019357", "city": "London", "inst": "British Museum", "date": "Amar-Suen.08.05.21", "bdtns": "040837", "cdli_url": "https://cdli.earth/artifacts/320470", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P320470"}, "b": {"p": "P416114", "desig": "TCTI 3, 06457", "museum": "Ist L 06457", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Amar-Suen.08.05.26", "bdtns": "191576", "cdli_url": "https://cdli.earth/artifacts/416114", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P416114"}}, {"rank": 29, "id": "P108482_P127987", "score": 946.0, "exported": 17, "aligned": 106, "prov": "Girsu", "date_cmp": "Different years", "a": {"p": "P108482", "desig": "CT 05, pl. 29-32, BM 019024", "museum": "BM 019024", "city": "London", "inst": "British Museum", "date": "Šulgi.45.00.00 (us2 year)", "bdtns": "000161", "cdli_url": "https://cdli.earth/artifacts/108482", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108482"}, "b": {"p": "P127987", "desig": "RA 067, 187", "museum": "AO 04635", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Amar-Suen.02.00.00", "bdtns": "017057", "cdli_url": "https://cdli.earth/artifacts/127987", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P127987"}}, {"rank": 30, "id": "P108388_P123189", "score": 944.7, "exported": 14, "aligned": 72, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P108388", "desig": "CST 881 +", "museum": "BM 013650 + JRL 0881", "city": "London", "inst": "British Museum", "date": "00.00.10.00", "bdtns": "029334", "cdli_url": "https://cdli.earth/artifacts/108388", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108388"}, "b": {"p": "P123189", "desig": "OTR 254", "museum": "CULC 173", "city": "New York, NY", "inst": "Columbia University Libraries", "date": "00.00.10.00", "bdtns": "001524", "cdli_url": "https://cdli.earth/artifacts/123189", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P123189"}}, {"rank": 31, "id": "P109958_P127987", "score": 938.4, "exported": 11, "aligned": 111, "prov": "Girsu", "date_cmp": "Different years", "a": {"p": "P109958", "desig": "HLC 080 (pl. 034)", "museum": "OIM A31749", "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)", "date": "Šulgi.46.00.00", "bdtns": "000956", "cdli_url": "https://cdli.earth/artifacts/109958", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P109958"}, "b": {"p": "P127987", "desig": "RA 067, 187", "museum": "AO 04635", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Amar-Suen.02.00.00", "bdtns": "017057", "cdli_url": "https://cdli.earth/artifacts/127987", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P127987"}}, {"rank": 32, "id": "P108850_P132404", "score": 924.7, "exported": 30, "aligned": 65, "prov": "Girsu", "date_cmp": "Same year; different months", "a": {"p": "P108850", "desig": "DAS 068", "museum": "AO 02447", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Šū-Suen.02.04.05 (us2 year)", "bdtns": "028430", "cdli_url": "https://cdli.earth/artifacts/108850", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108850"}, "b": {"p": "P132404", "desig": "TCTI 2, 02811", "museum": "Ist L 02811", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Šū-Suen.02.05.00 (us2 year)", "bdtns": "043582", "cdli_url": "https://cdli.earth/artifacts/132404", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P132404"}}, {"rank": 33, "id": "P500114_P253794", "score": 923.4, "exported": 14, "aligned": 39, "prov": "Umma", "date_cmp": "Catalogue date incomplete", "a": {"p": "P500114", "desig": "Vanderroost diss. p. 202-210, T 06", "museum": "Anonymous 500114", "city": "", "inst": "", "date": "--.--.--.--", "bdtns": "171453", "cdli_url": "https://cdli.earth/artifacts/500114", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P500114"}, "b": {"p": "P253794", "desig": "CUSAS 39, 131", "museum": "MS 4764", "city": "Oslo / London", "inst": "The Schøyen Collection", "date": "Amar-Suen.03.05.00", "bdtns": "170133", "cdli_url": "https://cdli.earth/artifacts/253794", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P253794"}}, {"rank": 34, "id": "P112501_P142517", "score": 920.2, "exported": 7, "aligned": 71, "prov": "Umma", "date_cmp": "Uncertain catalogue date", "a": {"p": "P112501", "desig": "YNER 08, 09", "museum": "MLC 02602", "city": "New Haven, CT (orig. NYC)", "inst": "Morgan Library Collection (at Yale)", "date": "Amar-Suen.06.11.00 ?", "bdtns": "024115", "cdli_url": "https://cdli.earth/artifacts/112501", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P112501"}, "b": {"p": "P142517", "desig": "YOS 18, 123", "museum": "BC 002908", "city": "New Haven, CT", "inst": "Yale Babylonian Collection", "date": "Amar-Suen.09.00.00", "bdtns": "034755", "cdli_url": "https://cdli.earth/artifacts/142517", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P142517"}}, {"rank": 35, "id": "P102263_P112956", "score": 906.2, "exported": 11, "aligned": 32, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P102263", "desig": "ASJ 08, 346 2", "museum": "unknown", "city": "", "inst": "", "date": "--.--.00.00", "bdtns": "028810", "cdli_url": "https://cdli.earth/artifacts/102263", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P102263"}, "b": {"p": "P112956", "desig": "Mes 05-06, 300", "museum": "BM 014615", "city": "London", "inst": "British Museum", "date": "Šulgi.36.00.00", "bdtns": "015999", "cdli_url": "https://cdli.earth/artifacts/112956", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P112956"}}];
+
+    function escHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderSideCell(s) {
+      const locParts = [s.museum, s.city].filter(Boolean).join(' · ');
+      const titleAttr = s.inst ? ` title="${escHtml(s.inst)}"` : '';
+      return `
+        <div class="tablet-desig">${escHtml(s.desig)}</div>
+        <div class="tablet-loc"${titleAttr}>${escHtml(locParts || 'Unlocated')}</div>
+        ${s.date ? `<div class="tablet-date">${escHtml(s.date)}</div>` : ''}
+        <div class="tablet-links">
+          <a class="pill-link bdtns" href="https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=${encodeURIComponent(s.bdtns)}" target="_blank" rel="noopener">BDTNS ${escHtml(s.bdtns)} ↗</a>
+          <a class="pill-link" href="${escHtml(s.cdli_url)}" target="_blank" rel="noopener">${escHtml(s.p)} ↗</a>
+        </div>
+      `;
+    }
+
+    let activeProv = 'all';
+    const pairsTbody = document.getElementById('pairsTbody');
+    const pairsCount = document.getElementById('pairsCount');
+    const pairSearch = document.getElementById('pairSearch');
+
+    function renderPairsTable() {
+      const q = (pairSearch.value || '').trim().toLowerCase();
+      const filtered = PAIRS_DATA.filter(p => {
+        if (activeProv !== 'all' && p.prov !== activeProv) return false;
+        if (!q) return true;
+        const hay = [
+          p.id, p.prov, p.date_cmp,
+          p.a.p, p.a.desig, p.a.museum, p.a.city, p.a.inst, p.a.bdtns, p.a.date,
+          p.b.p, p.b.desig, p.b.museum, p.b.city, p.b.inst, p.b.bdtns, p.b.date
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      pairsCount.textContent = `Showing ${filtered.length} of ${PAIRS_DATA.length}`;
+      if (!filtered.length) {
+        pairsTbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);padding:20px;text-align:center;">No matching pairs.</td></tr>';
+        return;
+      }
+
+      pairsTbody.innerHTML = filtered.map(p => `
+        <tr>
+          <td class="pair-rank">${p.rank}</td>
+          <td>${renderSideCell(p.a)}</td>
+          <td>${renderSideCell(p.b)}</td>
+          <td>
+            <span class="prov-badge">${escHtml(p.prov)}</span>
+            <div class="date-cmp-text">${escHtml(p.date_cmp)}</div>
+            <span class="credited-badge">BDTNS Credited</span>
+          </td>
+          <td>
+            <div class="match-num">${p.exported} exact lines</div>
+            <div class="match-sub">${p.aligned} aligned · score ${Math.round(p.score)}</div>
+            <a class="compare-btn" href="https://ermanreads.com/ur3/#${encodeURIComponent(p.id)}" target="_blank" rel="noopener">Compare in /ur3/ ↗</a>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('#pairFilters .pair-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#pairFilters .pair-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeProv = btn.dataset.prov;
+        renderPairsTable();
+      });
+    });
+    pairSearch.addEventListener('input', renderPairsTable);
+    renderPairsTable();
+
+    // Tab 4: Interactive df -> IDF weight simulator
+    const dfSlider = document.getElementById('dfSimSlider');
+    const dfReadout = document.getElementById('dfSimReadout');
+    const dfBar = document.getElementById('dfBarFill');
+    const dfNote = document.getElementById('dfSimNote');
+    const N_CORPUS = 135254;
+    const MAX_W = Math.log(N_CORPUS / 2);
+
+    function updateDfSim() {
+      const df = Number(dfSlider.value);
+      if (df <= 12) {
+        const w = Math.log(N_CORPUS / df);
+        dfReadout.textContent = `df = ${df} → weight ${w.toFixed(2)}`;
+        dfReadout.style.color = 'var(--green)';
+        dfBar.style.width = `${Math.round((w / MAX_W) * 100)}%`;
+        dfBar.style.background = 'var(--green)';
+        dfNote.textContent = df === 2
+          ? 'Appears on only 2 tablets in the entire corpus — maximum signal (11.12 pts).'
+          : `Kept (df ≤ 12): rare enough to carry ${w.toFixed(2)} pts toward the pair score.`;
+      } else {
+        dfReadout.textContent = `df = ${df} → weight 0 (discarded)`;
+        dfReadout.style.color = 'var(--red)';
+        dfBar.style.width = '0%';
+        dfBar.style.background = 'var(--red)';
+        dfNote.textContent = `Above the df ≤ 12 cutoff — treated as administrative boilerplate and dropped automatically.`;
+      }
+    }
+    dfSlider.addEventListener('input', updateDfSim);
+    updateDfSim();
   </script>
 </body>
 </html>
