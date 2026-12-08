@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumerian Archives — Historical Validation &amp; Era Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1e222b;
+      --border: #2a303d;
+      --text: #e8ebf0;
+      --muted: #9aa3b2;
+      --accent: #d4a359;
+      --accent-soft: rgba(212, 163, 89, 0.14);
+      --green: #6bc48a;
+      --green-soft: rgba(107, 196, 138, 0.12);
+      --blue: #7aa7e8;
+      --blue-soft: rgba(122, 167, 232, 0.14);
+      --red: #e07a6e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      padding: 32px 20px 80px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 33px);
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* Top Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #3f485c;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Quote Tab Styles */
+    .summary-box {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 32px;
+    }
+
+    .summary-box h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    .summary-box p {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+    }
+
+    .summary-box p:last-child { margin-bottom: 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    nav.toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    nav.toc a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    section { margin-bottom: 42px; }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .author { font-size: 16px; font-weight: 700; color: var(--text); }
+    .role { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .badge.warn {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.highlight {
+      background: rgba(212, 163, 89, 0.22);
+      color: #f4cb86;
+      border: 1px solid rgba(212, 163, 89, 0.5);
+    }
+
+    .quote-block {
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .quote-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    blockquote {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #f1f3f7;
+    }
+
+    .source-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .source-row a { color: var(--blue); text-decoration: none; font-weight: 500; }
+    .source-row a:hover { text-decoration: underline; }
+
+    /* ==========================================
+       TAB 2: INTERACTIVE ERA TIMELINE & MAP
+       ========================================== */
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .timeline-heading {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .nav-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mini-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Proportional X-axis bar */
+    .xaxis-wrap {
+      margin: 8px 0 14px;
+    }
+
+    .xaxis-bar {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #12151b;
+    }
+
+    .xaxis-seg {
+      position: relative;
+      height: 100%;
+      border: none;
+      border-right: 1px solid rgba(15, 17, 21, 0.85);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      padding: 0 4px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .xaxis-seg:last-child { border-right: none; }
+    .xaxis-seg:hover { filter: brightness(1.22); }
+    .xaxis-seg.active {
+      outline: 2px solid #ffffff;
+      outline-offset: -2px;
+      filter: brightness(1.28);
+      z-index: 2;
+    }
+
+    .xaxis-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    input[type="range"].era-slider {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .era-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .era-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .era-pill:hover { color: var(--text); border-color: #465066; }
+    .era-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .era-pill.has-pairs::after {
+      content: " ★";
+      color: var(--green);
+    }
+
+    /* Split Map + Detail Grid */
+    .era-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .era-grid { grid-template-columns: 1fr; }
+    }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .leaflet-map-box {
+      width: 100%;
+      height: 540px;
+      border-radius: 8px;
+      border: 1px solid #2b2720;
+      background: #1a1814;
+      z-index: 1;
+    }
+
+    /* Warm painted historical-atlas filter on the relief tiles */
+    .atlas-painted .leaflet-tile-pane {
+      filter: sepia(0.42) contrast(1.06) brightness(0.84) saturate(0.85);
+    }
+
+    .atlas-sat .leaflet-tile-pane {
+      filter: sepia(0.14) contrast(1.04) brightness(0.88);
+    }
+
+    .culture-banner {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .culture-banner.sumerian {
+      background: rgba(107, 196, 138, 0.16);
+      color: #8ee0aa;
+      border: 1px solid rgba(107, 196, 138, 0.4);
+    }
+
+    .culture-banner.semitic {
+      background: rgba(176, 138, 224, 0.16);
+      color: #d2b4f8;
+      border: 1px solid rgba(176, 138, 224, 0.4);
+    }
+
+    .civ-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .civ-mini-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .civ-mini-item:hover {
+      border-color: var(--accent);
+    }
+
+    .civ-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .civ-mini-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .civ-mini-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .compute-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .compute-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .compute-kpi.accent-kpi {
+      border-color: rgba(107, 196, 138, 0.45);
+      background: rgba(107, 196, 138, 0.06);
+    }
+
+    .compute-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compute-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .tablet-meter {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .tablet-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Tab 3: Gallery & Physical Scale */
+    .scale-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .scale-stage {
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: 20px 10px 10px;
+      margin-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scale-box {
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    .scale-box.clay {
+      background: linear-gradient(145deg, #c9a679, #8f6b43);
+      color: #1c130a;
+      border: 1px solid #dec197;
+    }
+
+    .scale-box.ref {
+      background: rgba(122, 167, 232, 0.14);
+      color: #a9c7f5;
+      border: 1.5px dashed rgba(122, 167, 232, 0.55);
+    }
+
+    .scale-caption {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 170px;
+      line-height: 1.4;
+    }
+
+    .scale-caption strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      background: #0b0d11;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .photo-card.slide img {
+      object-fit: contain;
+      background: #0b0d11;
+      height: 260px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 14, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--border);
+    }
+
+    .photo-card.contain img {
+      object-fit: contain;
+      padding: 10px;
+      background: #101319;
+    }
+
+    .photo-body {
+      padding: 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .photo-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .photo-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .photo-meta {
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .photo-meta a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .photo-meta a:hover { text-decoration: underline; }
+
+    .map-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .era-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .era-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .era-dates {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .era-kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kv-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .kv-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kv-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 3px;
+    }
+
+    .detail-section {
+      margin-top: 14px;
+    }
+
+    .detail-section h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 5px;
+    }
+
+    .detail-section p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .project-callout {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--green-soft);
+      border: 1px solid rgba(107, 196, 138, 0.35);
+      font-size: 13.5px;
+      color: #d8f3e1;
+    }
+
+    .project-callout.muted-callout {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .leaflet-map-box {
+      width: 100%;
+      height: 410px;
+      border-radius: 8px;
+      border: 1px solid #222938;
+      background: #0d1117;
+      z-index: 1;
+    }
+
+    .leaflet-map-box.world-box {
+      height: 390px;
+    }
+
+    .leaflet-container {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #0d1117;
+    }
+
+    .city-label-tip {
+      background: rgba(15, 17, 21, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e8ebf0;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    .city-label-tip.cap-tip {
+      border-color: rgba(212, 163, 89, 0.75);
+      color: #f7d59c;
+    }
+
+    .city-label-tip.proj-tip {
+      border-color: rgba(107, 196, 138, 0.75);
+      color: #9ce3b4;
+    }
+
+    .leaflet-tooltip-left.city-label-tip::before,
+    .leaflet-tooltip-right.city-label-tip::before,
+    .leaflet-tooltip-top.city-label-tip::before,
+    .leaflet-tooltip-bottom.city-label-tip::before {
+      display: none;
+    }
+
+    .map-style-toggle {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .style-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .style-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .world-section {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .world-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .world-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .civ-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .civ-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    .civ-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .civ-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .civ-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    .civ-tag.known {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .civ-tag.arch {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .civ-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Understanding Sumerian Archives: Verified Historian Quotes &amp; Chronological Map</h1>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="quotes" role="tab" aria-selected="true">1. Verified Historian Quotes</button>
+      <button class="tab-btn" data-tab="eras" role="tab" aria-selected="false">2. Interactive Era Map &amp; Timeline</button>
+      <button class="tab-btn" data-tab="visuals" role="tab" aria-selected="false">3. Excavation Sites &amp; Tablet Sizes</button>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: VERIFIED QUOTES
+         ========================================================= -->
+    <div id="tab-quotes" class="tab-panel active">
+      <div class="summary-box">
+        <h2>The Core Argument (Validated)</h2>
+        <p><strong>One-sentence summary:</strong> By scanning all 135,254 transliterated cuneiform tablets in CDLI, I computationally reconnected <strong>35 scattered Ur III administrative tablet pairs (56 tablets, 693 line correspondences)</strong> across global museums — recurring rosters and periodic accounts from the same ancient offices split up by early-1900s looting — all now officially recorded and credited in BDTNS.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">758 collections</div>
+            <div class="stat-label">Ur III tablets scattered across 40 countries (Molina 2016)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">214+ / 483+</div>
+            <div class="stat-label">Collections splitting Girsu &amp; Umma archives (Molina 2016)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">~70,000+</div>
+            <div class="stat-label">Tablets estimated looted from Girsu's Tablet Hill (Rey, BM)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">35 pairs / 56 tablets</div>
+            <div class="stat-label">Officially live in BDTNS Remarks, credited by M. Molina</div>
+          </div>
+        </div>
+      </div>
+
+      <section id="looting">
+        <h2 class="section-title"><span class="section-num">1</span> Looting, Lost Context &amp; Global Dispersal</h2>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Manuel Molina</div>
+              <div class="role">CSIC Madrid · Director of BDTNS (the scholar who credited your 35 Ur III pairs)</div>
+            </div>
+            <span class="badge">Verified · Open Access</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§3 — Lost archaeological context &amp; global scattering</div>
+            <blockquote>“Unfortunately, the immense majority of them were not excavated legitimately, so that essential information conveyed by their archaeological context has been lost forever. On the other hand, by their actions, looters and dealers have provoked the dispersion of the corpus in hundreds of small and large collections, which complicates the identification of the provenance of the tablets and the reconstruction of their archival relationships. Taken globally, Ur III texts can be found today in at least 758 collections in 40 different countries. Considered individually, the dispersion of some of the archives is also striking: the provincial archive of Girsu, which was in part officially excavated, is split up into at least 214 different collections; the archives of Umma and Puzriš-Dagān, which on the contrary were never excavated by archaeologists, except for a few recent campaigns (see below), are dispersed in at least 483 and 411 different collections respectively.”</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§22 — Girsu (1894): looters &amp; unrecorded early excavations</div>
+            <blockquote>“In 1894, Ernest de Sarzec excavated at Girsu (Tellō), the capital of the largest and richest province of the Ur III state, an enormous archive of some 30,000 cuneiform tablets, later identified with the provincial archive. Unfortunately, looters discovered the findspot shortly before De Sarzec’s excavation and sold thousands of tablets, mainly dated to the years between Šulgi 44 and Amar-Suen 5, to museums and private collectors. Besides, the archaeological methods of that time were not refined enough and, despite the fact that tablets were found stored on clay benches, their position and organization were not recorded.”</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§23 — Umma plundered from 1911 onward</div>
+            <blockquote>“The fate of the archives from Umma (Tell Ǧoḫa) and Puzriš-Dagān (Tell Drēhim) was much worse. These sites were intensively plundered since 1908/09 (Puzriš-Dagān) and 1911 (Umma). At Tell Drēhim, looters despoiled those known today as the ‘Shoe-archive’ and the ‘Treasure archive’, and notably the huge royal archive for cattle management, while the governor’s archive was extensively looted at Tell Ǧoḫa.”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span>M. Molina, “Archives and Bookkeeping in Southern Mesopotamia during the Ur III period,” <em>Comptabilités</em> 8 (2016)</span>
+            <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">OpenEdition Full Text ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Dr. Sébastien Rey</div>
+              <div class="role">Curator for Ancient Mesopotamia &amp; Director of the Girsu Project, The British Museum</div>
+            </div>
+            <span class="badge">Official BM Subtitles</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">00:01:05 – 00:01:26 · Early French excavations at Girsu</div>
+            <blockquote>“The site was excavated by a team of French archaeologists in the late 19th and early 20th centuries. Now this was the pioneering age of archaeology in Iraq. Most of the remains, including the finds, were unearthed at great speed and they were poorly recorded.”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span><em>Excavating Cuneiform Tablets in Iraq with the Girsu Project | Curator's Corner S8 Ep3</em> (The British Museum)</span>
+            <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=65s" target="_blank" rel="noopener">Watch at 01:05 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Dr. Sébastien Rey</div>
+              <div class="role">BISI May Lecture at the British Academy (London)</div>
+            </div>
+            <span class="badge warn">YouTube Auto-Captions</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">00:39:53 – 00:40:37 · Scale of looting on Girsu's Tablet Hill</div>
+            <blockquote>“Now, this was named Tablet Hill or the Mound of the Tablets after the disastrous looting and excavation that took place in the late 19th and early 20th centuries. Tablet Hill is arguably and sadly one of, if not the most damaged and looted mounds, archaeological mounds anywhere in the world. And just to give you a sense, a sense as well as the scale of the disaster. We estimate that 70,000 perhaps more [cuneiform clay] tablets have been looted from this site in the late 19th and early 20th century.”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span><em>Dr Sébastien Rey and Dr Ebru Torun on The Girsu Project in Iraq</em> (BISI). Note: “[cuneiform clay]” normalized from ASR “uniform plate”.</span>
+            <a href="https://www.youtube.com/watch?v=lMnj4FAHZuc&amp;t=2393s" target="_blank" rel="noopener">Watch at 39:53 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="bureaucracy">
+        <h2 class="section-title"><span class="section-num">2</span> Why Sumerian Bureaucracy Produces Both Recurring Series &amp; Exact Copies</h2>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Manuel Molina</div>
+              <div class="role">CSIC Madrid · Why non-duplicate tablets share near-verbatim passages</div>
+            </div>
+            <span class="badge">Verified · Open Access</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§28 — Interconnected chains of documents</div>
+            <blockquote>“As said above, the great majority of our texts come from large institutions, i.e. provincial or royal archives, and are therefore chiefly of type c. This also means that they kept track of where items were at any one time, repeatedly mentioning them in several different documents. Theoretically, it would be possible to follow the passage of an item over offices, workshops or elsewhere in the institution, through an interconnected chain of documents, from its arrival until its expenditure or final destination.”</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§33–34 — Monthly/annual summaries quoting original tablets almost verbatim</div>
+            <blockquote>“Tablets from containers were digested into monthly and annual summaries, of which several specimens have survived. ... Actually, in large institutions, simple records and summary accounts were two levels of recording and archiving that coexisted for very long periods.” (§33)<br /><br />“Sometimes, original documents upon which the summary was based were quoted almost verbatim, and at others the information from small or large groups of texts was combined.” (§34)</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§41 &amp; §44 — Year-to-year continuity, worker rosters &amp; the open gap</div>
+            <blockquote>“Section a was evidently written on the basis of a similar balanced account for the previous year, while section c was prepared after the individual receipts presented by the foreman. For the writing of section b, detailed inspection lists of workers, some of which have survived, were most probably used.” (§41)<br /><br />“Their potentiality for research on the history of economy and administration, and, in general, for the history of early Mesopotamia, is immense. However, their archival relationships and contents are still imperfectly understood.” (§44)</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span>M. Molina, <em>Comptabilités</em> 8 (2016), §§28, 33–34, 41, 44</span>
+            <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">OpenEdition Full Text ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Prof. Jacob L. Dahl</div>
+              <div class="role">University of Oxford · Co-director of CDLI</div>
+            </div>
+            <span class="badge">Verified · Open Access</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§1 &amp; §3 — Why exact copies (gaba-ri kišib-ba) existed and why matching them failed by eye</div>
+            <blockquote>“Among the tens of thousands of sealed and unsealed Ur III documents that have been published to date a couple of hundred unsealed documents have the subscript gaba-ri kišib-ba, ‘copy of a sealed document’ ... So far, the search for the expected administrative pair of a sealed document and its corresponding copy has been futile.” (§1)<br /><br />“Most Umma duplicates relate to the administration of the ‘estate’ of the governor, and there is evidence to suggest that Umma duplicates were those documents the governor kept while posting the originals to Ur for inspection...” (§3)</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§6 — Direct call to reconstruct the ancient archives across the whole corpus</div>
+            <blockquote>“In all likelihood, a renewed study of the entire body of Ur III administrative texts, with the goal of reconstructing their ancient archives, will provide us with numerous examples of such Umma sealed documents and their copies...”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span>J. L. Dahl, “A Note on Ur III Text Duplicates,” <em>CDLB</em> 2003:5</span>
+            <a href="https://cdli.earth/articles/cdlb/2003-5" target="_blank" rel="noopener">CDLI Full Text ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="why-it-matters">
+        <h2 class="section-title"><span class="section-num">3</span> Why Reconnecting Scattered Administrative Tablets Matters</h2>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Dr. Jon Taylor</div>
+              <div class="role">Curator of Cuneiform Collections, The British Museum</div>
+            </div>
+            <span class="badge">Official BM Subtitles</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">00:15:59 – 00:16:34 · Putting bureaucratic paperwork back into dossiers</div>
+            <blockquote>“And in order to make the most use out of these tablets, we need to put them back into groups if we can, because individually they're not particularly exciting. They're not a great story of literature or they're not, you know, the heartfelt pleas from one person to another. It's administrative material. It's paperwork. It's bureaucracy. But when you put them together into these groups, you can understand perhaps the career of an official. You can understand perhaps the scale of the economy, how things are moving around. And you can understand, you know, life in the ancient city. Once you collect them back into what might have been their archives, if you like. The dossier that they came from.”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span><em>Excavating Cuneiform Tablets in Iraq with the Girsu Project | Curator's Corner S8 Ep3</em> (The British Museum)</span>
+            <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=959s" target="_blank" rel="noopener">Watch at 15:59 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Christina Tsouparopoulou (quoting Norman Yoffee, 1982)</div>
+              <div class="role">Cuneiform Digital Library Journal (CDLJ) · Computational / database archive reconstruction</div>
+            </div>
+            <span class="badge">Verified · Open Access</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§2.2.1 — Reconstructing “artificial archives” when provenance is missing</div>
+            <blockquote>“Unfortunately, the scarce archaeological information on the location of the tablets make it very difficult to check independently any reconstruction of the bureaucratic organization. However, to begin to understand the material properly it is still useful to create ‘artificial’ archives. As Yoffee (1982: 350) has pointed out, ‘[t]he purpose of creating “artificial archives” (for the convenience of the modern analyst) is to group related kinds of activities, to ascertain the personnel engaged in executing these activities, and thus to bring together disparate elements in order to perceive the larger system that binds them together.’”</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§2.2.9 — Role of CDLI &amp; BDTNS in searching across dispersed tablets</div>
+            <blockquote>“This approach to the material, which has almost doubled in quantity since the pioneering earlier work, has been facilitated by the online databases of CDLI and BDTNS, that make possible multiple quick searches, using a variety of criteria.”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span>C. Tsouparopoulou, “A Reconstruction of the Puzriš-Dagan Central Livestock Agency,” <em>CDLJ</em> 2013:2</span>
+            <a href="https://cdli.earth/articles/cdlj/2013-2" target="_blank" rel="noopener">CDLI Full Text ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: INTERACTIVE ERA TIMELINE & MAP
+         ========================================================= -->
+    <div id="tab-eras" class="tab-panel">
+      <div class="compute-strip" title="Overall cuneiform numbers and verified BDTNS scope">
+        <div class="compute-kpi">
+          <div class="compute-num">~500,000+</div>
+          <div class="compute-label">Cuneiform tablets known worldwide across all eras (353,283 catalogued in CDLI)</div>
+        </div>
+        <div class="compute-kpi">
+          <div class="compute-num">135,254</div>
+          <div class="compute-label">Readable digital tablets scanned by our algorithm (9.15B possible pairs)</div>
+        </div>
+        <div class="compute-kpi">
+          <div class="compute-num">~111,000</div>
+          <div class="compute-label">Surviving Ur III tablets in CDLI (~120k globally, from just 108 years)</div>
+        </div>
+        <div class="compute-kpi accent-kpi">
+          <div class="compute-num" style="color:var(--green);">35 pairs / 56 tablets</div>
+          <div class="compute-label">Registered Ur III matches (693 lines) now live &amp; credited in BDTNS</div>
+        </div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-top">
+          <div class="timeline-heading">Proportional Chronology (3400 BC → 600 BC · 2,800 Years)</div>
+          <div class="nav-controls">
+            <button class="mini-btn" id="prevEraBtn">← Prev</button>
+            <button class="mini-btn" id="nextEraBtn">Next →</button>
+          </div>
+        </div>
+
+        <div class="xaxis-wrap">
+          <div class="xaxis-bar" id="xaxisBar"></div>
+          <div class="xaxis-ticks">
+            <span>3400 BC (First writing)</span>
+            <span>2700 BC</span>
+            <span>2334 BC (Akkad)</span>
+            <span>2112 BC (Ur III)</span>
+            <span>1600 BC</span>
+            <span>612 BC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-grid">
+        <!-- SINGLE UNIFIED HISTORICAL ATLAS MAP -->
+        <div class="map-card">
+          <div class="map-header">
+            <strong style="color:var(--text);">Ancient Near East</strong>
+            <div class="map-style-toggle" aria-label="Map style">
+              <button class="style-btn active" data-style="painted">Painted Atlas</button>
+              <button class="style-btn" data-style="satellite">Satellite</button>
+            </div>
+          </div>
+
+          <div id="mesoMap" class="leaflet-map-box atlas-painted"></div>
+
+          <div class="map-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:#f0be6e;box-shadow:0 0 0 3px rgba(212,163,89,0.3);"></span> Capital</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#6bc48a;"></span> Your tablet sites</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#7aa7e8;"></span> Contemporary neighbors</span>
+            <span class="leg-item" style="margin-left:auto;color:var(--accent);font-weight:600;" id="mapEraTag"></span>
+          </div>
+        </div>
+
+        <!-- ERA DETAILS + CONTEMPORARY CIVILIZATIONS SIDEBAR -->
+        <div class="detail-card" id="eraDetail"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 3: EXCAVATION SITES & TABLET PHYSICAL SIZES
+         ========================================================= -->
+    <div id="tab-visuals" class="tab-panel">
+      <div class="scale-card">
+        <div class="eyebrow" style="margin-bottom:4px;">Physical Scale · Drawn to Exact Proportions (1 cm = 8 px)</div>
+        <h2 style="margin:0 0 6px;font-size:20px;">How Big Is a Cuneiform Tablet Actually?</h2>
+        <p style="margin:0;color:var(--muted);font-size:14.5px;">Most people picture giant stone slabs — in reality, everyday Ur III administrative receipts are <strong>tiny palm-sized clay cushions (4–5 cm)</strong>, smaller than a credit card, while rare annual summaries grow to the size of a hardcover book / iPad (Molina 2016, §4).</p>
+
+        <div class="scale-stage">
+          <div class="scale-item">
+            <div class="scale-box clay" style="width:36px;height:40px;">4×5<br/>cm</div>
+            <div class="scale-caption"><strong>Typical Ur III Receipt</strong>5–15 lines · fits in your palm like a postage stamp / AirPods case</div>
+          </div>
+          <div class="scale-item">
+            <div class="scale-box ref" style="width:68px;height:43px;">8.5 × 5.4 cm</div>
+            <div class="scale-caption"><strong>Credit Card</strong>(modern reference)</div>
+          </div>
+          <div class="scale-item">
+            <div class="scale-box ref" style="width:60px;height:120px;">7.5 × 15<br/>cm</div>
+            <div class="scale-caption"><strong>Smartphone</strong>(modern reference)</div>
+          </div>
+          <div class="scale-item">
+            <div class="scale-box clay" style="width:160px;height:168px;font-size:13px;">~20 × 21 cm<br/><span style="font-weight:500;font-size:11px;">12-column ledger</span></div>
+            <div class="scale-caption"><strong>Giant Annual Summary</strong>(e.g. UET 3, 1498 · digests ~400 daily tablets)</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title"><span class="section-num">A</span> Latest Girsu (Tello) Rescue Excavations &amp; Looting (British Museum 2022–2025 · click any image to zoom)</h2>
+      <div class="photo-grid">
+        <div class="photo-card slide">
+          <img src="assets/girsu_frames/bisi_01_tablet_hill_looting.jpg" alt="Tablet Hill Tell V 1899 vs 2022 and giant crater aerial view" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Girsu’s “Tablet Hill” (1899 vs. 2022) — A Giant Crater</h3>
+              <p class="photo-desc">British Museum slide comparing the 1899 excavation of Tell V with the site today: an enormous crater from late-19th/early-20th century looting (~70,000+ tablets estimated looted from this single mound).</p>
+            </div>
+            <div class="photo-meta">
+              <span>Dr. Sébastien Rey · BISI Lecture (40:15)</span>
+              <a href="https://www.youtube.com/watch?v=lMnj4FAHZuc&amp;t=2415s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card slide">
+          <img src="assets/girsu_frames/bisi_02_state_archive_rooms.jpg" alt="Linking looted tablets with newly excavated archive rooms on Tablet Hill" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Inside the Ancient State Archive Rooms (Tablet Hill)</h3>
+              <p class="photo-desc">Newly exposed mudbrick archive rooms &amp; walls on Tablet Hill — literally titled <em>“Linking looted tablets with newly excavated tablets → Recontextualizing archival bureaus”</em> (the exact problem your algorithm attacks digitally).</p>
+            </div>
+            <div class="photo-meta">
+              <span>Dr. Sébastien Rey · BISI Lecture (41:50)</span>
+              <a href="https://www.youtube.com/watch?v=lMnj4FAHZuc&amp;t=2510s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="assets/girsu_frames/girsu_01_spoil_heaps.jpg" alt="7-metre-tall 19th-century French spoil heap at Girsu" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">7-Metre-Tall 19th-Century Spoil Heap at Girsu</h3>
+              <p class="photo-desc">Dump pile left behind by hasty 19th-century French excavators. Modern British Museum teams are excavating these spoil heaps and still rescuing 4–20 overlooked clay tablets every day.</p>
+            </div>
+            <div class="photo-meta">
+              <span>British Museum Curator’s Corner (01:47)</span>
+              <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=107s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Aerial_view_of_Umma%2C_following_pillage_after_the_US_invasion_1.jpg" alt="Aerial view of Umma (Tell Jokha) cratered by looters" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Umma (Tell Jokha) — Looted Crater Field</h3>
+              <p class="photo-desc">Aerial view of ancient Umma in southern Iraq. Every dark circular pit is an illegal looter hole dug to pull out Ur III tablets for dealers — splitting Umma’s archive across 483+ collections worldwide.</p>
+            </div>
+            <div class="photo-meta">
+              <span>Wikimedia Commons</span>
+              <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Umma,_following_pillage_after_the_US_invasion_1.jpg" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title"><span class="section-num">B</span> Real Human-Hand Scale — From Dirt Trench to British Museum Desk</h2>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img src="assets/girsu_frames/girsu_02_tablet_in_dirt.jpg" alt="Archaeologist pulling a fresh clay cuneiform tablet out of the Girsu trench" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Pulled Fresh Out of the Mudbrick Dirt (Girsu)</h3>
+              <p class="photo-desc">The exact moment an archaeologist hands over a freshly excavated cuneiform tablet — unfired sun-dried clay, almost the exact same color and texture as the surrounding Iraqi soil.</p>
+            </div>
+            <div class="photo-meta">
+              <span>British Museum Curator’s Corner (04:04)</span>
+              <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=244s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="assets/girsu_frames/girsu_03_tablet_in_hand.jpg" alt="Registrar holding tiny postage-stamp-sized freshly excavated cuneiform tablet" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Tiny Postage-Stamp Scale (Freshly Excavated)</h3>
+              <p class="photo-desc">Registrar holding a complete everyday administrative tablet between two fingers. Individual wedge signs are just 2–3 mm tall — smaller than printed book text.</p>
+            </div>
+            <div class="photo-meta">
+              <span>British Museum Curator’s Corner (06:33)</span>
+              <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=393s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="assets/girsu_frames/girsu_04_conservation.jpg" alt="Conservator inspecting edge thickness of unfired clay tablet" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Thick Clay Cushion Profile (Conservation)</h3>
+              <p class="photo-desc">Side profile showing how tablets are pillow-shaped cushions of clay, inscribed on front, back, and often the top/bottom edges too.</p>
+            </div>
+            <div class="photo-meta">
+              <span>British Museum Curator’s Corner (08:20)</span>
+              <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=500s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="assets/girsu_frames/girsu_06_curator_bm.jpg" alt="British Museum curator Jon Taylor holding a medium Ur III ration tablet in his hand" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Curator Jon Taylor Holding a Medium Ration Tablet</h3>
+              <p class="photo-desc">At his desk in the British Museum holding a real flour/grain ration list (recording 37 “translators” receiving rations) — roughly the size of a thick biscuit or small smartphone.</p>
+            </div>
+            <div class="photo-meta">
+              <span>British Museum Curator’s Corner (14:15)</span>
+              <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=855s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title"><span class="section-num">C</span> Real Ur III Administrative Formats (British Museum · Molina 2016)</h2>
+      <div class="photo-grid">
+        <div class="photo-card contain">
+          <img src="https://journals.openedition.org/comptabilites/docannexe/image/1980/img-10.jpg" alt="BM 110781 Ur III workday receipt from Umma" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Everyday Workday Receipt — BM 110781 (Umma)</h3>
+              <p class="photo-desc">Classic palm-sized Ur III receipt (~4–5 cm). Records 218 workdays at threshing floors under foreman Lugalkugani, sealed by scribe Šakuge. Hundreds of tiny receipts like this were later compiled into annual accounts.</p>
+            </div>
+            <div class="photo-meta">
+              <span>BDTNS 069670 · Photo: M. Molina (BM)</span>
+              <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">Molina 2016 Fig. 6 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card contain">
+          <img src="https://journals.openedition.org/comptabilites/docannexe/image/1980/img-1.jpg" alt="BM 12920+A Girsu tablet and broken clay envelope" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Tablet Inside a Clay Envelope — BM 12920+A (Girsu)</h3>
+              <p class="photo-desc">To prevent tampering, scribes wrapped the inner tablet in a thin clay shell (“envelope”) and rolled a cylinder seal across the outside. If anyone disputed the account, they cracked the envelope open to check the inner copy.</p>
+            </div>
+            <div class="photo-meta">
+              <span>BDTNS 052089 · Photo: M. Molina (BM)</span>
+              <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">Molina 2016 Fig. 1 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card contain">
+          <img src="https://journals.openedition.org/comptabilites/docannexe/image/1980/img-2.jpg" alt="BM 110745 Umma pisan-dub-ba reed basket label" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Filing Basket Tag (pisan-dub-ba) — BM 110745 (Umma)</h3>
+              <p class="photo-desc">Clay tag with string holes attached to a reed container of tablets — like a folder label summarizing which years and offices were stored inside. Looting separated these tags from their baskets.</p>
+            </div>
+            <div class="photo-meta">
+              <span>BDTNS 069634 · Photo: M. Molina (BM)</span>
+              <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">Molina 2016 Fig. 2 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card contain">
+          <img src="https://journals.openedition.org/comptabilites/docannexe/image/1980/img-8.jpg" alt="BM 130460 UET 3 1498 giant 12-column Ur III annual summary tablet" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Giant 12-Column Annual Summary — BM 130460 (Ur)</h3>
+              <p class="photo-desc">“An accountant’s nightmare” (UET 3, 1498): a massive 12-column ledger compiling ~400 individual daily workshop receipts into one year-end audit — quoting original receipts almost verbatim (including “wood from Meluhha” / Indus Valley).</p>
+            </div>
+            <div class="photo-meta">
+              <span>BDTNS 011803 · Photo: P. Notizia (BM)</span>
+              <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">Molina 2016 Fig. 5 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="lightbox" id="lightbox" title="Click anywhere to close">
+    <img id="lightboxImg" src="" alt="Full-size preview" />
+  </div>
+
+  <script>
+    // Real geographic coordinates (lat, lon) for ancient Mesopotamian cities
+    const CITIES = {
+      nineveh:  { name: 'Nineveh',      sub: 'modern Mosul',       lat: 36.3594, lon: 43.1528 },
+      assur:    { name: 'Assur',        sub: 'Qal’at Sherqat',     lat: 35.4567, lon: 43.2606 },
+      akkad:    { name: 'Akkad (?)',    sub: 'exact site lost',    lat: 33.1000, lon: 44.5000 },
+      babylon:  { name: 'Babylon',      sub: 'Hillah, Iraq',       lat: 32.5364, lon: 44.4208 },
+      kish:     { name: 'Kish',         sub: 'Tell Uhaimir',       lat: 32.5400, lon: 44.6047 },
+      nippur:   { name: 'Nippur',       sub: 'religious center',   lat: 32.1261, lon: 45.2308 },
+      drehem:   { name: 'Puzriš-Dagan', sub: 'Drehem · livestock', lat: 32.0631, lon: 45.2583 },
+      umma:     { name: 'Umma',         sub: 'Tell Jokha',         lat: 31.6667, lon: 45.8869 },
+      girsu:    { name: 'Girsu',        sub: 'Tello · Tablet Hill',lat: 31.5644, lon: 46.1783 },
+      lagash:   { name: 'Lagash',       sub: 'Tell al-Hiba',       lat: 31.4114, lon: 46.4072 },
+      uruk:     { name: 'Uruk',         sub: 'Warka',              lat: 31.3222, lon: 45.6361 },
+      ur:       { name: 'Ur',           sub: 'Tell el-Muqayyar',   lat: 30.9628, lon: 46.1031 },
+      susa:     { name: 'Susa',         sub: 'Elam (SW Iran)',     lat: 32.1892, lon: 48.2578 }
+    };
+
+    const ERAS = [
+      {
+        id: 'uruk',
+        short: 'Uruk',
+        name: 'Uruk Period (Birth of Writing)',
+        start: 3400, end: 2900,
+        dates: 'ca. 3400 – 2900 BC',
+        duration: '~500 years',
+        color: '#4c5b78',
+        capital: 'Uruk (first mega-city, ~40,000 people)',
+        polity: 'City-state temple economy (no empire yet)',
+        rulers: 'Priest-kings ("en") — unnamed in texts',
+        influence: 'Southern Iraq + trade colonies stretching into Syria & Iran (Susa).',
+        whatHappened: 'Humanity’s first writing (proto-cuneiform) is invented at Uruk — not for poetry, but purely for temple accounting: tracking barley, beer, sheep, and workers.',
+        projectNote: 'Historical context — sets up the accounting tradition that culminates in Ur III.',
+        hasPairs: false,
+        capitals: ['uruk'],
+        projectSites: [],
+        activeCities: ['uruk', 'ur', 'nippur', 'susa'],
+        view: { center: [31.6, 46.2], zoom: 6 },
+        polygon: [[30.5, 45.2], [32.4, 44.8], [32.6, 48.5], [30.7, 47.4]]
+      },
+      {
+        id: 'ed13a',
+        short: 'ED I–IIIa',
+        name: 'Early Dynastic I–IIIa (Rival City-States)',
+        start: 2900, end: 2500,
+        dates: 'ca. 2900 – 2500 BC',
+        duration: '~400 years',
+        color: '#5a6b82',
+        capital: 'None — ~20 independent Sumerian city-states',
+        polity: 'Warring city-states (Uruk, Ur, Kish, Shuruppak, Lagash)',
+        rulers: 'Early kings (Gilgamesh of Uruk, Royal Tombs of Ur)',
+        influence: 'Each city controlled its own irrigated farmland and canals in southern Iraq.',
+        whatHappened: 'Writing evolves from pictograms into true Sumerian cuneiform capable of recording names, grammar, and literature. Cities build walls and fight over borderland and water.',
+        projectNote: 'Historical context — ~400–800 years before the Ur III archives.',
+        hasPairs: false,
+        capitals: ['ur', 'uruk', 'kish'],
+        projectSites: [],
+        activeCities: ['ur', 'uruk', 'kish', 'nippur', 'lagash', 'umma'],
+        view: { center: [31.7, 45.5], zoom: 7 },
+        polygon: [[30.6, 45.5], [32.8, 44.2], [32.5, 46.5], [30.8, 46.8]]
+      },
+      {
+        id: 'ed3b',
+        short: 'ED IIIb',
+        name: 'Early Dynastic IIIb (Lagash / Girsu Archives)',
+        start: 2500, end: 2340,
+        dates: 'ca. 2500 – 2340 BC',
+        duration: '~160 years',
+        color: '#b5843c',
+        capital: 'Girsu (administrative capital of the Lagash city-state)',
+        polity: 'Independent city-states; Lagash vs. Umma border wars',
+        rulers: 'Enentarzi, Lugalanda, Urukagina (and Queens Dimtur, Baranamtara, Sasa)',
+        influence: 'Lagash-Girsu was one of the richest Sumerian city-states, locked in a 150-year border war with neighboring Umma.',
+        whatHappened: 'At Girsu, the queen’s estate (the é-munus / “House of the Woman”) ran a massive centralized workforce of weavers, farmers, and boatmen — issuing recurring monthly barley & wool ration lists.',
+        projectNote: 'Earlier Girsu ration archives — additional candidate pairs exist here but remain outside our verified BDTNS scope.',
+        hasPairs: false,
+        capitals: ['girsu', 'lagash'],
+        projectSites: [],
+        activeCities: ['girsu', 'lagash', 'umma', 'ur', 'uruk', 'nippur', 'kish'],
+        view: { center: [31.55, 46.05], zoom: 8 },
+        polygon: [[31.15, 45.85], [31.85, 45.85], [31.85, 46.75], [31.15, 46.75]]
+      },
+      {
+        id: 'akkad',
+        short: 'Akkad',
+        name: 'Akkadian Empire (World’s First Empire)',
+        start: 2334, end: 2154,
+        dates: 'ca. 2334 – 2154 BC',
+        duration: '~180 years',
+        color: '#8f5b52',
+        capital: 'Akkad (Agade — near modern Baghdad; exact site still unfound)',
+        polity: 'First centralized empire uniting Sumer & northern Mesopotamia',
+        rulers: 'Sargon of Akkad, Naram-Sin',
+        influence: 'Stretched from the Persian Gulf up through Iraq and Syria into Anatolia and Elam.',
+        whatHappened: 'Sargon conquered all the Sumerian city-states (including Girsu, Umma, and Ur), ending independent Sumerian city-states for the first time and introducing Akkadian (a Semitic language) alongside Sumerian. Followed briefly by Gutian rule & Gudea of Lagash (ca. 2150–2112 BC).',
+        projectNote: 'Sargon’s imperial standardization set the stage for Ur III’s bureaucratic explosion.',
+        hasPairs: false,
+        capitals: ['akkad'],
+        projectSites: [],
+        activeCities: ['akkad', 'kish', 'nippur', 'girsu', 'umma', 'ur', 'nineveh', 'assur', 'susa'],
+        view: { center: [33.5, 44.8], zoom: 6 },
+        polygon: [[30.4, 46.2], [32.3, 48.8], [36.8, 43.8], [36.5, 40.5], [32.5, 43.2]]
+      },
+      {
+        id: 'ur3',
+        short: 'Ur III ★',
+        name: 'Ur III Empire (Third Dynasty of Ur)',
+        start: 2112, end: 2004,
+        dates: 'ca. 2112 – 2004 BC',
+        duration: '~108 years (short, hyper-documented!)',
+        color: '#3f9664',
+        capital: 'Ur (with provincial capitals at Girsu & Umma, and royal livestock hub at Puzriš-Dagan)',
+        polity: 'Hyper-centralized neo-Sumerian bureaucratic state',
+        rulers: 'Ur-Namma → Šulgi (48 yrs, built the bureaucracy) → Amar-Suen → Šu-Suen → Ibbi-Suen',
+        influence: 'Core southern Iraq (provinces like Girsu & Umma paid rotating bala taxes to the crown) + military/tributary periphery across northern Iraq & western Iran.',
+        whatHappened: 'King Šulgi reorganized the empire into a paper-heavy (clay-heavy) command economy. Every sheep, boat, workday, and barley ration was logged, summarized monthly/yearly, and copied (gaba-ri). That tiny ~108-year window produced ~120,000 surviving tablets — the single densest archive in ancient history.',
+        projectNote: '★ YOUR VERIFIED BDTNS SCOPE: All 35 submitted Ur III pairs (56/56 tablets, 693 line correspondences) are now live in BDTNS Remarks, credited to you by Manuel Molina.',
+        hasPairs: true,
+        capitals: ['ur'],
+        projectSites: ['girsu', 'umma', 'drehem', 'ur'],
+        activeCities: ['ur', 'girsu', 'umma', 'drehem', 'nippur', 'uruk', 'susa', 'assur'],
+        view: { center: [31.9, 45.7], zoom: 7 },
+        polygon: [[30.5, 45.6], [31.6, 48.6], [34.2, 46.2], [35.6, 43.5], [33.2, 43.6], [31.2, 44.9]]
+      },
+      {
+        id: 'ob',
+        short: 'Old Babyl.',
+        name: 'Old Babylonian Period (Age of Hammurabi)',
+        start: 2000, end: 1595,
+        dates: 'ca. 2000 – 1595 BC',
+        duration: '~405 years',
+        color: '#6b5e94',
+        capital: 'Babylon (rose from a minor Ur III town to empire capital)',
+        polity: 'Rival Amorite kingdoms (Isin, Larsa, Mari) → united under Babylon',
+        rulers: 'Hammurabi (1792–1750 BC)',
+        influence: 'Southern and central Mesopotamia (Iraq) up to Mari on the middle Euphrates.',
+        whatHappened: 'After Ur III collapsed (2004 BC), Sumerian died out as a spoken language (becoming like Latin — taught only in scribal schools). Akkadian took over daily life, private contracts, letters, and Hammurabi’s law code.',
+        projectNote: 'Historical context — what happened right after Ur III collapsed.',
+        hasPairs: false,
+        capitals: ['babylon'],
+        projectSites: [],
+        activeCities: ['babylon', 'kish', 'nippur', 'uruk', 'ur', 'girsu', 'assur'],
+        view: { center: [32.7, 44.6], zoom: 6 },
+        polygon: [[30.6, 45.8], [32.0, 47.4], [35.5, 43.4], [34.6, 40.8], [32.3, 43.8]]
+      },
+      {
+        id: 'na',
+        short: 'Neo-Assyr.',
+        name: 'Neo-Assyrian Empire (Iron Age Superpower)',
+        start: 911, end: 612,
+        dates: 'ca. 911 – 612 BC (over 1,100 years after Ur III!)',
+        duration: '~300 years',
+        color: '#9c4b59',
+        capital: 'Assur → Nimrud → Nineveh (northern Iraq, modern Mosul)',
+        polity: 'First true Near Eastern mega-empire (iron armies, imperial roads)',
+        rulers: 'Sargon II, Sennacherib, Ashurbanipal (Royal Library of Nineveh)',
+        influence: 'Power shifted completely north to Assyria, conquering all of Mesopotamia, Levant, and Egypt.',
+        whatHappened: 'Cuneiform is still used — now mostly in Neo-Assyrian/Babylonian Akkadian. King Ashurbanipal builds the famous Library of Nineveh, copying ancient Sumerian & Akkadian classics (like Gilgamesh) 1,500 years after Sumer fell.',
+        projectNote: 'Historical context — shows how long the cuneiform script outlived Sumer itself.',
+        hasPairs: false,
+        capitals: ['nineveh', 'assur'],
+        projectSites: [],
+        activeCities: ['nineveh', 'assur', 'babylon', 'nippur', 'ur', 'susa'],
+        view: { center: [34.2, 43.5], zoom: 6 },
+        polygon: [[30.2, 47.0], [32.5, 48.8], [37.8, 44.0], [37.5, 36.5], [32.5, 35.0], [30.5, 44.5]]
+      }
+    ];
+
+    // Real lat/lon contemporary civilizations for the Bigger Picture World Map
+    const WORLD_DATA = {
+      uruk: {
+        routes: [],
+        civs: [
+          { name: 'Sumer (Uruk)', lat: 31.32, lon: 45.64, color: '#d4a359', main: true, status: 'Written (Proto-Cuneiform)', cls: 'known', desc: 'First cities & first writing on clay tablets (~3400 BC).' },
+          { name: 'Predynastic / Early Egypt', lat: 29.98, lon: 31.13, color: '#7aa7e8', status: 'Written (Early Hieroglyphs)', cls: 'known', desc: 'King Narmer unites Upper & Lower Egypt (~3100 BC); earliest hieroglyphs appear.' },
+          { name: 'Proto-Elamite (Susa, Iran)', lat: 32.19, lon: 48.26, color: '#9f82d8', status: 'Undeciphered Script', cls: 'arch', desc: 'Susa & Iranian plateau develop their own accounting script — still undeciphered today.' },
+          { name: 'Early Harappan (Indus)', lat: 27.33, lon: 68.14, color: '#6bc48a', status: 'Archaeology Only', cls: 'arch', desc: 'Early farming towns along the Indus River, before the great brick cities.' },
+          { name: 'Neolithic Britain (Stonehenge)', lat: 51.18, lon: -1.83, color: '#7b879e', status: 'Pre-literate', cls: 'arch', desc: 'First earthwork ring of Stonehenge begins (~3000 BC). No cities or writing yet.' }
+        ]
+      },
+      ed13a: {
+        routes: [
+          [[30.96, 46.10], [26.23, 50.52], [23.59, 58.38], [27.33, 68.14]]
+        ],
+        civs: [
+          { name: 'Sumerian City-States', lat: 31.32, lon: 45.64, color: '#d4a359', main: true, status: 'Written (Cuneiform)', cls: 'known', desc: 'Ur, Uruk, Kish, Lagash — Royal Tombs of Ur & earliest literary texts.' },
+          { name: 'Old Kingdom Egypt (Giza)', lat: 29.98, lon: 31.13, color: '#7aa7e8', status: 'Written (Hieroglyphs)', cls: 'known', desc: 'Peak of pyramid building! Step Pyramid of Djoser & Great Pyramids of Giza (~2560 BC).' },
+          { name: 'Indus Valley (Mohenjo-Daro)', lat: 27.33, lon: 68.14, color: '#6bc48a', status: 'Undeciphered Script', cls: 'arch', desc: 'Mature Indus cities (Mohenjo-Daro, Harappa) emerge with grid streets & drainage.' },
+          { name: 'Elam (SW Iran)', lat: 32.19, lon: 48.26, color: '#9f82d8', status: 'Written / Neighbor', cls: 'known', desc: 'Powerful neighbor & frequent rival to Sumerian city-states.' },
+          { name: 'Early Troy (Anatolia)', lat: 39.96, lon: 26.24, color: '#e09a6e', status: 'Archaeology Only', cls: 'arch', desc: 'Fortified Bronze Age citadels in western Anatolia (Troy II) & early Minoan Crete.' }
+        ]
+      },
+      ed3b: {
+        routes: [
+          [[31.56, 46.18], [26.23, 50.52], [23.59, 58.38], [27.33, 68.14]],
+          [[31.56, 46.18], [34.5, 41.0], [35.80, 36.80]]
+        ],
+        civs: [
+          { name: 'Lagash / Girsu (ED IIIb)', lat: 31.56, lon: 46.18, color: '#d4a359', main: true, status: 'Written (Cuneiform)', cls: 'known', desc: 'Queen’s é-munus ration archives at Girsu — ~400 years before Ur III.' },
+          { name: 'Kingdom of Ebla (Syria)', lat: 35.80, lon: 36.80, color: '#7aa7e8', status: 'Written (~17,000 tablets)', cls: 'known', desc: 'Massive royal palace archive in northern Syria written in cuneiform (same script as Sumer!).' },
+          { name: 'Old Kingdom Egypt (5th Dyn.)', lat: 29.98, lon: 31.13, color: '#7aa7e8', status: 'Written (Hieroglyphs)', cls: 'known', desc: 'Pyramids of Giza already standing; Pyramid Texts inscribed on tomb walls.' },
+          { name: 'Indus Valley ("Meluhha")', lat: 27.33, lon: 68.14, color: '#d4a359', status: 'Undeciphered Script', cls: 'arch', desc: 'Peak of Harappa & Mohenjo-Daro. Traded carnelian, ivory & wood by ship with Sumer.' },
+          { name: 'Liangzhu / Longshan (China)', lat: 34.70, lon: 112.70, color: '#9f82d8', status: 'Archaeology Only', cls: 'arch', desc: 'Advanced walled towns, jade craft & silk along the Yangtze & Yellow Rivers (pre-writing).' }
+        ]
+      },
+      akkad: {
+        routes: [
+          [[33.10, 44.50], [26.23, 50.52], [23.59, 58.38], [27.33, 68.14]]
+        ],
+        civs: [
+          { name: 'Akkadian Empire', lat: 33.10, lon: 44.50, color: '#d4a359', main: true, status: 'Written (Akkadian & Sumerian)', cls: 'known', desc: 'Sargon & Naram-Sin unite Mesopotamia; Sargon boasts Indus ships dock at Akkad.' },
+          { name: 'Late Old Kingdom Egypt', lat: 29.98, lon: 31.13, color: '#7aa7e8', status: 'Written (Hieroglyphs)', cls: 'known', desc: '6th Dynasty (Pepi II) — central royal power slowly weakening toward civil war.' },
+          { name: 'Indus Valley (Peak)', lat: 27.33, lon: 68.14, color: '#6bc48a', status: 'Undeciphered Script', cls: 'arch', desc: 'Indus seals & weights have been excavated right inside Mesopotamian cities!' },
+          { name: 'Elam (Awan Dynasty)', lat: 32.19, lon: 48.26, color: '#9f82d8', status: 'Written (Linear Elamite)', cls: 'known', desc: 'Briefly conquered by Akkad, then regains independence.' },
+          { name: 'Anatolian Principalities', lat: 40.02, lon: 34.62, color: '#e09a6e', status: 'Archaeology + Akkadian texts', cls: 'arch', desc: 'Rich metal-working kingdoms (Alaca Höyük, Hatti) before the Hittite Empire.' }
+        ]
+      },
+      ur3: {
+        routes: [
+          [[30.96, 46.10], [26.23, 50.52], [23.59, 58.38], [27.33, 68.14]]
+        ],
+        civs: [
+          { name: 'Ur III Empire (Your BDTNS Pairs)', lat: 30.96, lon: 46.10, color: '#6bc48a', main: true, status: 'Written (~120,000 tablets)', cls: 'known', desc: 'Hyper-bureaucratic empire under Ur-Namma & Šulgi. Your 35 BDTNS-cited pairs come from here!' },
+          { name: 'Egypt: Middle Kingdom (Thebes)', lat: 25.70, lon: 32.65, color: '#7aa7e8', status: 'Written (Hieroglyphs)', cls: 'known', desc: 'First Intermediate Period ends as Mentuhotep II reunites Egypt (~2055 BC).' },
+          { name: 'Elam (Shimashki)', lat: 32.19, lon: 48.26, color: '#e07a6e', status: 'Written / Rival', cls: 'known', desc: 'Major eastern rival — Elamite armies ultimately sack Ur in 2004 BC, ending Ur III.' },
+          { name: 'Indus Valley ("Meluhha")', lat: 27.33, lon: 68.14, color: '#d4a359', status: 'Undeciphered Script', cls: 'arch', desc: 'Still active! Ur III tablets (e.g. UET 3, 1498 quoted by Molina) record "wood from Meluhha."' },
+          { name: 'Minoan Crete (Knossos)', lat: 35.30, lon: 25.16, color: '#9f82d8', status: 'Early Cretan Scripts', cls: 'arch', desc: 'First great palaces (Knossos, Phaistos) rising in the Aegean — Europe’s first literacy.' },
+          { name: 'Erlitou / Early China', lat: 34.70, lon: 112.70, color: '#7b879e', status: 'Archaeology Only', cls: 'arch', desc: 'Transition to Bronze Age state society in the Yellow River valley (associated with Xia).' }
+        ]
+      },
+      ob: {
+        routes: [
+          [[35.46, 43.26], [38.85, 35.63], [40.02, 34.62]]
+        ],
+        civs: [
+          { name: 'Babylon (Hammurabi)', lat: 32.54, lon: 44.42, color: '#d4a359', main: true, status: 'Written (Akkadian Cuneiform)', cls: 'known', desc: 'Hammurabi’s law code; Sumerian survives only as a classical scholarly language.' },
+          { name: 'Hittite Old Kingdom (Hattusa)', lat: 40.02, lon: 34.62, color: '#e07a6e', status: 'Written (Hittite Cuneiform)', cls: 'known', desc: 'Indo-European empire in central Anatolia (Turkey) — raids and sacks Babylon in 1595 BC!' },
+          { name: 'Middle Kingdom Egypt', lat: 29.98, lon: 31.13, color: '#7aa7e8', status: 'Written (Classical Egyptian)', cls: 'known', desc: 'Golden age of Egyptian literature, followed by Hyksos rule in the Nile Delta.' },
+          { name: 'Minoan Crete (Knossos)', lat: 35.30, lon: 25.16, color: '#9f82d8', status: 'Linear A (undeciphered)', cls: 'arch', desc: 'Height of Minoan sea trade across the eastern Mediterranean.' },
+          { name: 'Shang Dynasty (China)', lat: 36.12, lon: 114.32, color: '#6bc48a', status: 'Written (~1250 BC oracle bones)', cls: 'known', desc: 'First historically verified Chinese dynasty (~1600 BC), famous for bronze casting.' }
+        ]
+      },
+      na: {
+        routes: [
+          [[36.36, 43.15], [33.27, 35.20], [29.98, 31.13]],
+          [[33.27, 35.20], [35.30, 25.16], [36.85, 10.32]]
+        ],
+        civs: [
+          { name: 'Neo-Assyrian Empire (Nineveh)', lat: 36.36, lon: 43.15, color: '#d4a359', main: true, status: 'Written (Cuneiform & Aramaic)', cls: 'known', desc: 'Nineveh rules Mesopotamia, Levant & Egypt; Ashurbanipal’s library preserves ancient Sumerian lore.' },
+          { name: 'Archaic Greece (Athens)', lat: 37.97, lon: 23.73, color: '#7aa7e8', status: 'Written (Greek Alphabet)', cls: 'known', desc: 'Homer composes the Iliad & Odyssey; first Olympic Games (776 BC); Greek city-states rise.' },
+          { name: 'Early Rome (Tiny Village)', lat: 41.89, lon: 12.49, color: '#e09a6e', status: 'Early / Legendary', cls: 'arch', desc: 'Traditional founding of Rome (753 BC) — just a small hilltop settlement compared to Nineveh!' },
+          { name: 'Israel, Judah & Phoenicia', lat: 33.27, lon: 35.20, color: '#6bc48a', status: 'Written (Alphabetic Scripts)', cls: 'known', desc: 'Phoenicians spread the alphabet across the Mediterranean & found Carthage (814 BC).' },
+          { name: 'Urartu (Lake Van, Turkey)', lat: 38.50, lon: 43.34, color: '#9f82d8', status: 'Written', cls: 'known', desc: 'Powerful Iron Age kingdom in eastern Anatolia, rival of Assyria.' },
+          { name: 'Zhou Dynasty (China)', lat: 34.65, lon: 112.45, color: '#7aa7e8', status: 'Written (Classical Chinese)', cls: 'known', desc: 'Spring and Autumn period begins; iron technology spreads.' }
+        ]
+      }
+    };
+
+    const TILE_URLS = {
+      painted: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
+        attr: 'Tiles &copy; Esri — World Shaded Relief',
+        maxZoom: 12,
+        cls: 'atlas-painted'
+      },
+      satellite: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        attr: 'Tiles &copy; Esri — World Imagery',
+        maxZoom: 12,
+        cls: 'atlas-sat'
+      }
+    };
+
+    const ZOOM_PRESETS = {
+      sumer: { center: [31.55, 45.9], zoom: 8 },
+      neareast: { center: [32.5, 44.5], zoom: 5 },
+      bigpicture: { center: [33.0, 56.0], zoom: 3 }
+    };
+
+    const ERA_CULTURE = {
+      uruk:  {
+        label: 'Sumerian Civilization', cls: 'sumerian',
+        cdliCount: 7237, foundPairs: '—', foundSub: 'Context era (before Ur III)'
+      },
+      ed13a: {
+        label: 'Sumerian Civilization', cls: 'sumerian',
+        cdliCount: 3101, foundPairs: '—', foundSub: 'Context era (before Ur III)'
+      },
+      ed3b:  {
+        label: 'Sumerian Civilization', cls: 'sumerian',
+        cdliCount: 5090, foundPairs: '—', foundSub: 'Outside registered BDTNS scope'
+      },
+      akkad: {
+        label: 'Akkadian (Semitic) · Not Sumerian, used cuneiform', cls: 'semitic',
+        cdliCount: 14864, foundPairs: '—', foundSub: 'Context era (10,200 Akkad + 4,664 Lagash II)'
+      },
+      ur3:   {
+        label: 'Neo-Sumerian Civilization (Last Sumerian Empire)', cls: 'sumerian',
+        cdliCount: 111285, foundPairs: '35 pairs', foundSub: '56/56 tablets · 693 lines live in BDTNS!', highlightFound: true
+      },
+      ob:    {
+        label: 'Babylonian (Semitic) · Sumerian dead as spoken language', cls: 'semitic',
+        cdliCount: 75458, foundPairs: '—', foundSub: 'Context era (after Ur III)'
+      },
+      na:    {
+        label: 'Assyrian (Semitic) · Inherited cuneiform script', cls: 'semitic',
+        cdliCount: 35661, foundPairs: '—', foundSub: 'Context era (1,100 yrs after Ur III)'
+      }
+    };
+
+    // Single unified Leaflet Map (scrollWheelZoom enabled for effortless zooming!)
+    const mapBox = document.getElementById('mesoMap');
+    const mesoMap = L.map('mesoMap', { zoomControl: true, scrollWheelZoom: true }).setView(ZOOM_PRESETS.neareast.center, ZOOM_PRESETS.neareast.zoom);
+    let mesoTile = L.tileLayer(TILE_URLS.painted.url, { attribution: TILE_URLS.painted.attr, maxZoom: 12, maxNativeZoom: 12 }).addTo(mesoMap);
+    const mesoLayer = L.layerGroup().addTo(mesoMap);
+
+    let currentZoomPreset = 'neareast';
+
+    // Style switcher (Painted Atlas vs Satellite)
+    document.querySelectorAll('[data-style]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-style]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const st = TILE_URLS[btn.dataset.style];
+        mapBox.classList.remove('atlas-painted', 'atlas-sat');
+        mapBox.classList.add(st.cls);
+        mesoMap.removeLayer(mesoTile);
+        mesoTile = L.tileLayer(st.url, { attribution: st.attr, maxZoom: 12, maxNativeZoom: st.maxZoom }).addTo(mesoMap);
+      });
+    });
+
+    // Zoom preset buttons (Sumer / Near East / Big Picture)
+    document.querySelectorAll('[data-zoom]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-zoom]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentZoomPreset = btn.dataset.zoom;
+        const p = ZOOM_PRESETS[currentZoomPreset];
+        mesoMap.flyTo(p.center, p.zoom, { duration: 0.6 });
+      });
+    });
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = {
+      quotes: document.getElementById('tab-quotes'),
+      eras: document.getElementById('tab-eras'),
+      visuals: document.getElementById('tab-visuals')
+    };
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        Object.values(tabPanels).forEach(p => p.classList.remove('active'));
+        tabPanels[btn.dataset.tab].classList.add('active');
+        if (btn.dataset.tab === 'eras') {
+          setTimeout(() => {
+            mesoMap.invalidateSize();
+            const p = ZOOM_PRESETS[currentZoomPreset];
+            mesoMap.setView(p.center, p.zoom);
+          }, 60);
+        }
+      });
+    });
+
+    const xaxisBar = document.getElementById('xaxisBar');
+    const prevBtn = document.getElementById('prevEraBtn');
+    const nextBtn = document.getElementById('nextEraBtn');
+    const eraDetail = document.getElementById('eraDetail');
+    const mapEraTag = document.getElementById('mapEraTag');
+
+    let currentIdx = 4; // Default to Ur III
+    let civMarkers = [];
+
+    function buildControls() {
+      xaxisBar.innerHTML = '';
+      const rawWeights = ERAS.map(e => Math.max(e.start - e.end, 160));
+      const sumW = rawWeights.reduce((a, b) => a + b, 0);
+
+      ERAS.forEach((era, idx) => {
+        const seg = document.createElement('button');
+        seg.className = 'xaxis-seg';
+        seg.style.width = (rawWeights[idx] / sumW * 100) + '%';
+        seg.style.background = era.color;
+        seg.title = `${era.name} (${era.dates} · ${era.duration})`;
+        seg.textContent = era.short;
+        seg.addEventListener('click', () => selectEra(idx));
+        xaxisBar.appendChild(seg);
+      });
+    }
+
+    function renderUnifiedMap(era) {
+      mapEraTag.textContent = era.dates;
+      mesoLayer.clearLayers();
+      civMarkers = [];
+
+      const w = WORLD_DATA[era.id];
+
+      // 1. Empire / Core influence polygon
+      L.polygon(era.polygon, {
+        color: era.color,
+        weight: 2,
+        dashArray: '6 5',
+        fillColor: era.color,
+        fillOpacity: 0.24
+      }).addTo(mesoLayer);
+
+      // 2. Long-distance trade / contact routes
+      w.routes.forEach(pts => {
+        L.polyline(pts, {
+          color: '#e6b86a',
+          weight: 2.2,
+          dashArray: '6 6',
+          opacity: 0.85
+        }).addTo(mesoLayer);
+      });
+
+      // 3. Detailed Mesopotamian cities (Ur, Girsu, Umma, Lagash, etc.)
+      Object.entries(CITIES).forEach(([key, c]) => {
+        const isCapital = era.capitals.includes(key);
+        const isProject = era.projectSites.includes(key);
+        const isActive = era.activeCities.includes(key);
+        if (!isCapital && !isProject && !isActive) return;
+
+        const color = isCapital ? '#f0be6e' : (isProject ? '#6bc48a' : '#9aa6bd');
+        const radius = isCapital ? 8 : (isProject ? 6.5 : 4.2);
+
+        const marker = L.circleMarker([c.lat, c.lon], {
+          radius,
+          color: '#0f1115',
+          weight: 2,
+          fillColor: color,
+          fillOpacity: 0.95
+        }).addTo(mesoLayer);
+
+        marker.bindPopup(`<strong>${c.name}</strong> <span style="color:#666">(${c.sub})</span>${isCapital ? '<br/><em>★ Era Capital</em>' : ''}${isProject ? '<br/><em>★ Source of your matched tablets</em>' : ''}`);
+
+        if (isCapital || isProject) {
+          marker.bindTooltip(c.name, {
+            permanent: true,
+            direction: key === 'ur' ? 'bottom' : (key === 'umma' ? 'left' : 'right'),
+            offset: [0, 0],
+            className: 'city-label-tip ' + (isCapital ? 'cap-tip' : 'proj-tip')
+          });
+        } else {
+          marker.bindTooltip(`${c.name} (${c.sub})`, { className: 'city-label-tip' });
+        }
+      });
+
+      // 4. Contemporary neighboring civilizations (skip the main Mesopotamia one since detailed cities are already plotted!)
+      w.civs.forEach((c, i) => {
+        if (c.main) {
+          civMarkers.push(null);
+          return;
+        }
+        const marker = L.circleMarker([c.lat, c.lon], {
+          radius: 7.5,
+          color: '#0f1115',
+          weight: 2,
+          fillColor: c.color,
+          fillOpacity: 0.92
+        }).addTo(mesoLayer);
+
+        marker.bindPopup(`<strong>${c.name}</strong><br/><span style="font-size:12px;color:#555">${c.status}</span><p style="margin:6px 0 0;font-size:12.5px">${c.desc}</p>`);
+        marker.bindTooltip(c.name.split(' (')[0], {
+          permanent: true,
+          direction: c.lon > 100 ? 'left' : 'top',
+          offset: [0, -6],
+          className: 'city-label-tip'
+        });
+        civMarkers.push(marker);
+      });
+    }
+
+    function renderDetail(era) {
+      const calloutClass = (era.id === 'ur3') ? 'project-callout' : 'project-callout muted-callout';
+      const cult = ERA_CULTURE[era.id];
+      const meterPct = Math.max(3, Math.round((cult.cdliCount / 111285) * 100));
+
+      eraDetail.innerHTML = `
+        <span class="culture-banner ${cult.cls}">${cult.label}</span>
+        <div class="era-title-row">
+          <h3 class="era-name">${era.name}</h3>
+          <span class="badge ${era.id === 'ur3' ? '' : 'warn'}">${era.duration}</span>
+        </div>
+        <div class="era-dates">${era.dates}</div>
+
+        <div class="era-kv" style="margin-bottom:12px;">
+          <div class="kv-box" style="border-color:rgba(212,163,89,0.35);">
+            <div class="kv-label">Known Tablets (This Era)</div>
+            <div style="font-size:21px;font-weight:700;color:var(--text);margin-top:2px;font-variant-numeric:tabular-nums;">${cult.cdliCount.toLocaleString()}</div>
+            <div class="tablet-meter"><div class="tablet-meter-fill" style="width:${meterPct}%;"></div></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:5px;">Catalogued in CDLI</div>
+          </div>
+          <div class="kv-box" style="${cult.highlightFound ? 'border-color:rgba(107,196,138,0.5);background:rgba(107,196,138,0.07);' : ''}">
+            <div class="kv-label">BDTNS Registered</div>
+            <div style="font-size:21px;font-weight:700;color:${cult.highlightFound ? 'var(--green)' : 'var(--muted)'};margin-top:2px;">${cult.foundPairs}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:5px;">${cult.foundSub}</div>
+          </div>
+        </div>
+
+        <div class="era-kv">
+          <div class="kv-box">
+            <div class="kv-label">Capital / Center</div>
+            <div class="kv-val">${era.capital}</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-label">Key Rulers</div>
+            <div class="kv-val">${era.rulers}</div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4>What Happened &amp; Bureaucracy</h4>
+          <p>${era.whatHappened}</p>
+        </div>
+
+        <div class="detail-section" style="margin-top:18px;">
+          <h4>Meanwhile Elsewhere (click to jump on map)</h4>
+          <div class="civ-mini-list" id="civMiniList"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById('civMiniList');
+      WORLD_DATA[era.id].civs.forEach((c, idx) => {
+        if (c.main) return;
+        const item = document.createElement('div');
+        item.className = 'civ-mini-item';
+        item.innerHTML = `
+          <div class="civ-mini-top">
+            <span class="civ-mini-name">${c.name}</span>
+            <span class="civ-tag ${c.cls}">${c.status}</span>
+          </div>
+          <p class="civ-mini-desc">${c.desc}</p>
+        `;
+        item.addEventListener('click', () => {
+          mesoMap.flyTo([c.lat, c.lon], 5, { duration: 0.65 });
+          if (civMarkers[idx]) civMarkers[idx].openPopup();
+        });
+        listEl.appendChild(item);
+      });
+    }
+
+    function selectEra(idx) {
+      currentIdx = Math.max(0, Math.min(ERAS.length - 1, idx));
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === ERAS.length - 1;
+
+      xaxisBar.querySelectorAll('.xaxis-seg').forEach((el, i) => el.classList.toggle('active', i === currentIdx));
+
+      const era = ERAS[currentIdx];
+      renderUnifiedMap(era);
+      renderDetail(era);
+    }
+
+    prevBtn.addEventListener('click', () => selectEra(currentIdx - 1));
+    nextBtn.addEventListener('click', () => selectEra(currentIdx + 1));
+
+    buildControls();
+    selectEra(4); // Default to Ur III
+
+    // Lightbox for Tab 3 images
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.photo-card img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  </script>
+</body>
+</html>
