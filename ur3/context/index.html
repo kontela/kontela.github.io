@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sumerian Archives — Historical Validation &amp; Era Map</title>
+  <title>Reconnecting 4,000-Year-Old Sumerian Archives</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
@@ -356,6 +356,369 @@
       white-space: nowrap;
     }
 
+    /* Tab 0 Mini Museum Connection Map */
+    .mini-map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .mini-map-head {
+      padding: 11px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mini-map-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mini-map-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 8px;
+      font-weight: 400;
+    }
+
+    .mini-map-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-map-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .mini-map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .mini-zoom-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-zoom-btn:hover,
+    .mini-zoom-btn.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    #museumMiniMap {
+      width: 100%;
+      height: 340px;
+      background: #0d1117;
+      z-index: 1;
+    }
+
+    .mini-map-card .leaflet-popup-content-wrapper,
+    .mini-map-card .leaflet-popup-tip {
+      background: #171a21;
+      color: #e8ebf0;
+      border: 1px solid #2a303d;
+    }
+
+    .mini-map-card .leaflet-popup-content a {
+      color: #d4a359;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .mini-map-card .leaflet-popup-content a:hover {
+      text-decoration: underline;
+    }
+
+    .map-detail-bar {
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .map-detail-empty {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .map-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .map-detail-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .map-detail-clear {
+      appearance: none;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .map-detail-clear:hover {
+      color: var(--text);
+      border-color: #4b5568;
+    }
+
+    .map-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .map-detail-item {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .map-detail-side strong {
+      color: var(--text);
+      font-size: 13px;
+      display: block;
+    }
+
+    .map-detail-side .meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .map-detail-arrow {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .map-detail-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .map-jump-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .map-jump-btn:hover {
+      text-decoration: underline;
+    }
+
+    .pair-flash {
+      outline: 2px solid var(--accent);
+      background: rgba(212, 163, 89, 0.12) !important;
+      transition: background 0.3s ease;
+    }
+
+    @media (max-width: 760px) {
+      .map-detail-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .map-detail-arrow { display: none; }
+      .map-detail-actions { align-items: flex-start; flex-direction: row; gap: 10px; }
+    }
+
+    @media (max-width: 760px) {
+      #museumMiniMap { height: 270px; }
+      .mini-map-sub { display: block; margin-left: 0; margin-top: 2px; }
+    }
+
+    .pairs-subhead {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pairs-subhead span {
+      color: var(--text);
+    }
+
+    .clusters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .cluster-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cluster-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cluster-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .cluster-cities {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cluster-tablets {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cluster-tablet-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 5px 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 6px;
+    }
+
+    .cluster-tablet-info {
+      min-width: 0;
+    }
+
+    .cluster-tablet-info strong {
+      color: var(--text);
+    }
+
+    .cluster-tablet-info span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .cluster-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cluster-pair-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+      white-space: nowrap;
+    }
+
+    .cluster-pair-link:hover {
+      background: rgba(212, 163, 89, 0.25);
+    }
+
+    @media (max-width: 860px) {
+      .clusters-grid { grid-template-columns: 1fr; }
+    }
+
+    .cluster-others {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .cluster-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid rgba(122, 167, 232, 0.3);
+      margin-top: 5px;
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+
     .credited-badge {
       display: inline-block;
       font-size: 10.5px;
@@ -409,6 +772,52 @@
     }
 
     @media (max-width: 760px) {
+      body { padding: 18px 12px 60px; }
+      header { margin-bottom: 16px; padding-bottom: 14px; }
+      .tabs { gap: 6px; margin-bottom: 18px; padding-bottom: 12px; }
+      .tab-btn { padding: 8px 11px; font-size: 12.5px; border-radius: 8px; }
+      .pairs-hero { padding: 14px 16px; }
+      .pairs-hero p { font-size: 13.5px; }
+      .pairs-table-wrap { background: transparent; border: none; overflow: visible; }
+      .pairs-table thead { display: none; }
+      .pairs-table, .pairs-table tbody, .pairs-table tr, .pairs-table td { display: block; width: 100%; }
+      .pairs-table tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .pairs-table td { padding: 5px 0; }
+      .pairs-table td.pair-rank {
+        font-size: 11.5px;
+        color: var(--accent);
+        padding: 0 0 4px;
+        width: auto;
+      }
+      .pairs-table td.pair-rank::before { content: "Pair #"; }
+      .pairs-table td:nth-child(2),
+      .pairs-table td:nth-child(3) {
+        padding: 7px 0;
+        border-top: 1px solid rgba(42, 48, 61, 0.65);
+      }
+      .pairs-table td:nth-child(4) {
+        padding: 8px 0 4px;
+        border-top: 1px solid rgba(42, 48, 61, 0.65);
+      }
+      .pairs-table td:nth-child(5) {
+        padding: 6px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .pairs-table td:nth-child(5) .compare-btn { margin-top: 0; }
+      .formula-box { overflow-x: auto; font-size: 12px; }
+      .algo-card { padding: 15px 14px; overflow-x: auto; }
+      .shingle-table { font-size: 12px; }
+      .mono-tok { word-break: break-word; }
       .pairs-search { width: 100%; }
       .pairs-search-wrap { width: 100%; justify-content: space-between; }
     }
@@ -1229,7 +1638,7 @@
 
     .photo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
       gap: 18px;
       margin-bottom: 34px;
     }
@@ -1596,7 +2005,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>Understanding Sumerian Archives: Verified Historian Quotes &amp; Chronological Map</h1>
+      <h1>Reconnecting 4,000-Year-Old Sumerian Archives</h1>
     </header>
 
     <div class="tabs" role="tablist">
@@ -1613,25 +2022,31 @@
     <div id="tab-pairs" class="tab-panel active">
       <div class="pairs-hero">
         <div>
-          <h2>All 35 Reconnected Ur III Tablet Pairs — Credited in BDTNS</h2>
-          <p><strong>56 tablets · 693 exact BDTNS line correspondences</strong> (2,413 aligned lines) across museums worldwide. Every pair below is live in BDTNS Remarks and links directly to its side-by-side comparison, BDTNS records, and CDLI entries.</p>
+          <h2>35 Scattered Tablet Pairs, Reconnected Across Museums</h2>
+          <p>Early-1900s looting tore apart 4,000-year-old Sumerian state archives in Iraq without excavation records, scattering sister tablets from the same ancient offices into museums from Berlin to St. Petersburg. Scanning all 135,254 transliterated tablets in CDLI reconnected <strong>56 tablets across 35 pairwise matches</strong> (20 standalone pairs and 4 multi-tablet clusters of 3–5 tablets · 693 matching lines) — all now officially recorded and credited in BDTNS.</p>
         </div>
         <div class="pairs-hero-actions">
-          <a class="hero-link-btn" href="https://ermanreads.com/ur3/" target="_blank" rel="noopener">Open Full /ur3/ Viewer ↗</a>
-          <a class="hero-link-btn secondary" href="https://ermanreads.com/ur3/cdli/" target="_blank" rel="noopener">CDLI View ↗</a>
+          <a class="hero-link-btn" href="https://ermanreads.com/ur3/" target="_blank" rel="noopener">Raw Pair Viewer ↗</a>
         </div>
       </div>
 
-      <div class="pairs-toolbar">
-        <div class="pairs-filters" id="pairFilters">
-          <button class="pair-filter-btn active" data-prov="all">All (35)</button>
-          <button class="pair-filter-btn" data-prov="Girsu">Girsu (23)</button>
-          <button class="pair-filter-btn" data-prov="Umma">Umma (9)</button>
-          <button class="pair-filter-btn" data-prov="Puzriš-Dagan">Puzriš-Dagan (3)</button>
+      <div class="mini-map-card">
+        <div class="mini-map-head">
+          <div>
+            <span class="mini-map-title">Museum Connection Map</span>
+            <span class="mini-map-sub">32 mapped pairs across 18 museum cities (click any arc or city)</span>
+          </div>
+          <div class="mini-map-controls">
+            <div class="mini-map-legend">
+              <span><i class="mini-dot" style="background:#d4a359;"></i>Origin (Sumer)</span>
+              <span><i class="mini-dot" style="background:#7aa7e8;"></i>Cluster link</span>
+              <span><i class="mini-dot" style="background:#6bc48a;"></i>Pair link</span>
+            </div>
+          </div>
         </div>
-        <div class="pairs-search-wrap">
-          <input type="search" id="pairSearch" class="pairs-search" placeholder="Filter by tablet, museum, city, ID…" />
-          <span class="pairs-count" id="pairsCount">Showing 35 of 35</span>
+        <div id="museumMiniMap"></div>
+        <div class="map-detail-bar" id="mapDetailBar">
+          <span class="map-detail-empty">Click any curved link or museum city on the map above to inspect its tablet pair details right here.</span>
         </div>
       </div>
 
@@ -1642,7 +2057,7 @@
               <th>#</th>
               <th>Tablet A</th>
               <th>Tablet B</th>
-              <th>Archive &amp; Dates</th>
+              <th>Archive &amp; Cluster</th>
               <th>Matches &amp; Compare</th>
             </tr>
           </thead>
@@ -2652,6 +3067,9 @@
             mesoMap.setView(p.center, p.zoom);
           }, 60);
         }
+        if (btn.dataset.tab === 'pairs' && window._museumMiniMap) {
+          setTimeout(() => { window._museumMiniMap.invalidateSize(); }, 60);
+        }
       });
     });
 
@@ -2879,64 +3297,265 @@
         ${s.date ? `<div class="tablet-date">${escHtml(s.date)}</div>` : ''}
         <div class="tablet-links">
           <a class="pill-link bdtns" href="https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=${encodeURIComponent(s.bdtns)}" target="_blank" rel="noopener">BDTNS ${escHtml(s.bdtns)} ↗</a>
-          <a class="pill-link" href="${escHtml(s.cdli_url)}" target="_blank" rel="noopener">${escHtml(s.p)} ↗</a>
         </div>
       `;
     }
 
-    let activeProv = 'all';
     const pairsTbody = document.getElementById('pairsTbody');
-    const pairsCount = document.getElementById('pairsCount');
-    const pairSearch = document.getElementById('pairSearch');
+
+    // Compute connected-component clusters for all 56 tablets
+    const adjMap = new Map();
+    const tabletMeta = new Map();
+    PAIRS_DATA.forEach(p => {
+      if (!adjMap.has(p.a.p)) adjMap.set(p.a.p, new Set());
+      if (!adjMap.has(p.b.p)) adjMap.set(p.b.p, new Set());
+      adjMap.get(p.a.p).add(p.b.p);
+      adjMap.get(p.b.p).add(p.a.p);
+      tabletMeta.set(p.a.p, p.a);
+      tabletMeta.set(p.b.p, p.b);
+    });
+
+    const visitedNodes = new Set();
+    const clusterTabletIds = new Set();
+    const clusterMembersByTablet = new Map();
+
+    for (const node of adjMap.keys()) {
+      if (visitedNodes.has(node)) continue;
+      const comp = [];
+      const stack = [node];
+      visitedNodes.add(node);
+      while (stack.length) {
+        const u = stack.pop();
+        comp.push(u);
+        for (const v of adjMap.get(u)) {
+          if (!visitedNodes.has(v)) {
+            visitedNodes.add(v);
+            stack.push(v);
+          }
+        }
+      }
+      if (comp.length > 2) {
+        comp.forEach(id => {
+          clusterTabletIds.add(id);
+          clusterMembersByTablet.set(id, comp.map(x => tabletMeta.get(x)));
+        });
+      }
+    }
 
     function renderPairsTable() {
-      const q = (pairSearch.value || '').trim().toLowerCase();
-      const filtered = PAIRS_DATA.filter(p => {
-        if (activeProv !== 'all' && p.prov !== activeProv) return false;
-        if (!q) return true;
-        const hay = [
-          p.id, p.prov, p.date_cmp,
-          p.a.p, p.a.desig, p.a.museum, p.a.city, p.a.inst, p.a.bdtns, p.a.date,
-          p.b.p, p.b.desig, p.b.museum, p.b.city, p.b.inst, p.b.bdtns, p.b.date
-        ].join(' ').toLowerCase();
-        return hay.includes(q);
-      });
-
-      pairsCount.textContent = `Showing ${filtered.length} of ${PAIRS_DATA.length}`;
-      if (!filtered.length) {
-        pairsTbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);padding:20px;text-align:center;">No matching pairs.</td></tr>';
-        return;
-      }
-
-      pairsTbody.innerHTML = filtered.map(p => `
-        <tr>
+      pairsTbody.innerHTML = PAIRS_DATA.map(p => {
+        const members = clusterMembersByTablet.get(p.a.p);
+        let clusterHtml = '';
+        if (members && members.length > 2) {
+          const others = members.filter(m => m.p !== p.a.p && m.p !== p.b.p).map(m => m.desig);
+          clusterHtml = `
+            <span class="cluster-badge">${members.length}-tablet cluster</span>
+            <div class="cluster-others">(also linked: ${escHtml(others.join(' · '))})</div>
+          `;
+        }
+        return `
+        <tr data-pair-id="${escHtml(p.id)}">
           <td class="pair-rank">${p.rank}</td>
           <td>${renderSideCell(p.a)}</td>
           <td>${renderSideCell(p.b)}</td>
           <td>
             <span class="prov-badge">${escHtml(p.prov)}</span>
             <div class="date-cmp-text">${escHtml(p.date_cmp)}</div>
-            <span class="credited-badge">BDTNS Credited</span>
+            <div><span class="credited-badge">BDTNS Credited</span>${clusterHtml}</div>
           </td>
           <td>
             <div class="match-num">${p.exported} exact lines</div>
             <div class="match-sub">${p.aligned} aligned · score ${Math.round(p.score)}</div>
-            <a class="compare-btn" href="https://ermanreads.com/ur3/#${encodeURIComponent(p.id)}" target="_blank" rel="noopener">Compare in /ur3/ ↗</a>
+            <a class="compare-btn" href="https://ermanreads.com/ur3/#${encodeURIComponent(p.id)}" target="_blank" rel="noopener">Compare lines ↗</a>
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
     }
 
-    document.querySelectorAll('#pairFilters .pair-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#pairFilters .pair-filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeProv = btn.dataset.prov;
-        renderPairsTable();
+    renderPairsTable();
+
+    // Tab 0: Mini Museum Connection Map
+    const TABLET_COORDS = {"P100987": {"lat": 41.7891, "lon": -87.5975, "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)"}, "P102171": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P102390": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P102684": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P106553": {"lat": 41.3111, "lon": -72.9267, "city": "New Haven, CT", "inst": "Nies Babylonian Collection (Yale)"}, "P108388": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P108478": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P108482": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P108785": {"lat": 55.6746, "lon": 12.5748, "city": "Copenhagen", "inst": "National Museum of Denmark"}, "P108839": {"lat": 48.8606, "lon": 2.3376, "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)"}, "P108840": {"lat": 48.8606, "lon": 2.3376, "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)"}, "P108850": {"lat": 48.8606, "lon": 2.3376, "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)"}, "P109958": {"lat": 41.7891, "lon": -87.5975, "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)"}, "P110743": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P110767": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P110797": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P112501": {"lat": 41.3111, "lon": -72.9267, "city": "New Haven, CT (orig. NYC)", "inst": "Morgan Library Collection (at Yale)"}, "P112956": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P114023": {"lat": 41.8986, "lon": 12.4847, "city": "Rome", "inst": "Pontificio Istituto Biblico"}, "P115836": {"lat": 40.6712, "lon": -73.9636, "city": "Brooklyn, New York, NY", "inst": "Brooklyn Museum"}, "P118426": {"lat": 42.4475, "lon": -76.485, "city": "Ithaca, NY", "inst": "Cornell University Library"}, "P120437": {"lat": 59.9398, "lon": 30.3146, "city": "St. Petersburg", "inst": "State Hermitage Museum"}, "P121686": {"lat": 40.8202, "lon": -96.7026, "city": "Lincoln, NE", "inst": "University of Nebraska State Museum"}, "P122012": {"lat": 55.7473, "lon": 37.6052, "city": "Moscow", "inst": "Pushkin State Museum of Fine Arts"}, "P123189": {"lat": 40.8075, "lon": -73.9626, "city": "New York, NY", "inst": "Columbia University Libraries"}, "P125371": {"lat": 52.5212, "lon": 13.3969, "city": "Berlin", "inst": "Vorderasiatisches Museum (Pergamon)"}, "P127987": {"lat": 48.8606, "lon": 2.3376, "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)"}, "P128649": {"lat": 41.9255, "lon": -87.654, "city": "Chicago, IL", "inst": "DePaul University Special Collections"}, "P130355": {"lat": 40.349, "lon": -74.6572, "city": "Princeton, NJ", "inst": "Princeton University Library"}, "P130376": {"lat": 40.349, "lon": -74.6572, "city": "Princeton, NJ", "inst": "Princeton University Library"}, "P131591": {"lat": 48.8606, "lon": 2.3376, "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)"}, "P132391": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P132403": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P132404": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P132408": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P134010": {"lat": 33.3282, "lon": 44.3852, "city": "Baghdad", "inst": "Iraq Museum"}, "P134309": {"lat": 52.1579, "lon": 4.482, "city": "Leiden", "inst": "Liagre Böhl Collection (NINO)"}, "P135727": {"lat": 52.5212, "lon": 13.3969, "city": "Berlin", "inst": "Vorderasiatisches Museum (Pergamon)"}, "P142517": {"lat": 41.3111, "lon": -72.9267, "city": "New Haven, CT", "inst": "Yale Babylonian Collection"}, "P144084": {"lat": 41.3111, "lon": -72.9267, "city": "New Haven, CT", "inst": "Yale Babylonian Collection"}, "P144992": {"lat": 41.3111, "lon": -72.9267, "city": "New Haven, CT", "inst": "Yale Babylonian Collection"}, "P201727": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P201728": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P202652": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P212191": {"lat": 59.9398, "lon": 30.3146, "city": "St. Petersburg", "inst": "State Hermitage Museum"}, "P212234": {"lat": 59.9398, "lon": 30.3146, "city": "St. Petersburg", "inst": "State Hermitage Museum"}, "P212235": {"lat": 59.9398, "lon": 30.3146, "city": "St. Petersburg", "inst": "State Hermitage Museum"}, "P253794": {"lat": 59.9139, "lon": 10.7522, "city": "Oslo / London", "inst": "The Schøyen Collection"}, "P320470": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P416114": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P416115": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P429759": {"lat": 42.3784, "lon": -71.114, "city": "Cambridge, MA", "inst": "Harvard Museum of the Ancient Near East"}, "P500226": {"lat": 55.7473, "lon": 37.6052, "city": "Moscow", "inst": "Pushkin State Museum of Fine Arts"}};
+
+    const museumMiniMap = L.map('museumMiniMap', {
+      center: [45.5, -12],
+      zoom: 2,
+      minZoom: 2,
+      maxZoom: 7,
+      scrollWheelZoom: false,
+      worldCopyJump: true
+    });
+    window._museumMiniMap = museumMiniMap;
+
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 16
+    }).addTo(museumMiniMap);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16,
+      opacity: 0.7
+    }).addTo(museumMiniMap);
+
+    function arcPoints(a, b) {
+      const pts = [];
+      const dLat = b.lat - a.lat;
+      const dLon = b.lon - a.lon;
+      const dist = Math.hypot(dLat, dLon);
+      const lift = Math.min(16, Math.max(2.5, dist * 0.16));
+      const midLat = (a.lat + b.lat) / 2 + lift;
+      const midLon = (a.lon + b.lon) / 2;
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24, u = 1 - t;
+        pts.push([
+          u * u * a.lat + 2 * u * t * midLat + t * t * b.lat,
+          u * u * a.lon + 2 * u * t * midLon + t * t * b.lon
+        ]);
+      }
+      return pts;
+    }
+
+    const mapDetailBar = document.getElementById('mapDetailBar');
+    const arcEntries = [];
+    let selectedPairIds = null;
+
+    function resetArcStyles() {
+      arcEntries.forEach(entry => {
+        const isSel = selectedPairIds && selectedPairIds.has(entry.pair.id);
+        const dim = selectedPairIds && !isSel;
+        entry.line.setStyle({
+          color: isSel ? '#f0c472' : entry.baseColor,
+          weight: isSel ? 3.8 : entry.baseWeight,
+          opacity: isSel ? 1 : (dim ? 0.2 : 0.72)
+        });
+        if (isSel) entry.line.bringToFront();
+      });
+    }
+
+    function jumpToPairInList(pairId) {
+      document.querySelectorAll('.pair-flash').forEach(el => el.classList.remove('pair-flash'));
+      let target = document.querySelector(`tr[data-pair-id="${pairId}"]`);
+      if (!target) {
+        target = [...document.querySelectorAll('.cluster-card')].find(c =>
+          (c.dataset.clusterPairs || '').split(',').includes(pairId)
+        );
+      }
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('pair-flash');
+        setTimeout(() => target.classList.remove('pair-flash'), 2200);
+      }
+    }
+
+    function renderMapDetail(title, pairs) {
+      if (!pairs || !pairs.length) {
+        selectedPairIds = null;
+        resetArcStyles();
+        mapDetailBar.innerHTML = '<span class="map-detail-empty">Click any curved link or museum city on the map above to inspect its tablet pair details right here.</span>';
+        return;
+      }
+      selectedPairIds = new Set(pairs.map(p => p.id));
+      resetArcStyles();
+      const rowsHtml = pairs.map(p => {
+        const ca = TABLET_COORDS[p.a.p];
+        const cb = TABLET_COORDS[p.b.p];
+        return `
+          <div class="map-detail-item">
+            <div class="map-detail-side">
+              <strong>${escHtml(p.a.desig)}</strong>
+              <span class="meta">${escHtml([p.a.museum, ca ? ca.city : ''].filter(Boolean).join(' · '))}</span>
+              <div style="margin-top:4px;"><a class="pill-link bdtns" href="https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=${encodeURIComponent(p.a.bdtns)}" target="_blank" rel="noopener">BDTNS ${escHtml(p.a.bdtns)} ↗</a></div>
+            </div>
+            <div class="map-detail-arrow">↔</div>
+            <div class="map-detail-side">
+              <strong>${escHtml(p.b.desig)}</strong>
+              <span class="meta">${escHtml([p.b.museum, cb ? cb.city : ''].filter(Boolean).join(' · '))}</span>
+              <div style="margin-top:4px;"><a class="pill-link bdtns" href="https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=${encodeURIComponent(p.b.bdtns)}" target="_blank" rel="noopener">BDTNS ${escHtml(p.b.bdtns)} ↗</a></div>
+            </div>
+            <div class="map-detail-actions">
+              <span style="font-size:12px;color:var(--text);font-weight:700;">${p.exported} exact lines</span>
+              <a class="compare-btn" style="margin-top:0;" href="https://ermanreads.com/ur3/#${encodeURIComponent(p.id)}" target="_blank" rel="noopener">Compare lines ↗</a>
+              <button class="map-jump-btn" data-jump="${escHtml(p.id)}">Show below ↓</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      mapDetailBar.innerHTML = `
+        <div class="map-detail-head">
+          <span class="map-detail-title">${escHtml(title)}</span>
+          <button class="map-detail-clear" id="clearMapSel">Clear selection ×</button>
+        </div>
+        <div class="map-detail-list">${rowsHtml}</div>
+      `;
+      document.getElementById('clearMapSel').addEventListener('click', () => renderMapDetail('', []));
+      mapDetailBar.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => jumpToPairInList(btn.dataset.jump));
+      });
+    }
+
+    const cityBuckets = new Map();
+    PAIRS_DATA.forEach(p => {
+      const ca = TABLET_COORDS[p.a.p];
+      const cb = TABLET_COORDS[p.b.p];
+      [p.a, p.b].forEach(s => {
+        const c = TABLET_COORDS[s.p];
+        if (!c) return;
+        const key = `${c.lat.toFixed(3)},${c.lon.toFixed(3)}`;
+        if (!cityBuckets.has(key)) {
+          cityBuckets.set(key, { lat: c.lat, lon: c.lon, city: c.city, insts: new Set(), tablets: new Set(), pairs: [] });
+        }
+        const bkt = cityBuckets.get(key);
+        bkt.insts.add(c.inst);
+        bkt.tablets.add(s.p);
+        if (!bkt.pairs.includes(p)) bkt.pairs.push(p);
+      });
+      if (!ca || !cb) return;
+      const isCluster = clusterTabletIds.has(p.a.p);
+      const baseColor = isCluster ? '#7aa7e8' : '#6bc48a';
+      const baseWeight = isCluster ? 2.1 : 1.7;
+      const line = L.polyline(arcPoints(ca, cb), {
+        color: baseColor,
+        weight: baseWeight,
+        opacity: 0.72
+      }).addTo(museumMiniMap);
+      arcEntries.push({ pair: p, line, baseColor, baseWeight });
+      line.on('mouseover', () => {
+        if (!selectedPairIds || !selectedPairIds.has(p.id)) line.setStyle({ weight: 3.6, opacity: 1 });
+      });
+      line.on('mouseout', () => resetArcStyles());
+      line.on('click', () => {
+        renderMapDetail(`${p.a.desig} (${ca.city}) ↔ ${p.b.desig} (${cb.city})`, [p]);
+      });
+      line.bindTooltip(`${p.a.desig} (${ca.city}) ↔ ${p.b.desig} (${cb.city}) · ${p.exported} lines`, { sticky: true });
+    });
+
+    L.circleMarker([31.56, 46.17], {
+      radius: 7,
+      color: '#ffffff',
+      weight: 2,
+      fillColor: '#d4a359',
+      fillOpacity: 0.95
+    }).addTo(museumMiniMap)
+      .bindTooltip('Origin: Ancient Sumer (Girsu · Umma · Puzriš-Dagan)', { direction: 'top' })
+      .bindPopup('<strong>Origin: Ancient Sumer (~2100 BC)</strong><br/><span style="color:#9aa3b2;">Girsu, Umma &amp; Puzriš-Dagan (southern Iraq) — where all 56 tablets were written before early-1900s looting scattered them worldwide.</span>');
+
+    cityBuckets.forEach(b => {
+      const count = b.tablets.size;
+      const r = Math.max(5, Math.min(11, 3.8 + Math.sqrt(count) * 2.1));
+      const marker = L.circleMarker([b.lat, b.lon], {
+        radius: r,
+        color: '#ffffff',
+        weight: 1.2,
+        fillColor: '#6bc48a',
+        fillOpacity: 0.9
+      }).addTo(museumMiniMap)
+        .bindTooltip(`${b.city} · ${count} tablet${count > 1 ? 's' : ''} (click to inspect)`, { direction: 'top' });
+      marker.on('click', () => {
+        const instList = [...b.insts].join(' · ');
+        renderMapDetail(`${b.city} — ${instList} (${b.pairs.length} connected pair${b.pairs.length > 1 ? 's' : ''})`, b.pairs);
       });
     });
-    pairSearch.addEventListener('input', renderPairsTable);
-    renderPairsTable();
 
     // Tab 4: Interactive df -> IDF weight simulator
     const dfSlider = document.getElementById('dfSimSlider');
