@@ -1,0 +1,3611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reconnecting 4,000-Year-Old Sumerian Archives</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1e222b;
+      --border: #2a303d;
+      --text: #e8ebf0;
+      --muted: #9aa3b2;
+      --accent: #d4a359;
+      --accent-soft: rgba(212, 163, 89, 0.14);
+      --green: #6bc48a;
+      --green-soft: rgba(107, 196, 138, 0.12);
+      --blue: #7aa7e8;
+      --blue-soft: rgba(122, 167, 232, 0.14);
+      --red: #e07a6e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      padding: 32px 20px 80px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 33px);
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* Top Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #3f485c;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .leaflet-control-attribution {
+      background: rgba(15, 17, 22, 0.55) !important;
+      color: rgba(200, 208, 220, 0.55) !important;
+      font-size: 10px !important;
+      padding: 2px 6px !important;
+      backdrop-filter: blur(4px);
+    }
+    .leaflet-control-attribution a {
+      color: rgba(200, 208, 220, 0.72) !important;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    
+    /* Tab 0: Raw Pairs Table */
+    .pairs-hero {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pairs-hero h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--green);
+      letter-spacing: 0.02em;
+    }
+
+    .pairs-hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .pairs-hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      transition: all 0.15s ease;
+    }
+
+    .hero-link-btn:hover {
+      background: rgba(212, 163, 89, 0.24);
+    }
+
+    .hero-link-btn.secondary {
+      border-color: var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .hero-link-btn.secondary:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .pairs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pairs-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pair-filter-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pair-filter-btn:hover {
+      color: var(--text);
+      border-color: #3f485c;
+    }
+
+    .pair-filter-btn.active {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(107, 196, 138, 0.45);
+    }
+
+    .pairs-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pairs-search {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      width: 240px;
+      outline: none;
+    }
+
+    .pairs-search:focus {
+      border-color: var(--accent);
+    }
+
+    .pairs-count {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pairs-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .pairs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .pairs-table thead th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .pairs-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    .pairs-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .pairs-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .pairs-table td {
+      padding: 11px 12px;
+      vertical-align: top;
+    }
+
+    .pair-rank {
+      color: var(--muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      width: 36px;
+    }
+
+    .tablet-desig {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+
+    .tablet-loc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tablet-date {
+      font-size: 11.5px;
+      color: #7d8798;
+      margin-top: 2px;
+    }
+
+    .tablet-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .pill-link {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--blue);
+    }
+
+    .pill-link:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .pill-link.bdtns {
+      color: var(--green);
+      border-color: rgba(107, 196, 138, 0.3);
+      background: var(--green-soft);
+    }
+
+    .pill-link.bdtns:hover {
+      border-color: var(--green);
+    }
+
+    .prov-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Tab 0 Mini Museum Connection Map */
+    .mini-map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .mini-map-head {
+      padding: 11px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mini-map-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mini-map-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 8px;
+      font-weight: 400;
+    }
+
+    .mini-map-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-map-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .mini-map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .mini-zoom-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-zoom-btn:hover,
+    .mini-zoom-btn.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    #museumMiniMap {
+      width: 100%;
+      height: 340px;
+      background: #0d1117;
+      z-index: 1;
+    }
+
+    .mini-map-card .leaflet-popup-content-wrapper,
+    .mini-map-card .leaflet-popup-tip {
+      background: #171a21;
+      color: #e8ebf0;
+      border: 1px solid #2a303d;
+    }
+
+    .mini-map-card .leaflet-popup-content a {
+      color: #d4a359;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .mini-map-card .leaflet-popup-content a:hover {
+      text-decoration: underline;
+    }
+
+    .map-detail-bar {
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .map-detail-empty {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .map-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .map-detail-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .map-detail-clear {
+      appearance: none;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .map-detail-clear:hover {
+      color: var(--text);
+      border-color: #4b5568;
+    }
+
+    .map-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .map-detail-item {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .map-detail-side strong {
+      color: var(--text);
+      font-size: 13px;
+      display: block;
+    }
+
+    .map-detail-side .meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .map-detail-arrow {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .map-detail-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .map-jump-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .map-jump-btn:hover {
+      text-decoration: underline;
+    }
+
+    .pair-flash {
+      outline: 2px solid var(--accent);
+      background: rgba(212, 163, 89, 0.12) !important;
+      transition: background 0.3s ease;
+    }
+
+    @media (max-width: 760px) {
+      .map-detail-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .map-detail-arrow { display: none; }
+      .map-detail-actions { align-items: flex-start; flex-direction: row; gap: 10px; }
+    }
+
+    @media (max-width: 760px) {
+      #museumMiniMap { height: 270px; }
+      .mini-map-sub { display: block; margin-left: 0; margin-top: 2px; }
+    }
+
+    .pairs-subhead {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pairs-subhead span {
+      color: var(--text);
+    }
+
+    .clusters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .cluster-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cluster-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cluster-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .cluster-cities {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cluster-tablets {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cluster-tablet-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 5px 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 6px;
+    }
+
+    .cluster-tablet-info {
+      min-width: 0;
+    }
+
+    .cluster-tablet-info strong {
+      color: var(--text);
+    }
+
+    .cluster-tablet-info span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .cluster-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cluster-pair-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+      white-space: nowrap;
+    }
+
+    .cluster-pair-link:hover {
+      background: rgba(212, 163, 89, 0.25);
+    }
+
+    @media (max-width: 860px) {
+      .clusters-grid { grid-template-columns: 1fr; }
+    }
+
+    .cluster-others {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .cluster-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid rgba(122, 167, 232, 0.3);
+      margin-top: 5px;
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+
+    .credited-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(107, 196, 138, 0.3);
+      margin-top: 5px;
+      white-space: nowrap;
+    }
+
+    .date-cmp-text {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .match-num {
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .match-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .compare-btn {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(212, 163, 89, 0.4);
+      white-space: nowrap;
+    }
+
+    .compare-btn:hover {
+      background: rgba(212, 163, 89, 0.25);
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 18px 12px 60px; }
+      header { margin-bottom: 16px; padding-bottom: 14px; }
+      .tabs { gap: 6px; margin-bottom: 18px; padding-bottom: 12px; }
+      .tab-btn { padding: 8px 11px; font-size: 12.5px; border-radius: 8px; }
+      .pairs-hero { padding: 14px 16px; }
+      .pairs-hero p { font-size: 13.5px; }
+      .pairs-table-wrap { background: transparent; border: none; overflow: visible; }
+      .pairs-table thead { display: none; }
+      .pairs-table, .pairs-table tbody, .pairs-table tr, .pairs-table td { display: block; width: 100%; }
+      .pairs-table tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .pairs-table td { padding: 5px 0; }
+      .pairs-table td.pair-rank {
+        font-size: 11.5px;
+        color: var(--accent);
+        padding: 0 0 4px;
+        width: auto;
+      }
+      .pairs-table td.pair-rank::before { content: "Pair #"; }
+      .pairs-table td:nth-child(2),
+      .pairs-table td:nth-child(3) {
+        padding: 7px 0;
+        border-top: 1px solid rgba(42, 48, 61, 0.65);
+      }
+      .pairs-table td:nth-child(4) {
+        padding: 8px 0 4px;
+        border-top: 1px solid rgba(42, 48, 61, 0.65);
+      }
+      .pairs-table td:nth-child(5) {
+        padding: 6px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .pairs-table td:nth-child(5) .compare-btn { margin-top: 0; }
+      .formula-box { overflow-x: auto; font-size: 12px; }
+      .algo-card { padding: 15px 14px; overflow-x: auto; }
+      .shingle-table { font-size: 12px; }
+      .mono-tok { word-break: break-word; }
+      .pairs-search { width: 100%; }
+      .pairs-search-wrap { width: 100%; justify-content: space-between; }
+    }
+
+    /* Quote Tab Styles */
+    .summary-box {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 32px;
+    }
+
+    .summary-box h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    .summary-box p {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+    }
+
+    .summary-box p:last-child { margin-bottom: 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    nav.toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    nav.toc a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    section { margin-bottom: 42px; }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .author { font-size: 16px; font-weight: 700; color: var(--text); }
+    .role { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .badge.warn {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.highlight {
+      background: rgba(212, 163, 89, 0.22);
+      color: #f4cb86;
+      border: 1px solid rgba(212, 163, 89, 0.5);
+    }
+
+    .quote-block {
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .quote-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    blockquote {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #f1f3f7;
+    }
+
+    .source-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .source-row a { color: var(--blue); text-decoration: none; font-weight: 500; }
+    .source-row a:hover { text-decoration: underline; }
+
+    /* ==========================================
+       TAB 2: INTERACTIVE ERA TIMELINE & MAP
+       ========================================== */
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .timeline-heading {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .nav-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mini-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Proportional X-axis bar */
+    .xaxis-wrap {
+      margin: 8px 0 14px;
+    }
+
+    .xaxis-bar {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #12151b;
+    }
+
+    .xaxis-seg {
+      position: relative;
+      height: 100%;
+      border: none;
+      border-right: 1px solid rgba(15, 17, 21, 0.85);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      padding: 0 4px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .xaxis-seg:last-child { border-right: none; }
+    .xaxis-seg:hover { filter: brightness(1.22); }
+    .xaxis-seg.active {
+      outline: 2px solid #ffffff;
+      outline-offset: -2px;
+      filter: brightness(1.28);
+      z-index: 2;
+    }
+
+    .xaxis-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    input[type="range"].era-slider {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .era-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .era-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .era-pill:hover { color: var(--text); border-color: #465066; }
+    .era-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .era-pill.has-pairs::after {
+      content: " ★";
+      color: var(--green);
+    }
+
+    /* Split Map + Detail Grid */
+    .era-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .era-grid { grid-template-columns: 1fr; }
+    }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .leaflet-map-box {
+      width: 100%;
+      height: 540px;
+      border-radius: 8px;
+      border: 1px solid #2b2720;
+      background: #1a1814;
+      z-index: 1;
+    }
+
+    /* Warm painted historical-atlas filter on the relief tiles */
+    .atlas-painted .leaflet-tile-pane {
+      filter: sepia(0.42) contrast(1.06) brightness(0.84) saturate(0.85);
+    }
+
+    .atlas-sat .leaflet-tile-pane {
+      filter: sepia(0.14) contrast(1.04) brightness(0.88);
+    }
+
+    .culture-banner {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .culture-banner.sumerian {
+      background: rgba(107, 196, 138, 0.16);
+      color: #8ee0aa;
+      border: 1px solid rgba(107, 196, 138, 0.4);
+    }
+
+    .culture-banner.semitic {
+      background: rgba(176, 138, 224, 0.16);
+      color: #d2b4f8;
+      border: 1px solid rgba(176, 138, 224, 0.4);
+    }
+
+    .civ-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .civ-mini-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .civ-mini-item:hover {
+      border-color: var(--accent);
+    }
+
+    .civ-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .civ-mini-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .civ-mini-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .compute-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .compute-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .compute-kpi.accent-kpi {
+      border-color: rgba(107, 196, 138, 0.45);
+      background: rgba(107, 196, 138, 0.06);
+    }
+
+    .compute-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compute-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .tablet-meter {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .tablet-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    
+    /* Tab 4: Algorithm & Scoring */
+    .algo-funnel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .funnel-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .funnel-step.final {
+      border-top-color: var(--green);
+      background: linear-gradient(180deg, rgba(107, 196, 138, 0.08), var(--surface));
+    }
+
+    .funnel-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .funnel-num {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 4px 0 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .funnel-step.final .funnel-num {
+      color: var(--green);
+    }
+
+    .funnel-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .algo-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .algo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+
+    .algo-grid .algo-card {
+      margin-bottom: 0;
+    }
+
+    .algo-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .algo-card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .formula-box {
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      color: var(--text);
+      margin: 12px 0 14px;
+      line-height: 1.6;
+    }
+
+    .formula-box .hl {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .formula-box .hl-g {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .formula-box .hl-r {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .shingle-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .shingle-table th {
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shingle-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(42, 48, 61, 0.65);
+    }
+
+    .shingle-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono-tok {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .fate-keep {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .fate-drop {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(224, 122, 110, 0.14);
+      color: var(--red);
+    }
+
+    .df-sim {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .df-sim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .df-sim-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .df-sim-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .df-sim input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .df-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #0d1016;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .df-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green);
+      transition: width 0.12s ease, background 0.12s ease;
+    }
+
+    .df-sim-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .algo-steps-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .algo-steps-list li {
+      margin-bottom: 8px;
+    }
+
+    .algo-steps-list strong {
+      color: var(--text);
+    }
+
+    .algo-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .validation-highlight {
+      border-left: 3px solid var(--green);
+    }
+
+    .limits-highlight {
+      border-left: 3px solid var(--blue);
+    }
+
+    @media (max-width: 860px) {
+      .algo-grid, .algo-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tab 3: Gallery & Physical Scale */
+    .scale-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .scale-stage {
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: 20px 10px 10px;
+      margin-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scale-box {
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    .scale-box.clay {
+      background: linear-gradient(145deg, #c9a679, #8f6b43);
+      color: #1c130a;
+      border: 1px solid #dec197;
+    }
+
+    .scale-box.ref {
+      background: rgba(122, 167, 232, 0.14);
+      color: #a9c7f5;
+      border: 1.5px dashed rgba(122, 167, 232, 0.55);
+    }
+
+    .scale-caption {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 170px;
+      line-height: 1.4;
+    }
+
+    .scale-caption strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      background: #0b0d11;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .photo-card.slide img {
+      object-fit: contain;
+      background: #0b0d11;
+      height: 260px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 14, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--border);
+    }
+
+    .photo-card.contain img {
+      object-fit: contain;
+      padding: 10px;
+      background: #101319;
+    }
+
+    .photo-body {
+      padding: 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .photo-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .photo-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .photo-meta {
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .photo-meta a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .photo-meta a:hover { text-decoration: underline; }
+
+    .map-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .era-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .era-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .era-dates {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .era-kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kv-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .kv-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kv-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 3px;
+    }
+
+    .detail-section {
+      margin-top: 14px;
+    }
+
+    .detail-section h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 5px;
+    }
+
+    .detail-section p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .project-callout {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--green-soft);
+      border: 1px solid rgba(107, 196, 138, 0.35);
+      font-size: 13.5px;
+      color: #d8f3e1;
+    }
+
+    .project-callout.muted-callout {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .leaflet-map-box {
+      width: 100%;
+      height: 410px;
+      border-radius: 8px;
+      border: 1px solid #222938;
+      background: #0d1117;
+      z-index: 1;
+    }
+
+    .leaflet-map-box.world-box {
+      height: 390px;
+    }
+
+    .leaflet-container {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #0d1117;
+    }
+
+    .city-label-tip {
+      background: rgba(15, 17, 21, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e8ebf0;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    .city-label-tip.cap-tip {
+      border-color: rgba(212, 163, 89, 0.75);
+      color: #f7d59c;
+    }
+
+    .city-label-tip.proj-tip {
+      border-color: rgba(107, 196, 138, 0.75);
+      color: #9ce3b4;
+    }
+
+    .leaflet-tooltip-left.city-label-tip::before,
+    .leaflet-tooltip-right.city-label-tip::before,
+    .leaflet-tooltip-top.city-label-tip::before,
+    .leaflet-tooltip-bottom.city-label-tip::before {
+      display: none;
+    }
+
+    .map-style-toggle {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .style-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .style-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .world-section {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .world-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .world-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .civ-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .civ-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    .civ-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .civ-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .civ-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    .civ-tag.known {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .civ-tag.arch {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .civ-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Reconnecting 4,000-Year-Old Sumerian Archives</h1>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="pairs" role="tab" aria-selected="true">0. All 35 Credited Pairs</button>
+      <button class="tab-btn" data-tab="quotes" role="tab" aria-selected="false">1. Verified Historian Quotes</button>
+      <button class="tab-btn" data-tab="eras" role="tab" aria-selected="false">2. Interactive Era Map &amp; Timeline</button>
+      <button class="tab-btn" data-tab="visuals" role="tab" aria-selected="false">3. Excavation Sites &amp; Tablet Sizes</button>
+      <button class="tab-btn" data-tab="algorithm" role="tab" aria-selected="false">4. How the Algorithm Works</button>
+    </div>
+
+    <!-- =========================================================
+         TAB 0: ALL 35 CREDITED PAIRS (RAW INDEX)
+         ========================================================= -->
+    <div id="tab-pairs" class="tab-panel active">
+      <div class="pairs-hero">
+        <div>
+          <h2>35 Scattered Tablet Pairs, Reconnected Across Museums</h2>
+          <p>Early-1900s looting tore apart 4,000-year-old Sumerian state archives in Iraq without excavation records, scattering sister tablets from the same ancient offices across museums in London, Paris, Berlin, Istanbul, St. Petersburg, Baghdad, Chicago, Yale, and beyond. Scanning all 135,254 transliterated tablets in CDLI reconnected <strong>56 tablets across 35 pairwise matches</strong> (20 standalone pairs and 4 multi-tablet clusters of 3–5 tablets · 693 matching lines) — all now officially recorded and credited in BDTNS.</p>
+        </div>
+        <div class="pairs-hero-actions">
+          <a class="hero-link-btn" href="https://ermanreads.com/ur3/" target="_blank" rel="noopener">Raw Pair Viewer ↗</a>
+        </div>
+      </div>
+
+      <div class="mini-map-card">
+        <div class="mini-map-head">
+          <div>
+            <span class="mini-map-title">Museum Connection Map</span>
+            <span class="mini-map-sub">32 mapped pairs across 18 museum cities (click any arc or city)</span>
+          </div>
+          <div class="mini-map-controls">
+            <div class="mini-map-legend">
+              <span><i class="mini-dot" style="background:#d4a359;"></i>Origin (Sumer)</span>
+              <span><i class="mini-dot" style="background:#6bc48a;"></i>Pair link</span>
+            </div>
+          </div>
+        </div>
+        <div id="museumMiniMap"></div>
+        <div class="map-detail-bar" id="mapDetailBar">
+          <span class="map-detail-empty">Click any curved link or museum city on the map above to inspect its tablet pair details right here.</span>
+        </div>
+      </div>
+
+      <div class="pairs-table-wrap">
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);background:rgba(107,196,138,0.06);font-size:12.5px;color:var(--muted);">
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;"></span>
+          <span><strong style="color:var(--text);">All 35 pairs are credited in BDTNS</strong> — click any <strong style="color:var(--accent);">BDTNS ID ↗</strong> below and check its <strong style="color:var(--text);">Remarks</strong> section to see the official cross-reference.</span>
+        </div>
+        <table class="pairs-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tablet A</th>
+              <th>Tablet B</th>
+              <th>Archive &amp; Cluster</th>
+              <th>Matches &amp; Compare</th>
+            </tr>
+          </thead>
+          <tbody id="pairsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: VERIFIED QUOTES
+         ========================================================= -->
+    <div id="tab-quotes" class="tab-panel">
+      <div class="summary-box">
+        <p><strong>One-sentence summary:</strong> By scanning all 135,254 transliterated cuneiform tablets in CDLI, I computationally reconnected <strong>35 scattered Ur III administrative tablet pairs (56 tablets, 693 line correspondences)</strong> across global museums — recurring rosters and periodic accounts from the same ancient offices split up by early-1900s looting — all now officially recorded and credited in BDTNS.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">758 collections</div>
+            <div class="stat-label">Ur III tablets scattered across 40 countries (Molina 2016)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">214+ / 483+</div>
+            <div class="stat-label">Collections splitting Girsu &amp; Umma archives (Molina 2016)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">~70,000+</div>
+            <div class="stat-label">Tablets estimated looted from Girsu's Tablet Hill (Rey, BM)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">35 pairs / 56 tablets</div>
+            <div class="stat-label">Officially live in BDTNS Remarks, credited by M. Molina</div>
+          </div>
+        </div>
+      </div>
+
+      <section id="looting">
+        <h2 class="section-title"><span class="section-num">1</span> Looting, Lost Context &amp; Global Dispersal</h2>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Manuel Molina</div>
+              <div class="role">CSIC Madrid · Director of BDTNS (the scholar who credited these 35 Ur III pairs)</div>
+            </div>
+            <span class="badge">Verified · Open Access</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§3 — Lost archaeological context &amp; global scattering</div>
+            <blockquote>“Unfortunately, the immense majority of them were not excavated legitimately, so that essential information conveyed by their archaeological context has been lost forever. On the other hand, by their actions, looters and dealers have provoked the dispersion of the corpus in hundreds of small and large collections, which complicates the identification of the provenance of the tablets and the reconstruction of their archival relationships. Taken globally, Ur III texts can be found today in at least 758 collections in 40 different countries. Considered individually, the dispersion of some of the archives is also striking: the provincial archive of Girsu, which was in part officially excavated, is split up into at least 214 different collections; the archives of Umma and Puzriš-Dagān, which on the contrary were never excavated by archaeologists, except for a few recent campaigns (see below), are dispersed in at least 483 and 411 different collections respectively.”</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§22 — Girsu (1894): looters &amp; unrecorded early excavations</div>
+            <blockquote>“In 1894, Ernest de Sarzec excavated at Girsu (Tellō), the capital of the largest and richest province of the Ur III state, an enormous archive of some 30,000 cuneiform tablets, later identified with the provincial archive. Unfortunately, looters discovered the findspot shortly before De Sarzec’s excavation and sold thousands of tablets, mainly dated to the years between Šulgi 44 and Amar-Suen 5, to museums and private collectors. Besides, the archaeological methods of that time were not refined enough and, despite the fact that tablets were found stored on clay benches, their position and organization were not recorded.”</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§23 — Umma plundered from 1911 onward</div>
+            <blockquote>“The fate of the archives from Umma (Tell Ǧoḫa) and Puzriš-Dagān (Tell Drēhim) was much worse. These sites were intensively plundered since 1908/09 (Puzriš-Dagān) and 1911 (Umma). At Tell Drēhim, looters despoiled those known today as the ‘Shoe-archive’ and the ‘Treasure archive’, and notably the huge royal archive for cattle management, while the governor’s archive was extensively looted at Tell Ǧoḫa.”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span>M. Molina, “Archives and Bookkeeping in Southern Mesopotamia during the Ur III period,” <em>Comptabilités</em> 8 (2016)</span>
+            <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">OpenEdition Full Text ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Dr. Sébastien Rey</div>
+              <div class="role">Curator for Ancient Mesopotamia &amp; Director of the Girsu Project, The British Museum</div>
+            </div>
+            <span class="badge">Official BM Subtitles</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">00:01:05 – 00:01:26 · Early French excavations at Girsu</div>
+            <blockquote>“The site was excavated by a team of French archaeologists in the late 19th and early 20th centuries. Now this was the pioneering age of archaeology in Iraq. Most of the remains, including the finds, were unearthed at great speed and they were poorly recorded.”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span><em>Excavating Cuneiform Tablets in Iraq with the Girsu Project | Curator's Corner S8 Ep3</em> (The British Museum)</span>
+            <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=65s" target="_blank" rel="noopener">Watch at 01:05 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Dr. Sébastien Rey</div>
+              <div class="role">BISI May Lecture at the British Academy (London)</div>
+            </div>
+            <span class="badge warn">YouTube Auto-Captions</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">00:39:53 – 00:40:37 · Scale of looting on Girsu's Tablet Hill</div>
+            <blockquote>“Now, this was named Tablet Hill or the Mound of the Tablets after the disastrous looting and excavation that took place in the late 19th and early 20th centuries. Tablet Hill is arguably and sadly one of, if not the most damaged and looted mounds, archaeological mounds anywhere in the world. And just to give you a sense, a sense as well as the scale of the disaster. We estimate that 70,000 perhaps more [cuneiform clay] tablets have been looted from this site in the late 19th and early 20th century.”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span><em>Dr Sébastien Rey and Dr Ebru Torun on The Girsu Project in Iraq</em> (BISI). Note: “[cuneiform clay]” normalized from ASR “uniform plate”.</span>
+            <a href="https://www.youtube.com/watch?v=lMnj4FAHZuc&amp;t=2393s" target="_blank" rel="noopener">Watch at 39:53 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="bureaucracy">
+        <h2 class="section-title"><span class="section-num">2</span> Why Sumerian Bureaucracy Produces Both Recurring Series &amp; Exact Copies</h2>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Manuel Molina</div>
+              <div class="role">CSIC Madrid · Why non-duplicate tablets share near-verbatim passages</div>
+            </div>
+            <span class="badge">Verified · Open Access</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§28 — Interconnected chains of documents</div>
+            <blockquote>“As said above, the great majority of our texts come from large institutions, i.e. provincial or royal archives, and are therefore chiefly of type c. This also means that they kept track of where items were at any one time, repeatedly mentioning them in several different documents. Theoretically, it would be possible to follow the passage of an item over offices, workshops or elsewhere in the institution, through an interconnected chain of documents, from its arrival until its expenditure or final destination.”</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§33–34 — Monthly/annual summaries quoting original tablets almost verbatim</div>
+            <blockquote>“Tablets from containers were digested into monthly and annual summaries, of which several specimens have survived. ... Actually, in large institutions, simple records and summary accounts were two levels of recording and archiving that coexisted for very long periods.” (§33)<br /><br />“Sometimes, original documents upon which the summary was based were quoted almost verbatim, and at others the information from small or large groups of texts was combined.” (§34)</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§41 &amp; §44 — Year-to-year continuity, worker rosters &amp; the open gap</div>
+            <blockquote>“Section a was evidently written on the basis of a similar balanced account for the previous year, while section c was prepared after the individual receipts presented by the foreman. For the writing of section b, detailed inspection lists of workers, some of which have survived, were most probably used.” (§41)<br /><br />“Their potentiality for research on the history of economy and administration, and, in general, for the history of early Mesopotamia, is immense. However, their archival relationships and contents are still imperfectly understood.” (§44)</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span>M. Molina, <em>Comptabilités</em> 8 (2016), §§28, 33–34, 41, 44</span>
+            <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">OpenEdition Full Text ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Prof. Jacob L. Dahl</div>
+              <div class="role">University of Oxford · Co-director of CDLI</div>
+            </div>
+            <span class="badge">Verified · Open Access</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§1 &amp; §3 — Why exact copies (gaba-ri kišib-ba) existed and why matching them failed by eye</div>
+            <blockquote>“Among the tens of thousands of sealed and unsealed Ur III documents that have been published to date a couple of hundred unsealed documents have the subscript gaba-ri kišib-ba, ‘copy of a sealed document’ ... So far, the search for the expected administrative pair of a sealed document and its corresponding copy has been futile.” (§1)<br /><br />“Most Umma duplicates relate to the administration of the ‘estate’ of the governor, and there is evidence to suggest that Umma duplicates were those documents the governor kept while posting the originals to Ur for inspection...” (§3)</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§6 — Direct call to reconstruct the ancient archives across the whole corpus</div>
+            <blockquote>“In all likelihood, a renewed study of the entire body of Ur III administrative texts, with the goal of reconstructing their ancient archives, will provide us with numerous examples of such Umma sealed documents and their copies...”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span>J. L. Dahl, “A Note on Ur III Text Duplicates,” <em>CDLB</em> 2003:5</span>
+            <a href="https://cdli.earth/articles/cdlb/2003-5" target="_blank" rel="noopener">CDLI Full Text ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="why-it-matters">
+        <h2 class="section-title"><span class="section-num">3</span> Why Reconnecting Scattered Administrative Tablets Matters</h2>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Dr. Jon Taylor</div>
+              <div class="role">Curator of Cuneiform Collections, The British Museum</div>
+            </div>
+            <span class="badge">Official BM Subtitles</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">00:15:59 – 00:16:34 · Putting bureaucratic paperwork back into dossiers</div>
+            <blockquote>“And in order to make the most use out of these tablets, we need to put them back into groups if we can, because individually they're not particularly exciting. They're not a great story of literature or they're not, you know, the heartfelt pleas from one person to another. It's administrative material. It's paperwork. It's bureaucracy. But when you put them together into these groups, you can understand perhaps the career of an official. You can understand perhaps the scale of the economy, how things are moving around. And you can understand, you know, life in the ancient city. Once you collect them back into what might have been their archives, if you like. The dossier that they came from.”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span><em>Excavating Cuneiform Tablets in Iraq with the Girsu Project | Curator's Corner S8 Ep3</em> (The British Museum)</span>
+            <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=959s" target="_blank" rel="noopener">Watch at 15:59 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="author">Christina Tsouparopoulou (quoting Norman Yoffee, 1982)</div>
+              <div class="role">Cuneiform Digital Library Journal (CDLJ) · Computational / database archive reconstruction</div>
+            </div>
+            <span class="badge">Verified · Open Access</span>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§2.2.1 — Reconstructing “artificial archives” when provenance is missing</div>
+            <blockquote>“Unfortunately, the scarce archaeological information on the location of the tablets make it very difficult to check independently any reconstruction of the bureaucratic organization. However, to begin to understand the material properly it is still useful to create ‘artificial’ archives. As Yoffee (1982: 350) has pointed out, ‘[t]he purpose of creating “artificial archives” (for the convenience of the modern analyst) is to group related kinds of activities, to ascertain the personnel engaged in executing these activities, and thus to bring together disparate elements in order to perceive the larger system that binds them together.’”</blockquote>
+          </div>
+
+          <div class="quote-block">
+            <div class="quote-label">§2.2.9 — Role of CDLI &amp; BDTNS in searching across dispersed tablets</div>
+            <blockquote>“This approach to the material, which has almost doubled in quantity since the pioneering earlier work, has been facilitated by the online databases of CDLI and BDTNS, that make possible multiple quick searches, using a variety of criteria.”</blockquote>
+          </div>
+
+          <div class="source-row">
+            <span>C. Tsouparopoulou, “A Reconstruction of the Puzriš-Dagan Central Livestock Agency,” <em>CDLJ</em> 2013:2</span>
+            <a href="https://cdli.earth/articles/cdlj/2013-2" target="_blank" rel="noopener">CDLI Full Text ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: INTERACTIVE ERA TIMELINE & MAP
+         ========================================================= -->
+    <div id="tab-eras" class="tab-panel">
+      <div class="compute-strip" title="Overall cuneiform numbers and verified BDTNS scope">
+        <div class="compute-kpi">
+          <div class="compute-num">~500,000+</div>
+          <div class="compute-label">Cuneiform tablets known worldwide across all eras (353,283 catalogued in CDLI)</div>
+        </div>
+        <div class="compute-kpi">
+          <div class="compute-num">135,254</div>
+          <div class="compute-label">Readable digital tablets scanned by our algorithm (9.15B possible pairs)</div>
+        </div>
+        <div class="compute-kpi">
+          <div class="compute-num">~111,000</div>
+          <div class="compute-label">Surviving Ur III tablets in CDLI (~120k globally, from just 108 years)</div>
+        </div>
+        <div class="compute-kpi accent-kpi">
+          <div class="compute-num" style="color:var(--green);">35 pairs / 56 tablets</div>
+          <div class="compute-label">Registered Ur III matches (693 lines) now live &amp; credited in BDTNS</div>
+        </div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-top">
+          <div class="timeline-heading">Proportional Chronology (3400 BC → 600 BC · 2,800 Years)</div>
+          <div class="nav-controls">
+            <button class="mini-btn" id="prevEraBtn">← Prev</button>
+            <button class="mini-btn" id="nextEraBtn">Next →</button>
+          </div>
+        </div>
+
+        <div class="xaxis-wrap">
+          <div class="xaxis-bar" id="xaxisBar"></div>
+          <div class="xaxis-ticks">
+            <span>3400 BC (First writing)</span>
+            <span>2700 BC</span>
+            <span>2334 BC (Akkad)</span>
+            <span>2112 BC (Ur III)</span>
+            <span>1600 BC</span>
+            <span>612 BC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="era-grid">
+        <!-- SINGLE UNIFIED HISTORICAL ATLAS MAP -->
+        <div class="map-card">
+          <div class="map-header">
+            <strong style="color:var(--text);">Ancient Near East</strong>
+            <div class="map-style-toggle" aria-label="Map style">
+              <button class="style-btn active" data-style="painted">Painted Atlas</button>
+              <button class="style-btn" data-style="satellite">Satellite</button>
+            </div>
+          </div>
+
+          <div id="mesoMap" class="leaflet-map-box atlas-painted"></div>
+
+          <div class="map-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:#f0be6e;box-shadow:0 0 0 3px rgba(212,163,89,0.3);"></span> Capital</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#6bc48a;"></span> Matched tablet sites</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#7aa7e8;"></span> Contemporary neighbors</span>
+            <span class="leg-item" style="margin-left:auto;color:var(--accent);font-weight:600;" id="mapEraTag"></span>
+          </div>
+        </div>
+
+        <!-- ERA DETAILS + CONTEMPORARY CIVILIZATIONS SIDEBAR -->
+        <div class="detail-card" id="eraDetail"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 3: EXCAVATION SITES & TABLET PHYSICAL SIZES
+         ========================================================= -->
+    <div id="tab-visuals" class="tab-panel">
+      <div class="scale-card">
+        <div class="eyebrow" style="margin-bottom:4px;">Physical Scale · Drawn to Exact Proportions (1 cm = 8 px)</div>
+        <h2 style="margin:0 0 6px;font-size:20px;">How Big Is a Cuneiform Tablet Actually?</h2>
+        <p style="margin:0;color:var(--muted);font-size:14.5px;">Most people picture giant stone slabs — in reality, everyday Ur III administrative receipts are <strong>tiny palm-sized clay cushions (4–5 cm)</strong>, smaller than a credit card, while rare annual summaries grow to the size of a hardcover book / iPad (Molina 2016, §4).</p>
+
+        <div class="scale-stage">
+          <div class="scale-item">
+            <div class="scale-box clay" style="width:36px;height:40px;">4×5<br/>cm</div>
+            <div class="scale-caption"><strong>Typical Ur III Receipt</strong>5–15 lines · fits in your palm like a postage stamp / AirPods case</div>
+          </div>
+          <div class="scale-item">
+            <div class="scale-box ref" style="width:68px;height:43px;">8.5 × 5.4 cm</div>
+            <div class="scale-caption"><strong>Credit Card</strong>(modern reference)</div>
+          </div>
+          <div class="scale-item">
+            <div class="scale-box ref" style="width:60px;height:120px;">7.5 × 15<br/>cm</div>
+            <div class="scale-caption"><strong>Smartphone</strong>(modern reference)</div>
+          </div>
+          <div class="scale-item">
+            <div class="scale-box clay" style="width:160px;height:168px;font-size:13px;">~20 × 21 cm<br/><span style="font-weight:500;font-size:11px;">12-column ledger</span></div>
+            <div class="scale-caption"><strong>Giant Annual Summary</strong>(e.g. UET 3, 1498 · digests ~400 daily tablets)</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title"><span class="section-num">A</span> Latest Girsu (Tello) Rescue Excavations &amp; Looting (British Museum 2022–2025 · click any image to zoom)</h2>
+      <div class="photo-grid">
+        <div class="photo-card slide">
+          <img src="assets/girsu_frames/bisi_01_tablet_hill_looting.jpg" alt="Tablet Hill Tell V 1899 vs 2022 and giant crater aerial view" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Girsu’s “Tablet Hill” (1899 vs. 2022) — A Giant Crater</h3>
+              <p class="photo-desc">British Museum slide comparing the 1899 excavation of Tell V with the site today: an enormous crater from late-19th/early-20th century looting (~70,000+ tablets estimated looted from this single mound).</p>
+            </div>
+            <div class="photo-meta">
+              <span>Dr. Sébastien Rey · BISI Lecture (40:15)</span>
+              <a href="https://www.youtube.com/watch?v=lMnj4FAHZuc&amp;t=2415s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card slide">
+          <img src="assets/girsu_frames/bisi_02_state_archive_rooms.jpg" alt="Linking looted tablets with newly excavated archive rooms on Tablet Hill" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Inside the Ancient State Archive Rooms (Tablet Hill)</h3>
+              <p class="photo-desc">Newly exposed mudbrick archive rooms &amp; walls on Tablet Hill — literally titled <em>“Linking looted tablets with newly excavated tablets → Recontextualizing archival bureaus”</em> (the exact problem this algorithm attacks digitally).</p>
+            </div>
+            <div class="photo-meta">
+              <span>Dr. Sébastien Rey · BISI Lecture (41:50)</span>
+              <a href="https://www.youtube.com/watch?v=lMnj4FAHZuc&amp;t=2510s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="assets/girsu_frames/girsu_01_spoil_heaps.jpg" alt="7-metre-tall 19th-century French spoil heap at Girsu" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">7-Metre-Tall 19th-Century Spoil Heap at Girsu</h3>
+              <p class="photo-desc">Dump pile left behind by hasty 19th-century French excavators. Modern British Museum teams are excavating these spoil heaps and still rescuing 4–20 overlooked clay tablets every day.</p>
+            </div>
+            <div class="photo-meta">
+              <span>British Museum Curator’s Corner (01:47)</span>
+              <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=107s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Aerial_view_of_Umma%2C_following_pillage_after_the_US_invasion_1.jpg" alt="Aerial view of Umma (Tell Jokha) cratered by looters" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Umma (Tell Jokha) — Looted Crater Field</h3>
+              <p class="photo-desc">Aerial view of ancient Umma in southern Iraq. Every dark circular pit is an illegal looter hole dug to pull out Ur III tablets for dealers — splitting Umma’s archive across 483+ collections worldwide.</p>
+            </div>
+            <div class="photo-meta">
+              <span>Wikimedia Commons</span>
+              <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Umma,_following_pillage_after_the_US_invasion_1.jpg" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title"><span class="section-num">B</span> Real Human-Hand Scale — From Dirt Trench to British Museum Desk</h2>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img src="assets/girsu_frames/girsu_02_tablet_in_dirt.jpg" alt="Archaeologist pulling a fresh clay cuneiform tablet out of the Girsu trench" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Pulled Fresh Out of the Mudbrick Dirt (Girsu)</h3>
+              <p class="photo-desc">The exact moment an archaeologist hands over a freshly excavated cuneiform tablet — unfired sun-dried clay, almost the exact same color and texture as the surrounding Iraqi soil.</p>
+            </div>
+            <div class="photo-meta">
+              <span>British Museum Curator’s Corner (04:04)</span>
+              <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=244s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="assets/girsu_frames/girsu_03_tablet_in_hand.jpg" alt="Registrar holding tiny postage-stamp-sized freshly excavated cuneiform tablet" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Tiny Postage-Stamp Scale (Freshly Excavated)</h3>
+              <p class="photo-desc">Registrar holding a complete everyday administrative tablet between two fingers. Individual wedge signs are just 2–3 mm tall — smaller than printed book text.</p>
+            </div>
+            <div class="photo-meta">
+              <span>British Museum Curator’s Corner (06:33)</span>
+              <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=393s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="assets/girsu_frames/girsu_04_conservation.jpg" alt="Conservator inspecting edge thickness of unfired clay tablet" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Thick Clay Cushion Profile (Conservation)</h3>
+              <p class="photo-desc">Side profile showing how tablets are pillow-shaped cushions of clay, inscribed on front, back, and often the top/bottom edges too.</p>
+            </div>
+            <div class="photo-meta">
+              <span>British Museum Curator’s Corner (08:20)</span>
+              <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=500s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="assets/girsu_frames/girsu_06_curator_bm.jpg" alt="British Museum curator Jon Taylor holding a medium Ur III ration tablet in his hand" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Curator Jon Taylor Holding a Medium Ration Tablet</h3>
+              <p class="photo-desc">At his desk in the British Museum holding a real flour/grain ration list (recording 37 “translators” receiving rations) — roughly the size of a thick biscuit or small smartphone.</p>
+            </div>
+            <div class="photo-meta">
+              <span>British Museum Curator’s Corner (14:15)</span>
+              <a href="https://www.youtube.com/watch?v=dwGmyy2Aabg&amp;t=855s" target="_blank" rel="noopener">Watch Moment ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title"><span class="section-num">C</span> Real Ur III Administrative Formats (British Museum · Molina 2016)</h2>
+      <div class="photo-grid">
+        <div class="photo-card contain">
+          <img src="https://journals.openedition.org/comptabilites/docannexe/image/1980/img-10.jpg" alt="BM 110781 Ur III workday receipt from Umma" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Everyday Workday Receipt — BM 110781 (Umma)</h3>
+              <p class="photo-desc">Classic palm-sized Ur III receipt (~4–5 cm). Records 218 workdays at threshing floors under foreman Lugalkugani, sealed by scribe Šakuge. Hundreds of tiny receipts like this were later compiled into annual accounts.</p>
+            </div>
+            <div class="photo-meta">
+              <span>BDTNS 069670 · Photo: M. Molina (BM)</span>
+              <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">Molina 2016 Fig. 6 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card contain">
+          <img src="https://journals.openedition.org/comptabilites/docannexe/image/1980/img-1.jpg" alt="BM 12920+A Girsu tablet and broken clay envelope" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Tablet Inside a Clay Envelope — BM 12920+A (Girsu)</h3>
+              <p class="photo-desc">To prevent tampering, scribes wrapped the inner tablet in a thin clay shell (“envelope”) and rolled a cylinder seal across the outside. If anyone disputed the account, they cracked the envelope open to check the inner copy.</p>
+            </div>
+            <div class="photo-meta">
+              <span>BDTNS 052089 · Photo: M. Molina (BM)</span>
+              <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">Molina 2016 Fig. 1 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card contain">
+          <img src="https://journals.openedition.org/comptabilites/docannexe/image/1980/img-2.jpg" alt="BM 110745 Umma pisan-dub-ba reed basket label" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Filing Basket Tag (pisan-dub-ba) — BM 110745 (Umma)</h3>
+              <p class="photo-desc">Clay tag with string holes attached to a reed container of tablets — like a folder label summarizing which years and offices were stored inside. Looting separated these tags from their baskets.</p>
+            </div>
+            <div class="photo-meta">
+              <span>BDTNS 069634 · Photo: M. Molina (BM)</span>
+              <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">Molina 2016 Fig. 2 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card contain">
+          <img src="https://journals.openedition.org/comptabilites/docannexe/image/1980/img-8.jpg" alt="BM 130460 UET 3 1498 giant 12-column Ur III annual summary tablet" loading="lazy" />
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Giant 12-Column Annual Summary — BM 130460 (Ur)</h3>
+              <p class="photo-desc">“An accountant’s nightmare” (UET 3, 1498): a massive 12-column ledger compiling ~400 individual daily workshop receipts into one year-end audit — quoting original receipts almost verbatim (including “wood from Meluhha” / Indus Valley).</p>
+            </div>
+            <div class="photo-meta">
+              <span>BDTNS 011803 · Photo: P. Notizia (BM)</span>
+              <a href="https://journals.openedition.org/comptabilites/1980" target="_blank" rel="noopener">Molina 2016 Fig. 5 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 4: HOW THE ALGORITHM WORKS (WEIGHTING & SCORING)
+         ========================================================= -->
+    <div id="tab-algorithm" class="tab-panel">
+      <div class="summary-box" style="margin-bottom:22px;">
+        <p><strong>The core problem:</strong> Across <strong>135,254 transliterated tablets</strong> in CDLI, there are <strong>~9.15 billion</strong> possible pairs — and nearly all administrative tablets share standard bookkeeping boilerplate (barley measures, year names, totals). The pipeline eliminates boilerplate <em>by construction</em> using document-frequency cutoffs and inverse-document-frequency (IDF) weighting, then aligns surviving pairs line by line.</p>
+      </div>
+
+      <div class="algo-funnel">
+        <div class="funnel-step">
+          <div class="funnel-kicker">1. Full Corpus</div>
+          <div class="funnel-num">135,254</div>
+          <p class="funnel-desc">Transliterated CDLI tablets (~9.15B possible pairs). No images or OCR — pure published ATF text.</p>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-kicker">2. Rare 4-Grams</div>
+          <div class="funnel-num">df ≤ 12</div>
+          <p class="funnel-desc">Overlapping 4-token shingles. Any sequence appearing on &gt;12 tablets is dropped automatically.</p>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-kicker">3. Scored Pairs</div>
+          <div class="funnel-num">314,714</div>
+          <p class="funnel-desc">Pairs passing score ≥ 15 and ≥ 2 shared rare shingles after excluding known catalog composites.</p>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-kicker">4. Line Alignment</div>
+          <div class="funnel-num">Monotonic DP</div>
+          <p class="funnel-desc">Order-preserving line matching over BDTNS-verified transcriptions (≥50% shared tokens, ≥2 tokens).</p>
+        </div>
+        <div class="funnel-step final">
+          <div class="funnel-kicker">5. Verified Output</div>
+          <div class="funnel-num">35 Pairs</div>
+          <p class="funnel-desc">56 tablets, 693 exact BDTNS line correspondences — all checked and credited in BDTNS Remarks.</p>
+        </div>
+      </div>
+
+      <div class="algo-grid">
+        <div class="algo-card">
+          <h3>Real Corpus Weighting Examples (Gomi Validation Pair)</h3>
+          <p>Why generic accounting phrases never create false positives: every 4-token window is counted across all 135,254 tablets. Standard formulas appear on dozens or thousands of tablets and are discarded; rare personal-name + title sequences survive with high weight.</p>
+          <table class="shingle-table">
+            <thead>
+              <tr>
+                <th>4-Token Shingle (normalized ATF)</th>
+                <th>Tablets (df)</th>
+                <th>Weight</th>
+                <th>Fate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-tok">lu2-du10-ga engar | nu-banda3-gu4</td>
+                <td class="num-cell">2</td>
+                <td class="num-cell">11.12</td>
+                <td><span class="fate-keep">kept</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">dingir-saga engar | nu-banda3-gu4</td>
+                <td class="num-cell">2</td>
+                <td class="num-cell">11.12</td>
+                <td><span class="fate-keep">kept</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">gu4 | ur-{d}nin-a-zu engar</td>
+                <td class="num-cell">2</td>
+                <td class="num-cell">11.12</td>
+                <td><span class="fate-keep">kept</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">2(disz) | szunigin 1(gesz2)</td>
+                <td class="num-cell">13</td>
+                <td class="num-cell">0</td>
+                <td><span class="fate-drop">discarded</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">kusz gu4 mu 2(disz)</td>
+                <td class="num-cell">29</td>
+                <td class="num-cell">0</td>
+                <td><span class="fate-drop">discarded</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">| 1(disz) kusz gu4</td>
+                <td class="num-cell">90</td>
+                <td class="num-cell">0</td>
+                <td><span class="fate-drop">discarded</span></td>
+              </tr>
+              <tr>
+                <td class="mono-tok">sze gur lugal |</td>
+                <td class="num-cell">4,352</td>
+                <td class="num-cell">0</td>
+                <td><span class="fate-drop">discarded</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="algo-card">
+          <h3>Scoring Formula &amp; Interactive Rarity Cutoff</h3>
+          <p>Each surviving shingle (<strong>2 ≤ df ≤ 12</strong>) receives an inverse-document-frequency weight, and a tablet pair's score is simply the sum of weights of all surviving shingles they share:</p>
+          <div class="formula-box">
+            weight(s) = <span class="hl-g">ln(135,254 / df(s))</span> &nbsp; if df(s) ≤ 12<br />
+            weight(s) = <span class="hl-r">0 (discarded)</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if df(s) &gt; 12<br /><br />
+            score(A, B) = <span class="hl">Σ weight(s)</span> &nbsp; for s ∈ A ∩ B
+          </div>
+
+          <div class="df-sim">
+            <div class="df-sim-head">
+              <span class="df-sim-label">Try a shingle frequency (df)</span>
+              <span class="df-sim-readout" id="dfSimReadout">df = 2 → weight 11.12</span>
+            </div>
+            <input type="range" id="dfSimSlider" min="2" max="40" value="2" />
+            <div class="df-bar-track">
+              <div class="df-bar-fill" id="dfBarFill" style="width:100%;"></div>
+            </div>
+            <div class="df-sim-note" id="dfSimNote">Appears on only 2 tablets in the entire corpus — maximum signal (11.12 pts).</div>
+          </div>
+
+          <ul class="algo-steps-list" style="margin-top:16px;">
+            <li><strong>Normalization:</strong> strips damage markers (<code># ? ! * [ ] &lt; &gt;</code>), lowercases tokens, and breaks windows at lacunae (<code>...</code>, <code>x</code>, <code>$</code>-lines) so no shingle spans a gap.</li>
+            <li><strong>Catalog exclusions:</strong> removes pairs sharing a CDLI <code>composite_id</code>, <code>&gt;&gt;Q</code> exemplar link, or matching publication designation before ranking.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="algo-two-col">
+        <div class="algo-card validation-highlight">
+          <h3>Blind Validation — Why the Scores Are Trustworthy</h3>
+          <p>Run on the full 135,254-tablet corpus <strong>without consulting any cross-reference fields</strong>, the exact same scorer independently rediscovered <strong>36 pairs already cross-referenced on CDLI</strong> — including <strong>BM 106045 ↔ BM 106041</strong> (<em>MCS 1, 54 // MCS 6, 10</em>, an Umma cowherd-hides duplicate previously recorded only in T. Gomi's 1984 collation footnote, scoring <strong>6,129.0</strong> across 570 surviving rare shingles).</p>
+          <p style="margin-bottom:0;">Known duplicates and newly discovered unrecorded pairs sit in the exact same score band — the only difference is that no catalog had linked the new ones yet. The entire pipeline (~400 lines of Python) runs on a single 2 GB machine in under 15 minutes.</p>
+        </div>
+
+        <div class="algo-card limits-highlight">
+          <h3>Honest Limitations</h3>
+          <ul class="algo-steps-list">
+            <li><strong>Editor transliteration variants:</strong> differing sign-reading conventions or determinative notation between editors can depress similarity between true parallels — a miss is not evidence of unrelatedness.</li>
+            <li><strong>Broken clay is invisible:</strong> joins between small fragments with little surviving overlap will not pass the shingle threshold.</li>
+            <li><strong>Collation aid, not a final edition:</strong> automatic line alignment locates candidate correspondences quickly, but every pair still requires scholarly verification against the original BDTNS/CDLI transcriptions or clay tablets.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="lightbox" id="lightbox" title="Click anywhere to close">
+    <img id="lightboxImg" src="" alt="Full-size preview" />
+  </div>
+
+  <script>
+    // Real geographic coordinates (lat, lon) for ancient Mesopotamian cities
+    const CITIES = {
+      nineveh:  { name: 'Nineveh',      sub: 'modern Mosul',       lat: 36.3594, lon: 43.1528 },
+      assur:    { name: 'Assur',        sub: 'Qal’at Sherqat',     lat: 35.4567, lon: 43.2606 },
+      akkad:    { name: 'Akkad (?)',    sub: 'exact site lost',    lat: 33.1000, lon: 44.5000 },
+      babylon:  { name: 'Babylon',      sub: 'Hillah, Iraq',       lat: 32.5364, lon: 44.4208 },
+      kish:     { name: 'Kish',         sub: 'Tell Uhaimir',       lat: 32.5400, lon: 44.6047 },
+      nippur:   { name: 'Nippur',       sub: 'religious center',   lat: 32.1261, lon: 45.2308 },
+      drehem:   { name: 'Puzriš-Dagan', sub: 'Drehem · livestock', lat: 32.0631, lon: 45.2583 },
+      umma:     { name: 'Umma',         sub: 'Tell Jokha',         lat: 31.6667, lon: 45.8869 },
+      girsu:    { name: 'Girsu',        sub: 'Tello · Tablet Hill',lat: 31.5644, lon: 46.1783 },
+      lagash:   { name: 'Lagash',       sub: 'Tell al-Hiba',       lat: 31.4114, lon: 46.4072 },
+      uruk:     { name: 'Uruk',         sub: 'Warka',              lat: 31.3222, lon: 45.6361 },
+      ur:       { name: 'Ur',           sub: 'Tell el-Muqayyar',   lat: 30.9628, lon: 46.1031 },
+      susa:     { name: 'Susa',         sub: 'Elam (SW Iran)',     lat: 32.1892, lon: 48.2578 }
+    };
+
+    const ERAS = [
+      {
+        id: 'uruk',
+        short: 'Uruk',
+        name: 'Uruk Period (Birth of Writing)',
+        start: 3400, end: 2900,
+        dates: 'ca. 3400 – 2900 BC',
+        duration: '~500 years',
+        color: '#4c5b78',
+        capital: 'Uruk (first mega-city, ~40,000 people)',
+        polity: 'City-state temple economy (no empire yet)',
+        rulers: 'Priest-kings ("en") — unnamed in texts',
+        influence: 'Southern Iraq + trade colonies stretching into Syria & Iran (Susa).',
+        whatHappened: 'Humanity’s first writing (proto-cuneiform) is invented at Uruk — not for poetry, but purely for temple accounting: tracking barley, beer, sheep, and workers.',
+        projectNote: 'Historical context — sets up the accounting tradition that culminates in Ur III.',
+        hasPairs: false,
+        capitals: ['uruk'],
+        projectSites: [],
+        activeCities: ['uruk', 'ur', 'nippur', 'susa'],
+        view: { center: [31.6, 46.2], zoom: 6 },
+        polygon: [[30.5, 45.2], [32.4, 44.8], [32.6, 48.5], [30.7, 47.4]]
+      },
+      {
+        id: 'ed13a',
+        short: 'ED I–IIIa',
+        name: 'Early Dynastic I–IIIa (Rival City-States)',
+        start: 2900, end: 2500,
+        dates: 'ca. 2900 – 2500 BC',
+        duration: '~400 years',
+        color: '#5a6b82',
+        capital: 'None — ~20 independent Sumerian city-states',
+        polity: 'Warring city-states (Uruk, Ur, Kish, Shuruppak, Lagash)',
+        rulers: 'Early kings (Gilgamesh of Uruk, Royal Tombs of Ur)',
+        influence: 'Each city controlled its own irrigated farmland and canals in southern Iraq.',
+        whatHappened: 'Writing evolves from pictograms into true Sumerian cuneiform capable of recording names, grammar, and literature. Cities build walls and fight over borderland and water.',
+        projectNote: 'Historical context — ~400–800 years before the Ur III archives.',
+        hasPairs: false,
+        capitals: ['ur', 'uruk', 'kish'],
+        projectSites: [],
+        activeCities: ['ur', 'uruk', 'kish', 'nippur', 'lagash', 'umma'],
+        view: { center: [31.7, 45.5], zoom: 7 },
+        polygon: [[30.6, 45.5], [32.8, 44.2], [32.5, 46.5], [30.8, 46.8]]
+      },
+      {
+        id: 'ed3b',
+        short: 'ED IIIb',
+        name: 'Early Dynastic IIIb (Lagash / Girsu Archives)',
+        start: 2500, end: 2340,
+        dates: 'ca. 2500 – 2340 BC',
+        duration: '~160 years',
+        color: '#b5843c',
+        capital: 'Girsu (administrative capital of the Lagash city-state)',
+        polity: 'Independent city-states; Lagash vs. Umma border wars',
+        rulers: 'Enentarzi, Lugalanda, Urukagina (and Queens Dimtur, Baranamtara, Sasa)',
+        influence: 'Lagash-Girsu was one of the richest Sumerian city-states, locked in a 150-year border war with neighboring Umma.',
+        whatHappened: 'At Girsu, the queen’s estate (the é-munus / “House of the Woman”) ran a massive centralized workforce of weavers, farmers, and boatmen — issuing recurring monthly barley & wool ration lists.',
+        projectNote: 'Earlier Girsu ration archives — additional candidate pairs exist here but remain outside our verified BDTNS scope.',
+        hasPairs: false,
+        capitals: ['girsu', 'lagash'],
+        projectSites: [],
+        activeCities: ['girsu', 'lagash', 'umma', 'ur', 'uruk', 'nippur', 'kish'],
+        view: { center: [31.55, 46.05], zoom: 8 },
+        polygon: [[31.15, 45.85], [31.85, 45.85], [31.85, 46.75], [31.15, 46.75]]
+      },
+      {
+        id: 'akkad',
+        short: 'Akkad',
+        name: 'Akkadian Empire (World’s First Empire)',
+        start: 2334, end: 2154,
+        dates: 'ca. 2334 – 2154 BC',
+        duration: '~180 years',
+        color: '#8f5b52',
+        capital: 'Akkad (Agade — near modern Baghdad; exact site still unfound)',
+        polity: 'First centralized empire uniting Sumer & northern Mesopotamia',
+        rulers: 'Sargon of Akkad, Naram-Sin',
+        influence: 'Stretched from the Persian Gulf up through Iraq and Syria into Anatolia and Elam.',
+        whatHappened: 'Sargon conquered all the Sumerian city-states (including Girsu, Umma, and Ur), ending independent Sumerian city-states for the first time and introducing Akkadian (a Semitic language) alongside Sumerian. Followed briefly by Gutian rule & Gudea of Lagash (ca. 2150–2112 BC).',
+        projectNote: 'Sargon’s imperial standardization set the stage for Ur III’s bureaucratic explosion.',
+        hasPairs: false,
+        capitals: ['akkad'],
+        projectSites: [],
+        activeCities: ['akkad', 'kish', 'nippur', 'girsu', 'umma', 'ur', 'nineveh', 'assur', 'susa'],
+        view: { center: [33.5, 44.8], zoom: 6 },
+        polygon: [[30.4, 46.2], [32.3, 48.8], [36.8, 43.8], [36.5, 40.5], [32.5, 43.2]]
+      },
+      {
+        id: 'ur3',
+        short: 'Ur III ★',
+        name: 'Ur III Empire (Third Dynasty of Ur)',
+        start: 2112, end: 2004,
+        dates: 'ca. 2112 – 2004 BC',
+        duration: '~108 years (short, hyper-documented!)',
+        color: '#3f9664',
+        capital: 'Ur (with provincial capitals at Girsu & Umma, and royal livestock hub at Puzriš-Dagan)',
+        polity: 'Hyper-centralized neo-Sumerian bureaucratic state',
+        rulers: 'Ur-Namma → Šulgi (48 yrs, built the bureaucracy) → Amar-Suen → Šu-Suen → Ibbi-Suen',
+        influence: 'Core southern Iraq (provinces like Girsu & Umma paid rotating bala taxes to the crown) + military/tributary periphery across northern Iraq & western Iran.',
+        whatHappened: 'King Šulgi reorganized the empire into a paper-heavy (clay-heavy) command economy. Every sheep, boat, workday, and barley ration was logged, summarized monthly/yearly, and copied (gaba-ri). That tiny ~108-year window produced ~120,000 surviving tablets — the single densest archive in ancient history.',
+        projectNote: '★ VERIFIED BDTNS SCOPE: All 35 submitted Ur III pairs (56/56 tablets, 693 line correspondences) are now live in BDTNS Remarks, credited by Manuel Molina.',
+        hasPairs: true,
+        capitals: ['ur'],
+        projectSites: ['girsu', 'umma', 'drehem', 'ur'],
+        activeCities: ['ur', 'girsu', 'umma', 'drehem', 'nippur', 'uruk', 'susa', 'assur'],
+        view: { center: [31.9, 45.7], zoom: 7 },
+        polygon: [[30.5, 45.6], [31.6, 48.6], [34.2, 46.2], [35.6, 43.5], [33.2, 43.6], [31.2, 44.9]]
+      },
+      {
+        id: 'ob',
+        short: 'Old Babyl.',
+        name: 'Old Babylonian Period (Age of Hammurabi)',
+        start: 2000, end: 1595,
+        dates: 'ca. 2000 – 1595 BC',
+        duration: '~405 years',
+        color: '#6b5e94',
+        capital: 'Babylon (rose from a minor Ur III town to empire capital)',
+        polity: 'Rival Amorite kingdoms (Isin, Larsa, Mari) → united under Babylon',
+        rulers: 'Hammurabi (1792–1750 BC)',
+        influence: 'Southern and central Mesopotamia (Iraq) up to Mari on the middle Euphrates.',
+        whatHappened: 'After Ur III collapsed (2004 BC), Sumerian died out as a spoken language (becoming like Latin — taught only in scribal schools). Akkadian took over daily life, private contracts, letters, and Hammurabi’s law code.',
+        projectNote: 'Historical context — what happened right after Ur III collapsed.',
+        hasPairs: false,
+        capitals: ['babylon'],
+        projectSites: [],
+        activeCities: ['babylon', 'kish', 'nippur', 'uruk', 'ur', 'girsu', 'assur'],
+        view: { center: [32.7, 44.6], zoom: 6 },
+        polygon: [[30.6, 45.8], [32.0, 47.4], [35.5, 43.4], [34.6, 40.8], [32.3, 43.8]]
+      },
+      {
+        id: 'na',
+        short: 'Neo-Assyr.',
+        name: 'Neo-Assyrian Empire (Iron Age Superpower)',
+        start: 911, end: 612,
+        dates: 'ca. 911 – 612 BC (over 1,100 years after Ur III!)',
+        duration: '~300 years',
+        color: '#9c4b59',
+        capital: 'Assur → Nimrud → Nineveh (northern Iraq, modern Mosul)',
+        polity: 'First true Near Eastern mega-empire (iron armies, imperial roads)',
+        rulers: 'Sargon II, Sennacherib, Ashurbanipal (Royal Library of Nineveh)',
+        influence: 'Power shifted completely north to Assyria, conquering all of Mesopotamia, Levant, and Egypt.',
+        whatHappened: 'Cuneiform is still used — now mostly in Neo-Assyrian/Babylonian Akkadian. King Ashurbanipal builds the famous Library of Nineveh, copying ancient Sumerian & Akkadian classics (like Gilgamesh) 1,500 years after Sumer fell.',
+        projectNote: 'Historical context — shows how long the cuneiform script outlived Sumer itself.',
+        hasPairs: false,
+        capitals: ['nineveh', 'assur'],
+        projectSites: [],
+        activeCities: ['nineveh', 'assur', 'babylon', 'nippur', 'ur', 'susa'],
+        view: { center: [34.2, 43.5], zoom: 6 },
+        polygon: [[30.2, 47.0], [32.5, 48.8], [37.8, 44.0], [37.5, 36.5], [32.5, 35.0], [30.5, 44.5]]
+      }
+    ];
+
+    // Real lat/lon contemporary civilizations for the Bigger Picture World Map
+    const WORLD_DATA = {
+      uruk: {
+        routes: [],
+        civs: [
+          { name: 'Sumer (Uruk)', lat: 31.32, lon: 45.64, color: '#d4a359', main: true, status: 'Written (Proto-Cuneiform)', cls: 'known', desc: 'First cities & first writing on clay tablets (~3400 BC).' },
+          { name: 'Predynastic / Early Egypt', lat: 29.98, lon: 31.13, color: '#7aa7e8', status: 'Written (Early Hieroglyphs)', cls: 'known', desc: 'King Narmer unites Upper & Lower Egypt (~3100 BC); earliest hieroglyphs appear.' },
+          { name: 'Proto-Elamite (Susa, Iran)', lat: 32.19, lon: 48.26, color: '#9f82d8', status: 'Undeciphered Script', cls: 'arch', desc: 'Susa & Iranian plateau develop their own accounting script — still undeciphered today.' },
+          { name: 'Early Harappan (Indus)', lat: 27.33, lon: 68.14, color: '#6bc48a', status: 'Archaeology Only', cls: 'arch', desc: 'Early farming towns along the Indus River, before the great brick cities.' },
+          { name: 'Neolithic Britain (Stonehenge)', lat: 51.18, lon: -1.83, color: '#7b879e', status: 'Pre-literate', cls: 'arch', desc: 'First earthwork ring of Stonehenge begins (~3000 BC). No cities or writing yet.' }
+        ]
+      },
+      ed13a: {
+        routes: [
+          [[30.96, 46.10], [26.23, 50.52], [23.59, 58.38], [27.33, 68.14]]
+        ],
+        civs: [
+          { name: 'Sumerian City-States', lat: 31.32, lon: 45.64, color: '#d4a359', main: true, status: 'Written (Cuneiform)', cls: 'known', desc: 'Ur, Uruk, Kish, Lagash — Royal Tombs of Ur & earliest literary texts.' },
+          { name: 'Old Kingdom Egypt (Giza)', lat: 29.98, lon: 31.13, color: '#7aa7e8', status: 'Written (Hieroglyphs)', cls: 'known', desc: 'Peak of pyramid building! Step Pyramid of Djoser & Great Pyramids of Giza (~2560 BC).' },
+          { name: 'Indus Valley (Mohenjo-Daro)', lat: 27.33, lon: 68.14, color: '#6bc48a', status: 'Undeciphered Script', cls: 'arch', desc: 'Mature Indus cities (Mohenjo-Daro, Harappa) emerge with grid streets & drainage.' },
+          { name: 'Elam (SW Iran)', lat: 32.19, lon: 48.26, color: '#9f82d8', status: 'Written / Neighbor', cls: 'known', desc: 'Powerful neighbor & frequent rival to Sumerian city-states.' },
+          { name: 'Early Troy (Anatolia)', lat: 39.96, lon: 26.24, color: '#e09a6e', status: 'Archaeology Only', cls: 'arch', desc: 'Fortified Bronze Age citadels in western Anatolia (Troy II) & early Minoan Crete.' }
+        ]
+      },
+      ed3b: {
+        routes: [
+          [[31.56, 46.18], [26.23, 50.52], [23.59, 58.38], [27.33, 68.14]],
+          [[31.56, 46.18], [34.5, 41.0], [35.80, 36.80]]
+        ],
+        civs: [
+          { name: 'Lagash / Girsu (ED IIIb)', lat: 31.56, lon: 46.18, color: '#d4a359', main: true, status: 'Written (Cuneiform)', cls: 'known', desc: 'Queen’s é-munus ration archives at Girsu — ~400 years before Ur III.' },
+          { name: 'Kingdom of Ebla (Syria)', lat: 35.80, lon: 36.80, color: '#7aa7e8', status: 'Written (~17,000 tablets)', cls: 'known', desc: 'Massive royal palace archive in northern Syria written in cuneiform (same script as Sumer!).' },
+          { name: 'Old Kingdom Egypt (5th Dyn.)', lat: 29.98, lon: 31.13, color: '#7aa7e8', status: 'Written (Hieroglyphs)', cls: 'known', desc: 'Pyramids of Giza already standing; Pyramid Texts inscribed on tomb walls.' },
+          { name: 'Indus Valley ("Meluhha")', lat: 27.33, lon: 68.14, color: '#d4a359', status: 'Undeciphered Script', cls: 'arch', desc: 'Peak of Harappa & Mohenjo-Daro. Traded carnelian, ivory & wood by ship with Sumer.' },
+          { name: 'Liangzhu / Longshan (China)', lat: 34.70, lon: 112.70, color: '#9f82d8', status: 'Archaeology Only', cls: 'arch', desc: 'Advanced walled towns, jade craft & silk along the Yangtze & Yellow Rivers (pre-writing).' }
+        ]
+      },
+      akkad: {
+        routes: [
+          [[33.10, 44.50], [26.23, 50.52], [23.59, 58.38], [27.33, 68.14]]
+        ],
+        civs: [
+          { name: 'Akkadian Empire', lat: 33.10, lon: 44.50, color: '#d4a359', main: true, status: 'Written (Akkadian & Sumerian)', cls: 'known', desc: 'Sargon & Naram-Sin unite Mesopotamia; Sargon boasts Indus ships dock at Akkad.' },
+          { name: 'Late Old Kingdom Egypt', lat: 29.98, lon: 31.13, color: '#7aa7e8', status: 'Written (Hieroglyphs)', cls: 'known', desc: '6th Dynasty (Pepi II) — central royal power slowly weakening toward civil war.' },
+          { name: 'Indus Valley (Peak)', lat: 27.33, lon: 68.14, color: '#6bc48a', status: 'Undeciphered Script', cls: 'arch', desc: 'Indus seals & weights have been excavated right inside Mesopotamian cities!' },
+          { name: 'Elam (Awan Dynasty)', lat: 32.19, lon: 48.26, color: '#9f82d8', status: 'Written (Linear Elamite)', cls: 'known', desc: 'Briefly conquered by Akkad, then regains independence.' },
+          { name: 'Anatolian Principalities', lat: 40.02, lon: 34.62, color: '#e09a6e', status: 'Archaeology + Akkadian texts', cls: 'arch', desc: 'Rich metal-working kingdoms (Alaca Höyük, Hatti) before the Hittite Empire.' }
+        ]
+      },
+      ur3: {
+        routes: [
+          [[30.96, 46.10], [26.23, 50.52], [23.59, 58.38], [27.33, 68.14]]
+        ],
+        civs: [
+          { name: 'Ur III Empire (35 BDTNS Pairs)', lat: 30.96, lon: 46.10, color: '#6bc48a', main: true, status: 'Written (~120,000 tablets)', cls: 'known', desc: 'Hyper-bureaucratic empire under Ur-Namma & Šulgi. All 35 BDTNS-cited pairs come from here.' },
+          { name: 'Egypt: Middle Kingdom (Thebes)', lat: 25.70, lon: 32.65, color: '#7aa7e8', status: 'Written (Hieroglyphs)', cls: 'known', desc: 'First Intermediate Period ends as Mentuhotep II reunites Egypt (~2055 BC).' },
+          { name: 'Elam (Shimashki)', lat: 32.19, lon: 48.26, color: '#e07a6e', status: 'Written / Rival', cls: 'known', desc: 'Major eastern rival — Elamite armies ultimately sack Ur in 2004 BC, ending Ur III.' },
+          { name: 'Indus Valley ("Meluhha")', lat: 27.33, lon: 68.14, color: '#d4a359', status: 'Undeciphered Script', cls: 'arch', desc: 'Still active! Ur III tablets (e.g. UET 3, 1498 quoted by Molina) record "wood from Meluhha."' },
+          { name: 'Minoan Crete (Knossos)', lat: 35.30, lon: 25.16, color: '#9f82d8', status: 'Early Cretan Scripts', cls: 'arch', desc: 'First great palaces (Knossos, Phaistos) rising in the Aegean — Europe’s first literacy.' },
+          { name: 'Erlitou / Early China', lat: 34.70, lon: 112.70, color: '#7b879e', status: 'Archaeology Only', cls: 'arch', desc: 'Transition to Bronze Age state society in the Yellow River valley (associated with Xia).' }
+        ]
+      },
+      ob: {
+        routes: [
+          [[35.46, 43.26], [38.85, 35.63], [40.02, 34.62]]
+        ],
+        civs: [
+          { name: 'Babylon (Hammurabi)', lat: 32.54, lon: 44.42, color: '#d4a359', main: true, status: 'Written (Akkadian Cuneiform)', cls: 'known', desc: 'Hammurabi’s law code; Sumerian survives only as a classical scholarly language.' },
+          { name: 'Hittite Old Kingdom (Hattusa)', lat: 40.02, lon: 34.62, color: '#e07a6e', status: 'Written (Hittite Cuneiform)', cls: 'known', desc: 'Indo-European empire in central Anatolia (Turkey) — raids and sacks Babylon in 1595 BC!' },
+          { name: 'Middle Kingdom Egypt', lat: 29.98, lon: 31.13, color: '#7aa7e8', status: 'Written (Classical Egyptian)', cls: 'known', desc: 'Golden age of Egyptian literature, followed by Hyksos rule in the Nile Delta.' },
+          { name: 'Minoan Crete (Knossos)', lat: 35.30, lon: 25.16, color: '#9f82d8', status: 'Linear A (undeciphered)', cls: 'arch', desc: 'Height of Minoan sea trade across the eastern Mediterranean.' },
+          { name: 'Shang Dynasty (China)', lat: 36.12, lon: 114.32, color: '#6bc48a', status: 'Written (~1250 BC oracle bones)', cls: 'known', desc: 'First historically verified Chinese dynasty (~1600 BC), famous for bronze casting.' }
+        ]
+      },
+      na: {
+        routes: [
+          [[36.36, 43.15], [33.27, 35.20], [29.98, 31.13]],
+          [[33.27, 35.20], [35.30, 25.16], [36.85, 10.32]]
+        ],
+        civs: [
+          { name: 'Neo-Assyrian Empire (Nineveh)', lat: 36.36, lon: 43.15, color: '#d4a359', main: true, status: 'Written (Cuneiform & Aramaic)', cls: 'known', desc: 'Nineveh rules Mesopotamia, Levant & Egypt; Ashurbanipal’s library preserves ancient Sumerian lore.' },
+          { name: 'Archaic Greece (Athens)', lat: 37.97, lon: 23.73, color: '#7aa7e8', status: 'Written (Greek Alphabet)', cls: 'known', desc: 'Homer composes the Iliad & Odyssey; first Olympic Games (776 BC); Greek city-states rise.' },
+          { name: 'Early Rome (Tiny Village)', lat: 41.89, lon: 12.49, color: '#e09a6e', status: 'Early / Legendary', cls: 'arch', desc: 'Traditional founding of Rome (753 BC) — just a small hilltop settlement compared to Nineveh!' },
+          { name: 'Israel, Judah & Phoenicia', lat: 33.27, lon: 35.20, color: '#6bc48a', status: 'Written (Alphabetic Scripts)', cls: 'known', desc: 'Phoenicians spread the alphabet across the Mediterranean & found Carthage (814 BC).' },
+          { name: 'Urartu (Lake Van, Turkey)', lat: 38.50, lon: 43.34, color: '#9f82d8', status: 'Written', cls: 'known', desc: 'Powerful Iron Age kingdom in eastern Anatolia, rival of Assyria.' },
+          { name: 'Zhou Dynasty (China)', lat: 34.65, lon: 112.45, color: '#7aa7e8', status: 'Written (Classical Chinese)', cls: 'known', desc: 'Spring and Autumn period begins; iron technology spreads.' }
+        ]
+      }
+    };
+
+    const TILE_URLS = {
+      painted: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
+        attr: 'Tiles &copy; Esri — World Shaded Relief',
+        maxZoom: 12,
+        cls: 'atlas-painted'
+      },
+      satellite: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        attr: 'Tiles &copy; Esri — World Imagery',
+        maxZoom: 12,
+        cls: 'atlas-sat'
+      }
+    };
+
+    const ZOOM_PRESETS = {
+      sumer: { center: [31.55, 45.9], zoom: 8 },
+      neareast: { center: [32.5, 44.5], zoom: 5 },
+      bigpicture: { center: [33.0, 56.0], zoom: 3 }
+    };
+
+    const ERA_CULTURE = {
+      uruk:  {
+        label: 'Sumerian Civilization', cls: 'sumerian',
+        cdliCount: 7237, foundPairs: '—', foundSub: 'Context era (before Ur III)'
+      },
+      ed13a: {
+        label: 'Sumerian Civilization', cls: 'sumerian',
+        cdliCount: 3101, foundPairs: '—', foundSub: 'Context era (before Ur III)'
+      },
+      ed3b:  {
+        label: 'Sumerian Civilization', cls: 'sumerian',
+        cdliCount: 5090, foundPairs: '—', foundSub: 'Outside registered BDTNS scope'
+      },
+      akkad: {
+        label: 'Akkadian (Semitic) · Not Sumerian, used cuneiform', cls: 'semitic',
+        cdliCount: 14864, foundPairs: '—', foundSub: 'Context era (10,200 Akkad + 4,664 Lagash II)'
+      },
+      ur3:   {
+        label: 'Neo-Sumerian Civilization (Last Sumerian Empire)', cls: 'sumerian',
+        cdliCount: 111285, foundPairs: '35 pairs', foundSub: '56/56 tablets · 693 lines live in BDTNS!', highlightFound: true
+      },
+      ob:    {
+        label: 'Babylonian (Semitic) · Sumerian dead as spoken language', cls: 'semitic',
+        cdliCount: 75458, foundPairs: '—', foundSub: 'Context era (after Ur III)'
+      },
+      na:    {
+        label: 'Assyrian (Semitic) · Inherited cuneiform script', cls: 'semitic',
+        cdliCount: 35661, foundPairs: '—', foundSub: 'Context era (1,100 yrs after Ur III)'
+      }
+    };
+
+    // Single unified Leaflet Map (scrollWheelZoom enabled for effortless zooming!)
+    const mapBox = document.getElementById('mesoMap');
+    const mesoMap = L.map('mesoMap', { zoomControl: true, scrollWheelZoom: true }).setView(ZOOM_PRESETS.neareast.center, ZOOM_PRESETS.neareast.zoom);
+    mesoMap.attributionControl.setPrefix(false);
+    let mesoTile = L.tileLayer(TILE_URLS.painted.url, { attribution: TILE_URLS.painted.attr, maxZoom: 12, maxNativeZoom: 12 }).addTo(mesoMap);
+    const mesoLayer = L.layerGroup().addTo(mesoMap);
+
+    let currentZoomPreset = 'neareast';
+
+    // Style switcher (Painted Atlas vs Satellite)
+    document.querySelectorAll('[data-style]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-style]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const st = TILE_URLS[btn.dataset.style];
+        mapBox.classList.remove('atlas-painted', 'atlas-sat');
+        mapBox.classList.add(st.cls);
+        mesoMap.removeLayer(mesoTile);
+        mesoTile = L.tileLayer(st.url, { attribution: st.attr, maxZoom: 12, maxNativeZoom: st.maxZoom }).addTo(mesoMap);
+      });
+    });
+
+    // Zoom preset buttons (Sumer / Near East / Big Picture)
+    document.querySelectorAll('[data-zoom]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-zoom]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentZoomPreset = btn.dataset.zoom;
+        const p = ZOOM_PRESETS[currentZoomPreset];
+        mesoMap.flyTo(p.center, p.zoom, { duration: 0.6 });
+      });
+    });
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = {
+      pairs: document.getElementById('tab-pairs'),
+      quotes: document.getElementById('tab-quotes'),
+      eras: document.getElementById('tab-eras'),
+      visuals: document.getElementById('tab-visuals'),
+      algorithm: document.getElementById('tab-algorithm')
+    };
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        Object.values(tabPanels).forEach(p => p.classList.remove('active'));
+        tabPanels[btn.dataset.tab].classList.add('active');
+        if (btn.dataset.tab === 'eras') {
+          setTimeout(() => {
+            mesoMap.invalidateSize();
+            const p = ZOOM_PRESETS[currentZoomPreset];
+            mesoMap.setView(p.center, p.zoom);
+          }, 60);
+        }
+        if (btn.dataset.tab === 'pairs' && window._museumMiniMap) {
+          setTimeout(() => { window._museumMiniMap.invalidateSize(); }, 60);
+        }
+      });
+    });
+
+    const xaxisBar = document.getElementById('xaxisBar');
+    const prevBtn = document.getElementById('prevEraBtn');
+    const nextBtn = document.getElementById('nextEraBtn');
+    const eraDetail = document.getElementById('eraDetail');
+    const mapEraTag = document.getElementById('mapEraTag');
+
+    let currentIdx = 4; // Default to Ur III
+    let civMarkers = [];
+
+    function buildControls() {
+      xaxisBar.innerHTML = '';
+      const rawWeights = ERAS.map(e => Math.max(e.start - e.end, 160));
+      const sumW = rawWeights.reduce((a, b) => a + b, 0);
+
+      ERAS.forEach((era, idx) => {
+        const seg = document.createElement('button');
+        seg.className = 'xaxis-seg';
+        seg.style.width = (rawWeights[idx] / sumW * 100) + '%';
+        seg.style.background = era.color;
+        seg.title = `${era.name} (${era.dates} · ${era.duration})`;
+        seg.textContent = era.short;
+        seg.addEventListener('click', () => selectEra(idx));
+        xaxisBar.appendChild(seg);
+      });
+    }
+
+    function renderUnifiedMap(era) {
+      mapEraTag.textContent = era.dates;
+      mesoLayer.clearLayers();
+      civMarkers = [];
+
+      const w = WORLD_DATA[era.id];
+
+      // 1. Empire / Core influence polygon
+      L.polygon(era.polygon, {
+        color: era.color,
+        weight: 2,
+        dashArray: '6 5',
+        fillColor: era.color,
+        fillOpacity: 0.24
+      }).addTo(mesoLayer);
+
+      // 2. Long-distance trade / contact routes
+      w.routes.forEach(pts => {
+        L.polyline(pts, {
+          color: '#e6b86a',
+          weight: 2.2,
+          dashArray: '6 6',
+          opacity: 0.85
+        }).addTo(mesoLayer);
+      });
+
+      // 3. Detailed Mesopotamian cities (Ur, Girsu, Umma, Lagash, etc.)
+      Object.entries(CITIES).forEach(([key, c]) => {
+        const isCapital = era.capitals.includes(key);
+        const isProject = era.projectSites.includes(key);
+        const isActive = era.activeCities.includes(key);
+        if (!isCapital && !isProject && !isActive) return;
+
+        const color = isCapital ? '#f0be6e' : (isProject ? '#6bc48a' : '#9aa6bd');
+        const radius = isCapital ? 8 : (isProject ? 6.5 : 4.2);
+
+        const marker = L.circleMarker([c.lat, c.lon], {
+          radius,
+          color: '#0f1115',
+          weight: 2,
+          fillColor: color,
+          fillOpacity: 0.95
+        }).addTo(mesoLayer);
+
+        marker.bindPopup(`<strong>${c.name}</strong> <span style="color:#666">(${c.sub})</span>${isCapital ? '<br/><em>★ Era Capital</em>' : ''}${isProject ? '<br/><em>★ Source of the matched tablets</em>' : ''}`);
+
+        if (isCapital || isProject) {
+          marker.bindTooltip(c.name, {
+            permanent: true,
+            direction: key === 'ur' ? 'bottom' : (key === 'umma' ? 'left' : 'right'),
+            offset: [0, 0],
+            className: 'city-label-tip ' + (isCapital ? 'cap-tip' : 'proj-tip')
+          });
+        } else {
+          marker.bindTooltip(`${c.name} (${c.sub})`, { className: 'city-label-tip' });
+        }
+      });
+
+      // 4. Contemporary neighboring civilizations (skip the main Mesopotamia one since detailed cities are already plotted!)
+      w.civs.forEach((c, i) => {
+        if (c.main) {
+          civMarkers.push(null);
+          return;
+        }
+        const marker = L.circleMarker([c.lat, c.lon], {
+          radius: 7.5,
+          color: '#0f1115',
+          weight: 2,
+          fillColor: c.color,
+          fillOpacity: 0.92
+        }).addTo(mesoLayer);
+
+        marker.bindPopup(`<strong>${c.name}</strong><br/><span style="font-size:12px;color:#555">${c.status}</span><p style="margin:6px 0 0;font-size:12.5px">${c.desc}</p>`);
+        marker.bindTooltip(c.name.split(' (')[0], {
+          permanent: true,
+          direction: c.lon > 100 ? 'left' : 'top',
+          offset: [0, -6],
+          className: 'city-label-tip'
+        });
+        civMarkers.push(marker);
+      });
+    }
+
+    function renderDetail(era) {
+      const calloutClass = (era.id === 'ur3') ? 'project-callout' : 'project-callout muted-callout';
+      const cult = ERA_CULTURE[era.id];
+      const meterPct = Math.max(3, Math.round((cult.cdliCount / 111285) * 100));
+
+      eraDetail.innerHTML = `
+        <span class="culture-banner ${cult.cls}">${cult.label}</span>
+        <div class="era-title-row">
+          <h3 class="era-name">${era.name}</h3>
+          <span class="badge ${era.id === 'ur3' ? '' : 'warn'}">${era.duration}</span>
+        </div>
+        <div class="era-dates">${era.dates}</div>
+
+        <div class="era-kv" style="margin-bottom:12px;">
+          <div class="kv-box" style="border-color:rgba(212,163,89,0.35);">
+            <div class="kv-label">Known Tablets (This Era)</div>
+            <div style="font-size:21px;font-weight:700;color:var(--text);margin-top:2px;font-variant-numeric:tabular-nums;">${cult.cdliCount.toLocaleString()}</div>
+            <div class="tablet-meter"><div class="tablet-meter-fill" style="width:${meterPct}%;"></div></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:5px;">Catalogued in CDLI</div>
+          </div>
+          <div class="kv-box" style="${cult.highlightFound ? 'border-color:rgba(107,196,138,0.5);background:rgba(107,196,138,0.07);' : ''}">
+            <div class="kv-label">BDTNS Registered</div>
+            <div style="font-size:21px;font-weight:700;color:${cult.highlightFound ? 'var(--green)' : 'var(--muted)'};margin-top:2px;">${cult.foundPairs}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:5px;">${cult.foundSub}</div>
+          </div>
+        </div>
+
+        <div class="era-kv">
+          <div class="kv-box">
+            <div class="kv-label">Capital / Center</div>
+            <div class="kv-val">${era.capital}</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-label">Key Rulers</div>
+            <div class="kv-val">${era.rulers}</div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4>What Happened &amp; Bureaucracy</h4>
+          <p>${era.whatHappened}</p>
+        </div>
+
+        <div class="detail-section" style="margin-top:18px;">
+          <h4>Meanwhile Elsewhere (click to jump on map)</h4>
+          <div class="civ-mini-list" id="civMiniList"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById('civMiniList');
+      WORLD_DATA[era.id].civs.forEach((c, idx) => {
+        if (c.main) return;
+        const item = document.createElement('div');
+        item.className = 'civ-mini-item';
+        item.innerHTML = `
+          <div class="civ-mini-top">
+            <span class="civ-mini-name">${c.name}</span>
+            <span class="civ-tag ${c.cls}">${c.status}</span>
+          </div>
+          <p class="civ-mini-desc">${c.desc}</p>
+        `;
+        item.addEventListener('click', () => {
+          mesoMap.flyTo([c.lat, c.lon], 5, { duration: 0.65 });
+          if (civMarkers[idx]) civMarkers[idx].openPopup();
+        });
+        listEl.appendChild(item);
+      });
+    }
+
+    function selectEra(idx) {
+      currentIdx = Math.max(0, Math.min(ERAS.length - 1, idx));
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === ERAS.length - 1;
+
+      xaxisBar.querySelectorAll('.xaxis-seg').forEach((el, i) => el.classList.toggle('active', i === currentIdx));
+
+      const era = ERAS[currentIdx];
+      renderUnifiedMap(era);
+      renderDetail(era);
+    }
+
+    prevBtn.addEventListener('click', () => selectEra(currentIdx - 1));
+    nextBtn.addEventListener('click', () => selectEra(currentIdx + 1));
+
+    buildControls();
+    selectEra(4); // Default to Ur III
+
+    // Lightbox for Tab 3 images
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.photo-card img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    // Tab 0: All 35 Credited Pairs
+    const PAIRS_DATA = [{"rank": 1, "id": "P135727_P212234", "score": 3073.4, "exported": 73, "aligned": 140, "prov": "Girsu", "date_cmp": "Same year; different months", "a": {"p": "P135727", "desig": "TUT 154", "museum": "VAT 02333", "city": "Berlin", "inst": "Vorderasiatisches Museum (Pergamon)", "date": "Amar-Suen.02.03.00 (us2 year)", "bdtns": "000504", "cdli_url": "https://cdli.earth/artifacts/135727", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P135727"}, "b": {"p": "P212234", "desig": "Hermitage 3, 025", "museum": "Erm 14976", "city": "St. Petersburg", "inst": "State Hermitage Museum", "date": "Amar-Suen.02.01.00 (us2 year)", "bdtns": "059383", "cdli_url": "https://cdli.earth/artifacts/212234", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P212234"}}, {"rank": 2, "id": "P108785_P202652", "score": 2523.2, "exported": 27, "aligned": 70, "prov": "Girsu", "date_cmp": "Different years", "a": {"p": "P108785", "desig": "CTNMC 53", "museum": "NMC 05406", "city": "Copenhagen", "inst": "National Museum of Denmark", "date": "Šulgi 34.00.00", "bdtns": "012174", "cdli_url": "https://cdli.earth/artifacts/108785", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108785"}, "b": {"p": "P202652", "desig": "PPAC 5, 0602", "museum": "BM 026952", "city": "London", "inst": "British Museum", "date": "Šulgi.33.00.00", "bdtns": "054695", "cdli_url": "https://cdli.earth/artifacts/202652", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P202652"}}, {"rank": 3, "id": "P122012_P144084", "score": 2385.3, "exported": 22, "aligned": 56, "prov": "Umma", "date_cmp": "Same year; different months", "a": {"p": "P122012", "desig": "Nik 2, 329", "museum": "GMII —", "city": "Moscow", "inst": "Pushkin State Museum of Fine Arts", "date": "Amar-Suen.05.07.00", "bdtns": "004568", "cdli_url": "https://cdli.earth/artifacts/122012", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P122012"}, "b": {"p": "P144084", "desig": "SAT 2, 0884", "museum": "YBC 03666", "city": "New Haven, CT", "inst": "Yale Babylonian Collection", "date": "Amar-Suen.05.05.00", "bdtns": "049067", "cdli_url": "https://cdli.earth/artifacts/144084", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P144084"}}, {"rank": 4, "id": "P134309_P212191", "score": 2187.3, "exported": 45, "aligned": 86, "prov": "Umma", "date_cmp": "Catalogue date incomplete", "a": {"p": "P134309", "desig": "TLB 03, 169", "museum": "LB 2436", "city": "Leiden", "inst": "Liagre Böhl Collection (NINO)", "date": "--.--.00.00", "bdtns": "014514", "cdli_url": "https://cdli.earth/artifacts/134309", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P134309"}, "b": {"p": "P212191", "desig": "SANTAG 6, 019", "museum": "Erm 14903", "city": "St. Petersburg", "inst": "State Hermitage Museum", "date": "Šulgi.38.00.00 (us2 year)", "bdtns": "047818", "cdli_url": "https://cdli.earth/artifacts/212191", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P212191"}}, {"rank": 5, "id": "P118426_P131591", "score": 1847.3, "exported": 42, "aligned": 74, "prov": "Puzriš-Dagan", "date_cmp": "Same year/month; different days", "a": {"p": "P118426", "desig": "MVN 15, 146", "museum": "RMC 033", "city": "Ithaca, NY", "inst": "Cornell University Library", "date": "Šulgi.47.02.21 (us2 year)", "bdtns": "034169", "cdli_url": "https://cdli.earth/artifacts/118426", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P118426"}, "b": {"p": "P131591", "desig": "TCL 02, 5501", "museum": "AO 05501", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Šulgi.47.02.22 (us2 year)", "bdtns": "002254", "cdli_url": "https://cdli.earth/artifacts/131591", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P131591"}}, {"rank": 6, "id": "P102171_P130376", "score": 1686.5, "exported": 35, "aligned": 69, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P102171", "desig": "ASJ 05, 081 1", "museum": "BM 017742", "city": "London", "inst": "British Museum", "date": "Amar-Suen.01.12.00", "bdtns": "025886", "cdli_url": "https://cdli.earth/artifacts/102171", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P102171"}, "b": {"p": "P130376", "desig": "STA 26", "museum": "PUL Ex 0154", "city": "Princeton, NJ", "inst": "Princeton University Library", "date": "--.--.03.00", "bdtns": "006160", "cdli_url": "https://cdli.earth/artifacts/130376", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P130376"}}, {"rank": 7, "id": "P102684_P429759", "score": 1640.2, "exported": 14, "aligned": 44, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P102684", "desig": "ASJ 19, 142 127", "museum": "BM 093831", "city": "London", "inst": "British Museum", "date": "Šulgi.36.00.00", "bdtns": "044692", "cdli_url": "https://cdli.earth/artifacts/102684", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P102684"}, "b": {"p": "P429759", "desig": "JCS 63, 036", "museum": "SM 1909.05.321", "city": "Cambridge, MA", "inst": "Harvard Museum of the Ancient Near East", "date": "", "bdtns": "173083", "cdli_url": "https://cdli.earth/artifacts/429759", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P429759"}}, {"rank": 8, "id": "P120437_P130355", "score": 1443.6, "exported": 27, "aligned": 78, "prov": "Umma", "date_cmp": "Same year/month; day unknown", "a": {"p": "P120437", "desig": "MVN 21, 200", "museum": "Erm 14975", "city": "St. Petersburg", "inst": "State Hermitage Museum", "date": "Amar-Suen.02.13.00 (intercalated)", "bdtns": "046002", "cdli_url": "https://cdli.earth/artifacts/120437", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P120437"}, "b": {"p": "P130355", "desig": "STA 05", "museum": "PUL Ex 0663", "city": "Princeton, NJ", "inst": "Princeton University Library", "date": "Amar-Suen.02.13.00 (intercalated)", "bdtns": "006139", "cdli_url": "https://cdli.earth/artifacts/130355", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P130355"}}, {"rank": 9, "id": "P108839_P134010", "score": 1417.4, "exported": 17, "aligned": 119, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P108839", "desig": "DAS 050", "museum": "AO 02680", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Ibbi-Suen.03.00.00", "bdtns": "028419", "cdli_url": "https://cdli.earth/artifacts/108839", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108839"}, "b": {"p": "P134010", "desig": "TIM 06, 05", "museum": "IM 052218", "city": "Baghdad", "inst": "Iraq Museum", "date": "Šulgi.--.00.00 (us2 year)", "bdtns": "016661", "cdli_url": "https://cdli.earth/artifacts/134010", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P134010"}}, {"rank": 10, "id": "P108840_P110743", "score": 1298.7, "exported": 8, "aligned": 146, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P108840", "desig": "DAS 051", "museum": "AO 02681", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Amar-Suen.08.00.00", "bdtns": "028420", "cdli_url": "https://cdli.earth/artifacts/108840", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108840"}, "b": {"p": "P110743", "desig": "ITT 2, 00873", "museum": "Ist L 00873", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "--.--.00.00", "bdtns": "031797", "cdli_url": "https://cdli.earth/artifacts/110743", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P110743"}}, {"rank": 11, "id": "P106553_P201727", "score": 1262.7, "exported": 20, "aligned": 59, "prov": "Umma", "date_cmp": "Same year; month unknown", "a": {"p": "P106553", "desig": "BIN 05, 119", "museum": "NBC 01335", "city": "New Haven, CT", "inst": "Nies Babylonian Collection (Yale)", "date": "Amar-Suen.08.00.00", "bdtns": "009703", "cdli_url": "https://cdli.earth/artifacts/106553", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P106553"}, "b": {"p": "P201727", "desig": "Nisaba 11, 21", "museum": "BM 104755", "city": "London", "inst": "British Museum", "date": "Amar-Suen.08.00.00", "bdtns": "057417", "cdli_url": "https://cdli.earth/artifacts/201727", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P201727"}}, {"rank": 12, "id": "P132408_P134010", "score": 1260.0, "exported": 18, "aligned": 70, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P132408", "desig": "TCTI 2, 02815", "museum": "Ist L 02815", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "--.--.00.00", "bdtns": "043586", "cdli_url": "https://cdli.earth/artifacts/132408", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P132408"}, "b": {"p": "P134010", "desig": "TIM 06, 05", "museum": "IM 052218", "city": "Baghdad", "inst": "Iraq Museum", "date": "Šulgi.--.00.00 (us2 year)", "bdtns": "016661", "cdli_url": "https://cdli.earth/artifacts/134010", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P134010"}}, {"rank": 13, "id": "P108850_P132403", "score": 1250.7, "exported": 52, "aligned": 81, "prov": "Girsu", "date_cmp": "Same year/month; different days", "a": {"p": "P108850", "desig": "DAS 068", "museum": "AO 02447", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Šū-Suen.02.04.05 (us2 year)", "bdtns": "028430", "cdli_url": "https://cdli.earth/artifacts/108850", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108850"}, "b": {"p": "P132403", "desig": "TCTI 2, 02810", "museum": "Ist L 02810", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Šū-Suen.02.04.26 (us2 year)", "bdtns": "043581", "cdli_url": "https://cdli.earth/artifacts/132403", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P132403"}}, {"rank": 14, "id": "P115836_P129486", "score": 1236.4, "exported": 32, "aligned": 59, "prov": "Puzriš-Dagan", "date_cmp": "Same year/month; day unknown", "a": {"p": "P115836", "desig": "MVN 09, 196", "museum": "Cherkasky 02", "city": "Brooklyn, New York, NY", "inst": "Brooklyn Museum", "date": "Šū-Suen.06.12d.00 (intercalated)", "bdtns": "022559", "cdli_url": "https://cdli.earth/artifacts/115836", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P115836"}, "b": {"p": "P129486", "desig": "SET 076", "museum": "Anonymous 129486", "city": "", "inst": "", "date": "Šū-Suen.06.12d.00 (intercalated)", "bdtns": "013998", "cdli_url": "https://cdli.earth/artifacts/129486", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P129486"}}, {"rank": 15, "id": "P144992_P212235", "score": 1212.1, "exported": 15, "aligned": 37, "prov": "Umma", "date_cmp": "Same year; month unknown", "a": {"p": "P144992", "desig": "SAT 3, 1792", "museum": "YBC 09801", "city": "New Haven, CT", "inst": "Yale Babylonian Collection", "date": "Šū-Suen.07.00.00", "bdtns": "049975", "cdli_url": "https://cdli.earth/artifacts/144992", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P144992"}, "b": {"p": "P212235", "desig": "SANTAG 6, 321", "museum": "Erm 14977", "city": "St. Petersburg", "inst": "State Hermitage Museum", "date": "Šū-Suen.07.00.00", "bdtns": "048120", "cdli_url": "https://cdli.earth/artifacts/212235", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P212235"}}, {"rank": 16, "id": "P110767_P134010", "score": 1181.7, "exported": 17, "aligned": 96, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P110767", "desig": "ITT 2, 00897", "museum": "Ist L 00897", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Ibbi-Suen.03.00.00", "bdtns": "031812", "cdli_url": "https://cdli.earth/artifacts/110767", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P110767"}, "b": {"p": "P134010", "desig": "TIM 06, 05", "museum": "IM 052218", "city": "Baghdad", "inst": "Iraq Museum", "date": "Šulgi.--.00.00 (us2 year)", "bdtns": "016661", "cdli_url": "https://cdli.earth/artifacts/134010", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P134010"}}, {"rank": 17, "id": "P100987_P128649", "score": 1181.0, "exported": 3, "aligned": 46, "prov": "Puzriš-Dagan", "date_cmp": "Uncertain catalogue date", "a": {"p": "P100987", "desig": "Amorites 22", "museum": "OIM A02790", "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)", "date": "Šū-Suen.06.00.20", "bdtns": "015044", "cdli_url": "https://cdli.earth/artifacts/100987", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P100987"}, "b": {"p": "P128649", "desig": "SA 085", "museum": "Souvay 72", "city": "Chicago, IL", "inst": "DePaul University Special Collections", "date": "Šū-Suen.06.00.00 ?", "bdtns": "006299", "cdli_url": "https://cdli.earth/artifacts/128649", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P128649"}}, {"rank": 18, "id": "P110797_P320470", "score": 1159.6, "exported": 4, "aligned": 30, "prov": "Girsu", "date_cmp": "Same year/month; day unknown", "a": {"p": "P110797", "desig": "ITT 2, 00927", "museum": "Ist L 00927", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Amar-Suen.08.05.00", "bdtns": "031828", "cdli_url": "https://cdli.earth/artifacts/110797", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P110797"}, "b": {"p": "P320470", "desig": "CM 26, 095", "museum": "BM 019357", "city": "London", "inst": "British Museum", "date": "Amar-Suen.08.05.21", "bdtns": "040837", "cdli_url": "https://cdli.earth/artifacts/320470", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P320470"}}, {"rank": 19, "id": "P108839_P110767", "score": 1111.2, "exported": 15, "aligned": 91, "prov": "Girsu", "date_cmp": "Same year; month unknown", "a": {"p": "P108839", "desig": "DAS 050", "museum": "AO 02680", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Ibbi-Suen.03.00.00", "bdtns": "028419", "cdli_url": "https://cdli.earth/artifacts/108839", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108839"}, "b": {"p": "P110767", "desig": "ITT 2, 00897", "museum": "Ist L 00897", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Ibbi-Suen.03.00.00", "bdtns": "031812", "cdli_url": "https://cdli.earth/artifacts/110767", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P110767"}}, {"rank": 20, "id": "P125371_P201728", "score": 1101.5, "exported": 3, "aligned": 20, "prov": "Umma", "date_cmp": "Catalogue date incomplete", "a": {"p": "P125371", "desig": "OrSP 47-49, 482", "museum": "VAT 07038", "city": "Berlin", "inst": "Vorderasiatisches Museum (Pergamon)", "date": "--.--.00.00", "bdtns": "007540", "cdli_url": "https://cdli.earth/artifacts/125371", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P125371"}, "b": {"p": "P201728", "desig": "Nisaba 11, 24", "museum": "BM 104758", "city": "London", "inst": "British Museum", "date": "00.00.00.00", "bdtns": "057420", "cdli_url": "https://cdli.earth/artifacts/201728", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P201728"}}, {"rank": 21, "id": "P320470_P416115", "score": 1094.4, "exported": 3, "aligned": 31, "prov": "Girsu", "date_cmp": "Same year/month; different days", "a": {"p": "P320470", "desig": "CM 26, 095", "museum": "BM 019357", "city": "London", "inst": "British Museum", "date": "Amar-Suen.08.05.21", "bdtns": "040837", "cdli_url": "https://cdli.earth/artifacts/320470", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P320470"}, "b": {"p": "P416115", "desig": "TCTI 3, 06459", "museum": "Ist L 06459", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Amar-Suen.08.05.23", "bdtns": "191579", "cdli_url": "https://cdli.earth/artifacts/416115", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P416115"}}, {"rank": 22, "id": "P102390_P500226", "score": 1089.0, "exported": 24, "aligned": 49, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P102390", "desig": "ASJ 09, 335 11", "museum": "BM 017763", "city": "London", "inst": "British Museum", "date": "00.00.00.00", "bdtns": "029191", "cdli_url": "https://cdli.earth/artifacts/102390", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P102390"}, "b": {"p": "P500226", "desig": "CTPSM 1, 042", "museum": "GMII 0297", "city": "Moscow", "inst": "Pushkin State Museum of Fine Arts", "date": "Šulgi.47.02.00", "bdtns": "195028", "cdli_url": "https://cdli.earth/artifacts/500226", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P500226"}}, {"rank": 23, "id": "P108482_P109958", "score": 1073.2, "exported": 13, "aligned": 111, "prov": "Girsu", "date_cmp": "Different years", "a": {"p": "P108482", "desig": "CT 05, pl. 29-32, BM 019024", "museum": "BM 019024", "city": "London", "inst": "British Museum", "date": "Šulgi.45.00.00 (us2 year)", "bdtns": "000161", "cdli_url": "https://cdli.earth/artifacts/108482", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108482"}, "b": {"p": "P109958", "desig": "HLC 080 (pl. 034)", "museum": "OIM A31749", "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)", "date": "Šulgi.46.00.00", "bdtns": "000956", "cdli_url": "https://cdli.earth/artifacts/109958", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P109958"}}, {"rank": 24, "id": "P108478_P109958", "score": 1072.6, "exported": 14, "aligned": 110, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P108478", "desig": "CT 05, pl. 21-24, BM 012913", "museum": "BM 012913", "city": "London", "inst": "British Museum", "date": "Šulgi.--.00.00", "bdtns": "000157", "cdli_url": "https://cdli.earth/artifacts/108478", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108478"}, "b": {"p": "P109958", "desig": "HLC 080 (pl. 034)", "museum": "OIM A31749", "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)", "date": "Šulgi.46.00.00", "bdtns": "000956", "cdli_url": "https://cdli.earth/artifacts/109958", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P109958"}}, {"rank": 25, "id": "P132391_P320470", "score": 1067.2, "exported": 14, "aligned": 28, "prov": "Girsu", "date_cmp": "Same year/month; different days", "a": {"p": "P132391", "desig": "TCTI 2, 02797", "museum": "Ist L 02797", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Amar-Suen.08.05.22", "bdtns": "043569", "cdli_url": "https://cdli.earth/artifacts/132391", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P132391"}, "b": {"p": "P320470", "desig": "CM 26, 095", "museum": "BM 019357", "city": "London", "inst": "British Museum", "date": "Amar-Suen.08.05.21", "bdtns": "040837", "cdli_url": "https://cdli.earth/artifacts/320470", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P320470"}}, {"rank": 26, "id": "P108839_P132408", "score": 1037.6, "exported": 10, "aligned": 56, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P108839", "desig": "DAS 050", "museum": "AO 02680", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Ibbi-Suen.03.00.00", "bdtns": "028419", "cdli_url": "https://cdli.earth/artifacts/108839", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108839"}, "b": {"p": "P132408", "desig": "TCTI 2, 02815", "museum": "Ist L 02815", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "--.--.00.00", "bdtns": "043586", "cdli_url": "https://cdli.earth/artifacts/132408", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P132408"}}, {"rank": 27, "id": "P114023_P121686", "score": 1022.5, "exported": 9, "aligned": 29, "prov": "Umma", "date_cmp": "Different years", "a": {"p": "P114023", "desig": "MVN 04, 071", "museum": "IB 066", "city": "Rome", "inst": "Pontificio Istituto Biblico", "date": "Amar-Suen.06.00.00", "bdtns": "018541", "cdli_url": "https://cdli.earth/artifacts/114023", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P114023"}, "b": {"p": "P121686", "desig": "Nebraska 01", "museum": "UNSM —", "city": "Lincoln, NE", "inst": "University of Nebraska State Museum", "date": "Amar-Suen.05.09.00", "bdtns": "015256", "cdli_url": "https://cdli.earth/artifacts/121686", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P121686"}}, {"rank": 28, "id": "P320470_P416114", "score": 956.7, "exported": 13, "aligned": 32, "prov": "Girsu", "date_cmp": "Same year/month; different days", "a": {"p": "P320470", "desig": "CM 26, 095", "museum": "BM 019357", "city": "London", "inst": "British Museum", "date": "Amar-Suen.08.05.21", "bdtns": "040837", "cdli_url": "https://cdli.earth/artifacts/320470", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P320470"}, "b": {"p": "P416114", "desig": "TCTI 3, 06457", "museum": "Ist L 06457", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Amar-Suen.08.05.26", "bdtns": "191576", "cdli_url": "https://cdli.earth/artifacts/416114", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P416114"}}, {"rank": 29, "id": "P108482_P127987", "score": 946.0, "exported": 17, "aligned": 106, "prov": "Girsu", "date_cmp": "Different years", "a": {"p": "P108482", "desig": "CT 05, pl. 29-32, BM 019024", "museum": "BM 019024", "city": "London", "inst": "British Museum", "date": "Šulgi.45.00.00 (us2 year)", "bdtns": "000161", "cdli_url": "https://cdli.earth/artifacts/108482", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108482"}, "b": {"p": "P127987", "desig": "RA 067, 187", "museum": "AO 04635", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Amar-Suen.02.00.00", "bdtns": "017057", "cdli_url": "https://cdli.earth/artifacts/127987", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P127987"}}, {"rank": 30, "id": "P108388_P123189", "score": 944.7, "exported": 14, "aligned": 72, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P108388", "desig": "CST 881 +", "museum": "BM 013650 + JRL 0881", "city": "London", "inst": "British Museum", "date": "00.00.10.00", "bdtns": "029334", "cdli_url": "https://cdli.earth/artifacts/108388", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108388"}, "b": {"p": "P123189", "desig": "OTR 254", "museum": "CULC 173", "city": "New York, NY", "inst": "Columbia University Libraries", "date": "00.00.10.00", "bdtns": "001524", "cdli_url": "https://cdli.earth/artifacts/123189", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P123189"}}, {"rank": 31, "id": "P109958_P127987", "score": 938.4, "exported": 11, "aligned": 111, "prov": "Girsu", "date_cmp": "Different years", "a": {"p": "P109958", "desig": "HLC 080 (pl. 034)", "museum": "OIM A31749", "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)", "date": "Šulgi.46.00.00", "bdtns": "000956", "cdli_url": "https://cdli.earth/artifacts/109958", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P109958"}, "b": {"p": "P127987", "desig": "RA 067, 187", "museum": "AO 04635", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Amar-Suen.02.00.00", "bdtns": "017057", "cdli_url": "https://cdli.earth/artifacts/127987", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P127987"}}, {"rank": 32, "id": "P108850_P132404", "score": 924.7, "exported": 30, "aligned": 65, "prov": "Girsu", "date_cmp": "Same year; different months", "a": {"p": "P108850", "desig": "DAS 068", "museum": "AO 02447", "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)", "date": "Šū-Suen.02.04.05 (us2 year)", "bdtns": "028430", "cdli_url": "https://cdli.earth/artifacts/108850", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P108850"}, "b": {"p": "P132404", "desig": "TCTI 2, 02811", "museum": "Ist L 02811", "city": "Istanbul", "inst": "Istanbul Archaeology Museums", "date": "Šū-Suen.02.05.00 (us2 year)", "bdtns": "043582", "cdli_url": "https://cdli.earth/artifacts/132404", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P132404"}}, {"rank": 33, "id": "P500114_P253794", "score": 923.4, "exported": 14, "aligned": 39, "prov": "Umma", "date_cmp": "Catalogue date incomplete", "a": {"p": "P500114", "desig": "Vanderroost diss. p. 202-210, T 06", "museum": "Anonymous 500114", "city": "", "inst": "", "date": "--.--.--.--", "bdtns": "171453", "cdli_url": "https://cdli.earth/artifacts/500114", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P500114"}, "b": {"p": "P253794", "desig": "CUSAS 39, 131", "museum": "MS 4764", "city": "Oslo / London", "inst": "The Schøyen Collection", "date": "Amar-Suen.03.05.00", "bdtns": "170133", "cdli_url": "https://cdli.earth/artifacts/253794", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P253794"}}, {"rank": 34, "id": "P112501_P142517", "score": 920.2, "exported": 7, "aligned": 71, "prov": "Umma", "date_cmp": "Uncertain catalogue date", "a": {"p": "P112501", "desig": "YNER 08, 09", "museum": "MLC 02602", "city": "New Haven, CT (orig. NYC)", "inst": "Morgan Library Collection (at Yale)", "date": "Amar-Suen.06.11.00 ?", "bdtns": "024115", "cdli_url": "https://cdli.earth/artifacts/112501", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P112501"}, "b": {"p": "P142517", "desig": "YOS 18, 123", "museum": "BC 002908", "city": "New Haven, CT", "inst": "Yale Babylonian Collection", "date": "Amar-Suen.09.00.00", "bdtns": "034755", "cdli_url": "https://cdli.earth/artifacts/142517", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P142517"}}, {"rank": 35, "id": "P102263_P112956", "score": 906.2, "exported": 11, "aligned": 32, "prov": "Girsu", "date_cmp": "Catalogue date incomplete", "a": {"p": "P102263", "desig": "ASJ 08, 346 2", "museum": "unknown", "city": "", "inst": "", "date": "--.--.00.00", "bdtns": "028810", "cdli_url": "https://cdli.earth/artifacts/102263", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P102263"}, "b": {"p": "P112956", "desig": "Mes 05-06, 300", "museum": "BM 014615", "city": "London", "inst": "British Museum", "date": "Šulgi.36.00.00", "bdtns": "015999", "cdli_url": "https://cdli.earth/artifacts/112956", "bdtns_url": "https://bdtns.cesga.es/principal.php?procedencia=TODOS&sello=TODOS&tipoobjeto=TODOS&tipotexto=TODOS&tipoperiodo=TODOS&tipolenguaje=TODOS&numCDLI=P112956"}}];
+
+    function escHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderSideCell(s) {
+      const locParts = [s.museum, s.city].filter(Boolean).join(' · ');
+      const titleAttr = s.inst ? ` title="${escHtml(s.inst)}"` : '';
+      return `
+        <div class="tablet-desig">${escHtml(s.desig)}</div>
+        <div class="tablet-loc"${titleAttr}>${escHtml(locParts || 'Unlocated')}</div>
+        ${s.date ? `<div class="tablet-date">${escHtml(s.date)}</div>` : ''}
+        <div class="tablet-links">
+          <a class="pill-link bdtns" href="https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=${encodeURIComponent(s.bdtns)}" target="_blank" rel="noopener">BDTNS ${escHtml(s.bdtns)} ↗</a>
+        </div>
+      `;
+    }
+
+    const pairsTbody = document.getElementById('pairsTbody');
+
+    // Compute connected-component clusters for all 56 tablets
+    const adjMap = new Map();
+    const tabletMeta = new Map();
+    PAIRS_DATA.forEach(p => {
+      if (!adjMap.has(p.a.p)) adjMap.set(p.a.p, new Set());
+      if (!adjMap.has(p.b.p)) adjMap.set(p.b.p, new Set());
+      adjMap.get(p.a.p).add(p.b.p);
+      adjMap.get(p.b.p).add(p.a.p);
+      tabletMeta.set(p.a.p, p.a);
+      tabletMeta.set(p.b.p, p.b);
+    });
+
+    const visitedNodes = new Set();
+    const clusterTabletIds = new Set();
+    const clusterMembersByTablet = new Map();
+
+    for (const node of adjMap.keys()) {
+      if (visitedNodes.has(node)) continue;
+      const comp = [];
+      const stack = [node];
+      visitedNodes.add(node);
+      while (stack.length) {
+        const u = stack.pop();
+        comp.push(u);
+        for (const v of adjMap.get(u)) {
+          if (!visitedNodes.has(v)) {
+            visitedNodes.add(v);
+            stack.push(v);
+          }
+        }
+      }
+      if (comp.length > 2) {
+        comp.forEach(id => {
+          clusterTabletIds.add(id);
+          clusterMembersByTablet.set(id, comp.map(x => tabletMeta.get(x)));
+        });
+      }
+    }
+
+    function renderPairsTable() {
+      pairsTbody.innerHTML = PAIRS_DATA.map(p => {
+        const members = clusterMembersByTablet.get(p.a.p);
+        let clusterHtml = '';
+        if (members && members.length > 2) {
+          const others = members.filter(m => m.p !== p.a.p && m.p !== p.b.p).map(m => m.desig);
+          clusterHtml = `
+            <span class="cluster-badge">${members.length}-tablet cluster</span>
+            <div class="cluster-others">(also linked: ${escHtml(others.join(' · '))})</div>
+          `;
+        }
+        return `
+        <tr data-pair-id="${escHtml(p.id)}">
+          <td class="pair-rank">${p.rank}</td>
+          <td>${renderSideCell(p.a)}</td>
+          <td>${renderSideCell(p.b)}</td>
+          <td>
+            <span class="prov-badge">${escHtml(p.prov)}</span>
+            <div class="date-cmp-text">${escHtml(p.date_cmp)}</div>
+            ${clusterHtml ? `<div>${clusterHtml}</div>` : ''}
+          </td>
+          <td>
+            <div class="match-num">${p.exported} exact lines</div>
+            <div class="match-sub">${p.aligned} aligned · score ${Math.round(p.score)}</div>
+            <a class="compare-btn" href="https://ermanreads.com/ur3/#${encodeURIComponent(p.id)}" target="_blank" rel="noopener">Compare lines ↗</a>
+          </td>
+        </tr>
+      `;
+      }).join('');
+    }
+
+    renderPairsTable();
+
+    // Tab 0: Mini Museum Connection Map
+    const TABLET_COORDS = {"P100987": {"lat": 41.7891, "lon": -87.5975, "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)"}, "P102171": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P102390": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P102684": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P106553": {"lat": 41.3111, "lon": -72.9267, "city": "New Haven, CT", "inst": "Nies Babylonian Collection (Yale)"}, "P108388": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P108478": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P108482": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P108785": {"lat": 55.6746, "lon": 12.5748, "city": "Copenhagen", "inst": "National Museum of Denmark"}, "P108839": {"lat": 48.8606, "lon": 2.3376, "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)"}, "P108840": {"lat": 48.8606, "lon": 2.3376, "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)"}, "P108850": {"lat": 48.8606, "lon": 2.3376, "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)"}, "P109958": {"lat": 41.7891, "lon": -87.5975, "city": "Chicago, IL", "inst": "Institute for the Study of Ancient Cultures (UChicago)"}, "P110743": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P110767": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P110797": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P112501": {"lat": 41.3111, "lon": -72.9267, "city": "New Haven, CT (orig. NYC)", "inst": "Morgan Library Collection (at Yale)"}, "P112956": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P114023": {"lat": 41.8986, "lon": 12.4847, "city": "Rome", "inst": "Pontificio Istituto Biblico"}, "P115836": {"lat": 40.6712, "lon": -73.9636, "city": "Brooklyn, New York, NY", "inst": "Brooklyn Museum"}, "P118426": {"lat": 42.4475, "lon": -76.485, "city": "Ithaca, NY", "inst": "Cornell University Library"}, "P120437": {"lat": 59.9398, "lon": 30.3146, "city": "St. Petersburg", "inst": "State Hermitage Museum"}, "P121686": {"lat": 40.8202, "lon": -96.7026, "city": "Lincoln, NE", "inst": "University of Nebraska State Museum"}, "P122012": {"lat": 55.7473, "lon": 37.6052, "city": "Moscow", "inst": "Pushkin State Museum of Fine Arts"}, "P123189": {"lat": 40.8075, "lon": -73.9626, "city": "New York, NY", "inst": "Columbia University Libraries"}, "P125371": {"lat": 52.5212, "lon": 13.3969, "city": "Berlin", "inst": "Vorderasiatisches Museum (Pergamon)"}, "P127987": {"lat": 48.8606, "lon": 2.3376, "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)"}, "P128649": {"lat": 41.9255, "lon": -87.654, "city": "Chicago, IL", "inst": "DePaul University Special Collections"}, "P130355": {"lat": 40.349, "lon": -74.6572, "city": "Princeton, NJ", "inst": "Princeton University Library"}, "P130376": {"lat": 40.349, "lon": -74.6572, "city": "Princeton, NJ", "inst": "Princeton University Library"}, "P131591": {"lat": 48.8606, "lon": 2.3376, "city": "Paris", "inst": "Musée du Louvre (Antiquités Orientales)"}, "P132391": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P132403": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P132404": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P132408": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P134010": {"lat": 33.3282, "lon": 44.3852, "city": "Baghdad", "inst": "Iraq Museum"}, "P134309": {"lat": 52.1579, "lon": 4.482, "city": "Leiden", "inst": "Liagre Böhl Collection (NINO)"}, "P135727": {"lat": 52.5212, "lon": 13.3969, "city": "Berlin", "inst": "Vorderasiatisches Museum (Pergamon)"}, "P142517": {"lat": 41.3111, "lon": -72.9267, "city": "New Haven, CT", "inst": "Yale Babylonian Collection"}, "P144084": {"lat": 41.3111, "lon": -72.9267, "city": "New Haven, CT", "inst": "Yale Babylonian Collection"}, "P144992": {"lat": 41.3111, "lon": -72.9267, "city": "New Haven, CT", "inst": "Yale Babylonian Collection"}, "P201727": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P201728": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P202652": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P212191": {"lat": 59.9398, "lon": 30.3146, "city": "St. Petersburg", "inst": "State Hermitage Museum"}, "P212234": {"lat": 59.9398, "lon": 30.3146, "city": "St. Petersburg", "inst": "State Hermitage Museum"}, "P212235": {"lat": 59.9398, "lon": 30.3146, "city": "St. Petersburg", "inst": "State Hermitage Museum"}, "P253794": {"lat": 59.9139, "lon": 10.7522, "city": "Oslo / London", "inst": "The Schøyen Collection"}, "P320470": {"lat": 51.5194, "lon": -0.127, "city": "London", "inst": "British Museum"}, "P416114": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P416115": {"lat": 41.0117, "lon": 28.9814, "city": "Istanbul", "inst": "Istanbul Archaeology Museums"}, "P429759": {"lat": 42.3784, "lon": -71.114, "city": "Cambridge, MA", "inst": "Harvard Museum of the Ancient Near East"}, "P500226": {"lat": 55.7473, "lon": 37.6052, "city": "Moscow", "inst": "Pushkin State Museum of Fine Arts"}};
+
+    const museumMiniMap = L.map('museumMiniMap', {
+      center: [45.5, -12],
+      zoom: 2,
+      minZoom: 2,
+      maxZoom: 7,
+      scrollWheelZoom: false,
+      worldCopyJump: true
+    });
+    window._museumMiniMap = museumMiniMap;
+    museumMiniMap.attributionControl.setPrefix(false);
+
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 16
+    }).addTo(museumMiniMap);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16,
+      opacity: 0.7
+    }).addTo(museumMiniMap);
+
+    function arcPoints(a, b) {
+      const pts = [];
+      const dLat = b.lat - a.lat;
+      const dLon = b.lon - a.lon;
+      const dist = Math.hypot(dLat, dLon);
+      const lift = Math.min(16, Math.max(2.5, dist * 0.16));
+      const midLat = (a.lat + b.lat) / 2 + lift;
+      const midLon = (a.lon + b.lon) / 2;
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24, u = 1 - t;
+        pts.push([
+          u * u * a.lat + 2 * u * t * midLat + t * t * b.lat,
+          u * u * a.lon + 2 * u * t * midLon + t * t * b.lon
+        ]);
+      }
+      return pts;
+    }
+
+    const mapDetailBar = document.getElementById('mapDetailBar');
+    const arcEntries = [];
+    let selectedPairIds = null;
+
+    function resetArcStyles() {
+      arcEntries.forEach(entry => {
+        const isSel = selectedPairIds && selectedPairIds.has(entry.pair.id);
+        const dim = selectedPairIds && !isSel;
+        entry.line.setStyle({
+          color: isSel ? '#f0c472' : entry.baseColor,
+          weight: isSel ? 3.8 : entry.baseWeight,
+          opacity: isSel ? 1 : (dim ? 0.2 : 0.72)
+        });
+        if (isSel) entry.line.bringToFront();
+      });
+    }
+
+    function jumpToPairInList(pairId) {
+      document.querySelectorAll('.pair-flash').forEach(el => el.classList.remove('pair-flash'));
+      let target = document.querySelector(`tr[data-pair-id="${pairId}"]`);
+      if (!target) {
+        target = [...document.querySelectorAll('.cluster-card')].find(c =>
+          (c.dataset.clusterPairs || '').split(',').includes(pairId)
+        );
+      }
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('pair-flash');
+        setTimeout(() => target.classList.remove('pair-flash'), 2200);
+      }
+    }
+
+    function renderMapDetail(title, pairs) {
+      if (!pairs || !pairs.length) {
+        selectedPairIds = null;
+        resetArcStyles();
+        mapDetailBar.innerHTML = '<span class="map-detail-empty">Click any curved link or museum city on the map above to inspect its tablet pair details right here.</span>';
+        return;
+      }
+      selectedPairIds = new Set(pairs.map(p => p.id));
+      resetArcStyles();
+      const rowsHtml = pairs.map(p => {
+        const ca = TABLET_COORDS[p.a.p];
+        const cb = TABLET_COORDS[p.b.p];
+        return `
+          <div class="map-detail-item">
+            <div class="map-detail-side">
+              <strong>${escHtml(p.a.desig)}</strong>
+              <span class="meta">${escHtml([p.a.museum, ca ? ca.city : ''].filter(Boolean).join(' · '))}</span>
+              <div style="margin-top:4px;"><a class="pill-link bdtns" href="https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=${encodeURIComponent(p.a.bdtns)}" target="_blank" rel="noopener">BDTNS ${escHtml(p.a.bdtns)} ↗</a></div>
+            </div>
+            <div class="map-detail-arrow">↔</div>
+            <div class="map-detail-side">
+              <strong>${escHtml(p.b.desig)}</strong>
+              <span class="meta">${escHtml([p.b.museum, cb ? cb.city : ''].filter(Boolean).join(' · '))}</span>
+              <div style="margin-top:4px;"><a class="pill-link bdtns" href="https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=${encodeURIComponent(p.b.bdtns)}" target="_blank" rel="noopener">BDTNS ${escHtml(p.b.bdtns)} ↗</a></div>
+            </div>
+            <div class="map-detail-actions">
+              <span style="font-size:12px;color:var(--text);font-weight:700;">${p.exported} exact lines</span>
+              <a class="compare-btn" style="margin-top:0;" href="https://ermanreads.com/ur3/#${encodeURIComponent(p.id)}" target="_blank" rel="noopener">Compare lines ↗</a>
+              <button class="map-jump-btn" data-jump="${escHtml(p.id)}">Show below ↓</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      mapDetailBar.innerHTML = `
+        <div class="map-detail-head">
+          <span class="map-detail-title">${escHtml(title)}</span>
+          <button class="map-detail-clear" id="clearMapSel">Clear selection ×</button>
+        </div>
+        <div class="map-detail-list">${rowsHtml}</div>
+      `;
+      document.getElementById('clearMapSel').addEventListener('click', () => renderMapDetail('', []));
+      mapDetailBar.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => jumpToPairInList(btn.dataset.jump));
+      });
+    }
+
+    const cityBuckets = new Map();
+    PAIRS_DATA.forEach(p => {
+      const ca = TABLET_COORDS[p.a.p];
+      const cb = TABLET_COORDS[p.b.p];
+      [p.a, p.b].forEach(s => {
+        const c = TABLET_COORDS[s.p];
+        if (!c) return;
+        const key = `${c.lat.toFixed(3)},${c.lon.toFixed(3)}`;
+        if (!cityBuckets.has(key)) {
+          cityBuckets.set(key, { lat: c.lat, lon: c.lon, city: c.city, insts: new Set(), tablets: new Set(), pairs: [] });
+        }
+        const bkt = cityBuckets.get(key);
+        bkt.insts.add(c.inst);
+        bkt.tablets.add(s.p);
+        if (!bkt.pairs.includes(p)) bkt.pairs.push(p);
+      });
+      if (!ca || !cb) return;
+      const isCluster = clusterTabletIds.has(p.a.p);
+      const baseColor = '#6bc48a';
+      const baseWeight = isCluster ? 2.0 : 1.7;
+      const line = L.polyline(arcPoints(ca, cb), {
+        color: baseColor,
+        weight: baseWeight,
+        opacity: 0.72
+      }).addTo(museumMiniMap);
+      arcEntries.push({ pair: p, line, baseColor, baseWeight });
+      line.on('mouseover', () => {
+        if (!selectedPairIds || !selectedPairIds.has(p.id)) line.setStyle({ weight: 3.6, opacity: 1 });
+      });
+      line.on('mouseout', () => resetArcStyles());
+      line.on('click', () => {
+        renderMapDetail(`${p.a.desig} (${ca.city}) ↔ ${p.b.desig} (${cb.city})`, [p]);
+      });
+      line.bindTooltip(`${p.a.desig} (${ca.city}) ↔ ${p.b.desig} (${cb.city}) · ${p.exported} lines`, { sticky: true });
+    });
+
+    L.circleMarker([31.56, 46.17], {
+      radius: 7,
+      color: '#ffffff',
+      weight: 2,
+      fillColor: '#d4a359',
+      fillOpacity: 0.95
+    }).addTo(museumMiniMap)
+      .bindTooltip('Origin: Ancient Sumer (Girsu · Umma · Puzriš-Dagan)', { direction: 'top' })
+      .bindPopup('<strong>Origin: Ancient Sumer (~2100 BC)</strong><br/><span style="color:#9aa3b2;">Girsu, Umma &amp; Puzriš-Dagan (southern Iraq) — where all 56 tablets were written before early-1900s looting scattered them worldwide.</span>');
+
+    cityBuckets.forEach(b => {
+      const count = b.tablets.size;
+      const r = Math.max(5, Math.min(11, 3.8 + Math.sqrt(count) * 2.1));
+      const marker = L.circleMarker([b.lat, b.lon], {
+        radius: r,
+        color: '#ffffff',
+        weight: 1.2,
+        fillColor: '#6bc48a',
+        fillOpacity: 0.9
+      }).addTo(museumMiniMap)
+        .bindTooltip(`${b.city} · ${count} tablet${count > 1 ? 's' : ''} (click to inspect)`, { direction: 'top' });
+      marker.on('click', () => {
+        const instList = [...b.insts].join(' · ');
+        renderMapDetail(`${b.city} — ${instList} (${b.pairs.length} connected pair${b.pairs.length > 1 ? 's' : ''})`, b.pairs);
+      });
+    });
+
+    // Tab 4: Interactive df -> IDF weight simulator
+    const dfSlider = document.getElementById('dfSimSlider');
+    const dfReadout = document.getElementById('dfSimReadout');
+    const dfBar = document.getElementById('dfBarFill');
+    const dfNote = document.getElementById('dfSimNote');
+    const N_CORPUS = 135254;
+    const MAX_W = Math.log(N_CORPUS / 2);
+
+    function updateDfSim() {
+      const df = Number(dfSlider.value);
+      if (df <= 12) {
+        const w = Math.log(N_CORPUS / df);
+        dfReadout.textContent = `df = ${df} → weight ${w.toFixed(2)}`;
+        dfReadout.style.color = 'var(--green)';
+        dfBar.style.width = `${Math.round((w / MAX_W) * 100)}%`;
+        dfBar.style.background = 'var(--green)';
+        dfNote.textContent = df === 2
+          ? 'Appears on only 2 tablets in the entire corpus — maximum signal (11.12 pts).'
+          : `Kept (df ≤ 12): rare enough to carry ${w.toFixed(2)} pts toward the pair score.`;
+      } else {
+        dfReadout.textContent = `df = ${df} → weight 0 (discarded)`;
+        dfReadout.style.color = 'var(--red)';
+        dfBar.style.width = '0%';
+        dfBar.style.background = 'var(--red)';
+        dfNote.textContent = `Above the df ≤ 12 cutoff — treated as administrative boilerplate and dropped automatically.`;
+      }
+    }
+    dfSlider.addEventListener('input', updateDfSim);
+    updateDfSim();
+  </script>
+</body>
+</html>
