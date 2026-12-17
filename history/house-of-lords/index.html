@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Evolution of the House of Lords — Sociodemographic Analysis</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --ink: #1b2430;
+      --muted: #5c6876;
+      --line: #e2e6ec;
+      --crimson: #8b1e3f;
+      --crimson-soft: #f5e6eb;
+      --navy: #1d3557;
+      --teal: #2a9d8f;
+      --amber: #d97706;
+      --purple: #6d28d9;
+      --slate: #64748b;
+      --con: #0063ba;
+      --lab: #d50000;
+      --lib: #faa01a;
+      --cb: #64748b;
+      --bish: #6d28d9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--crimson);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .kpi-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .section-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      max-width: 820px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+    }
+    svg.chart {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .two-col .section {
+      margin-bottom: 0;
+    }
+
+    /* Interactive Year Inspector */
+    .inspector {
+      background: #1b2430;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+    }
+    .inspector-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .inspector h2 {
+      color: #ffffff;
+      font-size: 20px;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      max-width: 460px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: #f43f5e;
+      cursor: pointer;
+    }
+    .year-badge {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fda4af;
+      min-width: 68px;
+      text-align: right;
+    }
+    .insp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .insp-stat {
+      background: rgba(255,255,255,0.07);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .insp-stat .lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+    .insp-stat .val {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .insp-stat .sub {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(27, 36, 48, 0.96);
+      color: #f8fafc;
+      padding: 10px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      max-width: 260px;
+    }
+
+    .method {
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      margin-top: 36px;
+    }
+    .method strong { color: var(--ink); }
+
+    @media (max-width: 600px) {
+      .two-col { grid-template-columns: 1fr; }
+      .section { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav style="display:flex;gap:10px;align-items:center;font-size:13.5px;color:#5c6876;margin-bottom:28px;" aria-label="Breadcrumb">
+      <a href="/" style="font-weight:700;color:#1b2430;text-decoration:none;">Erman Reads</a>
+      <span>/</span>
+      <a href="/history/" style="color:#5c6876;text-decoration:none;">History</a>
+      <span>/</span>
+      <span>House of Lords</span>
+    </nav>
+    <header>
+      <div class="kicker">Sociodemographic Archive Study · UK Parliament API + Wikidata</div>
+      <h1>The Evolution of the House of Lords</h1>
+      <p class="subtitle">
+        How Britain’s upper chamber transformed from an overwhelmingly male, Eton-educated hereditary aristocracy into a 900-member appointed chamber of older life peers, lawyers, and academics — tracked across <strong>2,824</strong> official Parliament API records (1955–2026) and <strong>5,425</strong> historical Wikidata peerages (1780s–1980s birth cohorts).
+      </p>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">The 1999 Cliff</div>
+        <div class="kpi-val">1,285 → 703</div>
+        <div class="kpi-sub">Hereditary peers cut from 723 to 87 overnight; chamber re-expanded to 916 by 2026 via life peers.</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Women in the Lords</div>
+        <div class="kpi-val">1.5% → 32.2%</div>
+        <div class="kpi-sub">First admitted under the 1958 Life Peerages Act; doubled overnight after 1999 (8.2% → 16.1%).</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Eton College Share</div>
+        <div class="kpi-val">44.7% → 10.6%</div>
+        <div class="kpi-sub">Among peers with recorded schooling (1975 → 2026); halved in a single year after 1999 (32.2% → 15.5%).</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Ageing Chamber</div>
+        <div class="kpi-val">74.4 yrs</div>
+        <div class="kpi-sub">Average age in 2026 (up from 60.7 in 1975); 67.7% of sitting peers are now aged 70 or older.</div>
+      </div>
+    </section>
+
+    <section class="inspector">
+      <div class="inspector-top">
+        <h2>Interactive Chamber Snapshot</h2>
+        <div class="slider-wrap">
+          <span style="font-size:12px;color:#94a3b8;">1975</span>
+          <input id="yearSlider" type="range" min="1975" max="2026" value="2026" step="1">
+          <span style="font-size:12px;color:#94a3b8;">2026</span>
+          <div class="year-badge" id="yearVal">2026</div>
+        </div>
+      </div>
+      <div class="insp-grid" id="inspGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>1. Chamber Size &amp; Peerage Composition (1975–2026)</h2>
+      </div>
+      <p class="section-desc">
+        Sitting House of Lords members by creation type. The House of Lords Act 1999 removed 636 hereditary peers in a single day (11 Nov 1999), leaving 92 excepted hereditaries — yet subsequent prime ministerial appointments pushed total membership back above 900.
+      </p>
+      <div class="legend" id="leg-peer"></div>
+      <div class="chart-box" id="chart-peer"></div>
+    </section>
+
+    <div class="two-col">
+      <section class="section">
+        <div class="section-head"><h2>2. Gender Representation (1975–2026)</h2></div>
+        <p class="section-desc">Share of sitting peers who are women. Because almost all hereditary peerages passed by male primogeniture, the 1999 reform instantly doubled the female share.</p>
+        <div class="chart-box" id="chart-gender"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>3. The Greying Chamber (1975–2026)</h2></div>
+        <p class="section-desc">Mean age and share of sitting peers aged 70+. Unlike hereditary peers who could inherit seats in their 20s, life peers are typically appointed late in their careers.</p>
+        <div class="legend" id="leg-age"></div>
+        <div class="chart-box" id="chart-age"></div>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>4. Party &amp; Bench Balance (1975–2026)</h2>
+      </div>
+      <p class="section-desc">
+        Before 1999, Conservative hereditary peers gave the Tories a permanent structural majority. After 1999, no single party has held an outright majority, making Crossbenchers and Liberal Democrats decisive.
+      </p>
+      <div class="legend" id="leg-party"></div>
+      <div class="chart-box" id="chart-party"></div>
+    </section>
+
+    <div class="two-col">
+      <section class="section">
+        <div class="section-head"><h2>5. Elite Schooling: Eton vs. Oxbridge (1975–2026)</h2></div>
+        <p class="section-desc">Share of peers with recorded Wikidata education who attended Eton College, any Clarendon/elite public school, or Oxford/Cambridge.</p>
+        <div class="legend" id="leg-edu"></div>
+        <div class="chart-box" id="chart-edu"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>6. Professional Backgrounds (1975–2026)</h2></div>
+        <p class="section-desc">Share of peers with recorded Wikidata occupations across Military, Law &amp; Judiciary, Academia &amp; Science, Business &amp; Finance, and Media/Arts.</p>
+        <div class="legend" id="leg-occ"></div>
+        <div class="chart-box" id="chart-occ"></div>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>7. The 200-Year Long View: Birth Cohorts from 1780s to 1980s (n = 5,425 Peers)</h2>
+      </div>
+      <p class="section-desc">
+        Zooming out beyond the digital Parliament API register to all <strong>5,425</strong> House of Lords members in Wikidata (<code>P39 = Q18952564</code>), grouped by decade of birth. Watch the two-century decline of the military-Etonian aristocracy and the rise of lawyers, academics, and businesspeople.
+      </p>
+      <div class="legend" id="leg-cohort"></div>
+      <div class="chart-box" id="chart-cohort"></div>
+    </section>
+
+    <footer class="method">
+      <strong>Data &amp; Methodology:</strong>
+      Official membership dates, peerage types, gender, and party affiliations scraped from the <a href="https://members-api.parliament.uk" target="_blank">UK Parliament Members API</a> (<code>House=2</code>, n = 2,824 members; complete sitting-chamber coverage from 1975–2026).
+      Birth dates, education (<code>P69</code>), and occupations (<code>P106</code>) enriched via <a href="https://query.wikidata.org" target="_blank">Wikidata SPARQL</a> (<code>P39 = Q18952564</code>, n = 5,425 historical &amp; modern peers; 90.7% match rate to the Parliament API register, 71.0% with education, 89.2% with occupations).
+      Education and occupation percentages are calculated over peers with at least one recorded Wikidata education/occupation entry in that year or cohort.
+    </footer>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    const DATA = {"meta": {"total_parliament_api_lords": 2824, "total_wikidata_lords": 5425, "matched_wikidata": 2562, "match_rate_pct": 90.7, "with_dob": 2551, "with_edu": 2004, "with_occ": 2518, "year_range": [1955, 2026]}, "yearly": [{"year": 1955, "total": 231, "female": 2, "female_pct": 0.9, "peer_types": {"Hereditary": 222, "Hereds given LPs": 2, "Excepted Hereditary": 6, "Life Peer": 1}, "parties": {"Conservative": 90, "Other": 93, "Liberal Democrat": 8, "Crossbench": 31, "Labour": 7, "Non-affiliated": 2}, "ranks": {"Baron / Baroness": 127, "Marquess": 17, "Earl / Countess": 56, "Duke / Duchess": 10, "Viscount": 21}, "age_n": 199, "avg_age": 47.5, "median_age": 44, "over_70_pct": 11.6, "over_80_pct": 5.5, "under_50_pct": 64.3, "edu_n": 124, "eton_pct": 64.5, "clarendon_pct": 80.6, "oxbridge_pct": 9.7, "oxford_pct": 6.5, "cambridge_pct": 3.2, "occ_n": 198, "occ_pcts": {"Law & Judiciary": 4.0, "Business & Finance": 9.6, "Military": 22.7, "Academia & Science": 3.0, "Clergy & Religion": 2.0, "Media, Arts & Writing": 6.6, "Diplomacy & Civil Service": 3.5, "Trade Unions": 0.0, "Medicine & Health": 0.5, "Land & Agriculture": 3.0}, "entrants": 12, "entrants_life": 0, "entrants_hered": 11, "exits": 0}, {"year": 1956, "total": 243, "female": 2, "female_pct": 0.8, "peer_types": {"Hereditary": 234, "Hereds given LPs": 2, "Excepted Hereditary": 6, "Life Peer": 1}, "parties": {"Conservative": 98, "Other": 97, "Liberal Democrat": 8, "Crossbench": 31, "Labour": 7, "Non-affiliated": 2}, "ranks": {"Baron / Baroness": 133, "Marquess": 18, "Earl / Countess": 58, "Duke / Duchess": 10, "Viscount": 24}, "age_n": 209, "avg_age": 48.4, "median_age": 45, "over_70_pct": 11.0, "over_80_pct": 6.2, "under_50_pct": 60.8, "edu_n": 133, "eton_pct": 65.4, "clarendon_pct": 82.0, "oxbridge_pct": 9.0, "oxford_pct": 6.0, "cambridge_pct": 3.0, "occ_n": 208, "occ_pcts": {"Law & Judiciary": 3.8, "Business & Finance": 9.1, "Military": 24.5, "Academia & Science": 2.9, "Clergy & Religion": 1.9, "Media, Arts & Writing": 6.7, "Diplomacy & Civil Service": 3.8, "Trade Unions": 0.0, "Medicine & Health": 0.5, "Land & Agriculture": 2.9}, "entrants": 12, "entrants_life": 0, "entrants_hered": 12, "exits": 0}, {"year": 1957, "total": 252, "female": 2, "female_pct": 0.8, "peer_types": {"Hereditary": 241, "Hereds given LPs": 2, "Excepted Hereditary": 7, "Life Peer": 2}, "parties": {"Conservative": 103, "Other": 100, "Liberal Democrat": 8, "Crossbench": 32, "Labour": 7, "Non-affiliated": 2}, "ranks": {"Baron / Baroness": 139, "Marquess": 18, "Earl / Countess": 60, "Duke / Duchess": 11, "Viscount": 24}, "age_n": 218, "avg_age": 49.1, "median_age": 46, "over_70_pct": 11.5, "over_80_pct": 6.9, "under_50_pct": 57.8, "edu_n": 140, "eton_pct": 64.3, "clarendon_pct": 81.4, "oxbridge_pct": 9.3, "oxford_pct": 6.4, "cambridge_pct": 2.9, "occ_n": 217, "occ_pcts": {"Law & Judiciary": 4.1, "Business & Finance": 10.1, "Military": 24.0, "Academia & Science": 2.8, "Clergy & Religion": 1.8, "Media, Arts & Writing": 6.9, "Diplomacy & Civil Service": 3.7, "Trade Unions": 0.0, "Medicine & Health": 0.5, "Land & Agriculture": 2.8}, "entrants": 9, "entrants_life": 1, "entrants_hered": 8, "exits": 0}, {"year": 1958, "total": 267, "female": 4, "female_pct": 1.5, "peer_types": {"Hereditary": 249, "Hereds given LPs": 3, "Excepted Hereditary": 7, "Life Peer": 8}, "parties": {"Conservative": 107, "Other": 105, "Liberal Democrat": 9, "Crossbench": 35, "Labour": 9, "Non-affiliated": 2}, "ranks": {"Baron / Baroness": 151, "Marquess": 18, "Earl / Countess": 61, "Duke / Duchess": 11, "Viscount": 26}, "age_n": 232, "avg_age": 50.1, "median_age": 47, "over_70_pct": 10.8, "over_80_pct": 7.3, "under_50_pct": 55.2, "edu_n": 152, "eton_pct": 61.2, "clarendon_pct": 78.3, "oxbridge_pct": 9.2, "oxford_pct": 5.9, "cambridge_pct": 3.3, "occ_n": 231, "occ_pcts": {"Law & Judiciary": 3.9, "Business & Finance": 10.4, "Military": 23.8, "Academia & Science": 3.0, "Clergy & Religion": 1.7, "Media, Arts & Writing": 6.9, "Diplomacy & Civil Service": 3.9, "Trade Unions": 0.0, "Medicine & Health": 1.3, "Land & Agriculture": 2.6}, "entrants": 15, "entrants_life": 6, "entrants_hered": 8, "exits": 0}, {"year": 1959, "total": 280, "female": 4, "female_pct": 1.4, "peer_types": {"Hereditary": 258, "Hereds given LPs": 3, "Excepted Hereditary": 7, "Life Peer": 12}, "parties": {"Conservative": 111, "Other": 110, "Liberal Democrat": 9, "Crossbench": 39, "Labour": 9, "Non-affiliated": 2}, "ranks": {"Baron / Baroness": 161, "Marquess": 18, "Earl / Countess": 62, "Duke / Duchess": 12, "Viscount": 27}, "age_n": 245, "avg_age": 50.9, "median_age": 48, "over_70_pct": 11.8, "over_80_pct": 7.3, "under_50_pct": 53.5, "edu_n": 160, "eton_pct": 59.4, "clarendon_pct": 76.9, "oxbridge_pct": 9.4, "oxford_pct": 5.6, "cambridge_pct": 3.8, "occ_n": 244, "occ_pcts": {"Law & Judiciary": 4.1, "Business & Finance": 11.1, "Military": 23.0, "Academia & Science": 2.9, "Clergy & Religion": 2.0, "Media, Arts & Writing": 7.4, "Diplomacy & Civil Service": 3.7, "Trade Unions": 0.0, "Medicine & Health": 1.2, "Land & Agriculture": 2.9}, "entrants": 13, "entrants_life": 4, "entrants_hered": 9, "exits": 0}, {"year": 1960, "total": 296, "female": 5, "female_pct": 1.7, "peer_types": {"Hereditary": 273, "Excepted Hereditary": 8, "Hereds given LPs": 3, "Life Peer": 12}, "parties": {"Conservative": 117, "Other": 114, "Liberal Democrat": 11, "Crossbench": 42, "Labour": 10, "Non-affiliated": 2}, "ranks": {"Baron / Baroness": 171, "Marquess": 19, "Earl / Countess": 65, "Duke / Duchess": 12, "Viscount": 29}, "age_n": 260, "avg_age": 51.4, "median_age": 49, "over_70_pct": 12.7, "over_80_pct": 8.1, "under_50_pct": 50.8, "edu_n": 171, "eton_pct": 59.6, "clarendon_pct": 77.2, "oxbridge_pct": 8.8, "oxford_pct": 5.3, "cambridge_pct": 3.5, "occ_n": 259, "occ_pcts": {"Law & Judiciary": 3.9, "Business & Finance": 11.2, "Military": 21.6, "Academia & Science": 2.7, "Clergy & Religion": 1.9, "Media, Arts & Writing": 7.7, "Diplomacy & Civil Service": 4.2, "Trade Unions": 0.0, "Medicine & Health": 1.2, "Land & Agriculture": 2.7}, "entrants": 16, "entrants_life": 0, "entrants_hered": 16, "exits": 0}, {"year": 1961, "total": 317, "female": 5, "female_pct": 1.6, "peer_types": {"Hereditary": 285, "Excepted Hereditary": 10, "Hereds given LPs": 3, "Life Peer": 19}, "parties": {"Conservative": 123, "Other": 122, "Liberal Democrat": 11, "Crossbench": 47, "Labour": 12, "Non-affiliated": 2}, "ranks": {"Baron / Baroness": 186, "Marquess": 20, "Earl / Countess": 68, "Viscount": 31, "Duke / Duchess": 12}, "age_n": 281, "avg_age": 51.9, "median_age": 50, "over_70_pct": 12.1, "over_80_pct": 7.5, "under_50_pct": 49.5, "edu_n": 185, "eton_pct": 57.8, "clarendon_pct": 76.8, "oxbridge_pct": 8.6, "oxford_pct": 5.4, "cambridge_pct": 3.2, "occ_n": 280, "occ_pcts": {"Law & Judiciary": 4.6, "Business & Finance": 10.4, "Military": 20.4, "Academia & Science": 2.5, "Clergy & Religion": 1.8, "Media, Arts & Writing": 8.6, "Diplomacy & Civil Service": 4.6, "Trade Unions": 0.4, "Medicine & Health": 1.1, "Land & Agriculture": 3.2}, "entrants": 21, "entrants_life": 7, "entrants_hered": 14, "exits": 0}, {"year": 1962, "total": 343, "female": 6, "female_pct": 1.7, "peer_types": {"Hereditary": 304, "Excepted Hereditary": 11, "Hereds given LPs": 4, "Life Peer": 24}, "parties": {"Conservative": 134, "Other": 129, "Liberal Democrat": 12, "Crossbench": 53, "Labour": 12, "Non-affiliated": 3}, "ranks": {"Baron / Baroness": 205, "Marquess": 20, "Earl / Countess": 71, "Viscount": 35, "Duke / Duchess": 12}, "age_n": 307, "avg_age": 52.5, "median_age": 51, "over_70_pct": 12.1, "over_80_pct": 7.2, "under_50_pct": 45.6, "edu_n": 204, "eton_pct": 54.9, "clarendon_pct": 74.0, "oxbridge_pct": 8.8, "oxford_pct": 5.4, "cambridge_pct": 3.4, "occ_n": 306, "occ_pcts": {"Law & Judiciary": 4.9, "Business & Finance": 10.5, "Military": 19.0, "Academia & Science": 2.9, "Clergy & Religion": 2.0, "Media, Arts & Writing": 7.8, "Diplomacy & Civil Service": 4.9, "Trade Unions": 0.3, "Medicine & Health": 1.0, "Land & Agriculture": 3.6}, "entrants": 26, "entrants_life": 5, "entrants_hered": 20, "exits": 0}, {"year": 1963, "total": 369, "female": 7, "female_pct": 1.9, "peer_types": {"Hereditary": 326, "Hereds given LPs": 5, "Excepted Hereditary": 12, "Life Peer": 26}, "parties": {"Conservative": 145, "Other": 135, "Liberal Democrat": 13, "Crossbench": 60, "Labour": 12, "Non-affiliated": 4}, "ranks": {"Baron / Baroness": 224, "Marquess": 20, "Earl / Countess": 77, "Viscount": 36, "Duke / Duchess": 12}, "age_n": 330, "avg_age": 53.1, "median_age": 51, "over_70_pct": 13.3, "over_80_pct": 7.3, "under_50_pct": 45.2, "edu_n": 223, "eton_pct": 54.3, "clarendon_pct": 74.0, "oxbridge_pct": 8.5, "oxford_pct": 5.4, "cambridge_pct": 3.1, "occ_n": 330, "occ_pcts": {"Law & Judiciary": 5.2, "Business & Finance": 10.0, "Military": 19.4, "Academia & Science": 2.7, "Clergy & Religion": 1.8, "Media, Arts & Writing": 7.6, "Diplomacy & Civil Service": 4.8, "Trade Unions": 0.3, "Medicine & Health": 0.9, "Land & Agriculture": 3.3}, "entrants": 26, "entrants_life": 2, "entrants_hered": 23, "exits": 0}, {"year": 1964, "total": 410, "female": 11, "female_pct": 2.7, "peer_types": {"Hereditary": 347, "Life Peer": 44, "Hereds given LPs": 6, "Excepted Hereditary": 13}, "parties": {"Conservative": 155, "Crossbench": 70, "Other": 142, "Non-affiliated": 5, "Liberal Democrat": 14, "Labour": 24}, "ranks": {"Baron / Baroness": 259, "Marquess": 20, "Earl / Countess": 79, "Viscount": 39, "Duke / Duchess": 13}, "age_n": 368, "avg_age": 54.1, "median_age": 53, "over_70_pct": 13.0, "over_80_pct": 7.6, "under_50_pct": 39.1, "edu_n": 252, "eton_pct": 50.8, "clarendon_pct": 71.4, "oxbridge_pct": 8.7, "oxford_pct": 5.6, "cambridge_pct": 3.2, "occ_n": 367, "occ_pcts": {"Law & Judiciary": 5.4, "Business & Finance": 9.8, "Military": 18.5, "Academia & Science": 3.3, "Clergy & Religion": 1.6, "Media, Arts & Writing": 8.7, "Diplomacy & Civil Service": 4.9, "Trade Unions": 0.8, "Medicine & Health": 0.8, "Land & Agriculture": 3.3}, "entrants": 41, "entrants_life": 18, "entrants_hered": 22, "exits": 0}, {"year": 1965, "total": 437, "female": 14, "female_pct": 3.2, "peer_types": {"Hereditary": 364, "Life Peer": 54, "Hereds given LPs": 6, "Excepted Hereditary": 13}, "parties": {"Conservative": 167, "Crossbench": 79, "Other": 145, "Non-affiliated": 5, "Liberal Democrat": 15, "Labour": 26}, "ranks": {"Baron / Baroness": 282, "Marquess": 20, "Earl / Countess": 79, "Viscount": 43, "Duke / Duchess": 13}, "age_n": 394, "avg_age": 54.7, "median_age": 54, "over_70_pct": 12.7, "over_80_pct": 7.1, "under_50_pct": 34.8, "edu_n": 266, "eton_pct": 49.6, "clarendon_pct": 71.1, "oxbridge_pct": 9.8, "oxford_pct": 5.6, "cambridge_pct": 4.1, "occ_n": 394, "occ_pcts": {"Law & Judiciary": 5.8, "Business & Finance": 9.4, "Military": 17.5, "Academia & Science": 3.8, "Clergy & Religion": 1.5, "Media, Arts & Writing": 9.4, "Diplomacy & Civil Service": 4.8, "Trade Unions": 0.8, "Medicine & Health": 0.8, "Land & Agriculture": 3.3}, "entrants": 27, "entrants_life": 10, "entrants_hered": 17, "exits": 0}, {"year": 1966, "total": 463, "female": 14, "female_pct": 3.0, "peer_types": {"Hereditary": 383, "Life Peer": 61, "Hereds given LPs": 6, "Excepted Hereditary": 13}, "parties": {"Conservative": 175, "Crossbench": 86, "Other": 153, "Non-affiliated": 5, "Liberal Democrat": 15, "Labour": 29}, "ranks": {"Baron / Baroness": 299, "Marquess": 20, "Earl / Countess": 83, "Viscount": 48, "Duke / Duchess": 13}, "age_n": 420, "avg_age": 55.3, "median_age": 54, "over_70_pct": 13.1, "over_80_pct": 6.7, "under_50_pct": 33.1, "edu_n": 284, "eton_pct": 49.3, "clarendon_pct": 71.5, "oxbridge_pct": 10.9, "oxford_pct": 6.3, "cambridge_pct": 4.6, "occ_n": 420, "occ_pcts": {"Law & Judiciary": 6.0, "Business & Finance": 9.8, "Military": 17.4, "Academia & Science": 4.0, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.5, "Diplomacy & Civil Service": 4.5, "Trade Unions": 1.4, "Medicine & Health": 0.7, "Land & Agriculture": 3.3}, "entrants": 26, "entrants_life": 7, "entrants_hered": 19, "exits": 0}, {"year": 1967, "total": 503, "female": 17, "female_pct": 3.4, "peer_types": {"Hereditary": 405, "Life Peer": 77, "Hereds given LPs": 6, "Excepted Hereditary": 15}, "parties": {"Conservative": 187, "Crossbench": 93, "Other": 163, "Non-affiliated": 6, "Liberal Democrat": 19, "Labour": 35}, "ranks": {"Baron / Baroness": 332, "Marquess": 20, "Earl / Countess": 88, "Viscount": 50, "Duke / Duchess": 13}, "age_n": 459, "avg_age": 55.6, "median_age": 55, "over_70_pct": 13.5, "over_80_pct": 7.4, "under_50_pct": 31.4, "edu_n": 308, "eton_pct": 48.1, "clarendon_pct": 69.5, "oxbridge_pct": 11.4, "oxford_pct": 6.5, "cambridge_pct": 4.9, "occ_n": 460, "occ_pcts": {"Law & Judiciary": 5.7, "Business & Finance": 9.6, "Military": 16.7, "Academia & Science": 4.6, "Clergy & Religion": 1.7, "Media, Arts & Writing": 9.1, "Diplomacy & Civil Service": 4.1, "Trade Unions": 1.3, "Medicine & Health": 0.7, "Land & Agriculture": 3.7}, "entrants": 40, "entrants_life": 16, "entrants_hered": 24, "exits": 0}, {"year": 1968, "total": 528, "female": 17, "female_pct": 3.2, "peer_types": {"Hereditary": 424, "Life Peer": 81, "Hereds given LPs": 6, "Excepted Hereditary": 17}, "parties": {"Conservative": 197, "Crossbench": 99, "Other": 170, "Non-affiliated": 6, "Liberal Democrat": 19, "Labour": 37}, "ranks": {"Baron / Baroness": 346, "Marquess": 22, "Earl / Countess": 95, "Viscount": 52, "Duke / Duchess": 13}, "age_n": 482, "avg_age": 56.1, "median_age": 56, "over_70_pct": 14.3, "over_80_pct": 7.3, "under_50_pct": 31.1, "edu_n": 325, "eton_pct": 48.6, "clarendon_pct": 69.5, "oxbridge_pct": 11.4, "oxford_pct": 6.8, "cambridge_pct": 4.6, "occ_n": 484, "occ_pcts": {"Law & Judiciary": 5.8, "Business & Finance": 9.9, "Military": 15.9, "Academia & Science": 4.3, "Clergy & Religion": 1.7, "Media, Arts & Writing": 8.9, "Diplomacy & Civil Service": 4.1, "Trade Unions": 1.2, "Medicine & Health": 0.6, "Land & Agriculture": 3.5}, "entrants": 25, "entrants_life": 4, "entrants_hered": 21, "exits": 0}, {"year": 1969, "total": 550, "female": 18, "female_pct": 3.3, "peer_types": {"Hereditary": 439, "Life Peer": 85, "Hereds given LPs": 6, "Excepted Hereditary": 20}, "parties": {"Conservative": 204, "Crossbench": 105, "Other": 178, "Non-affiliated": 6, "Liberal Democrat": 19, "Labour": 38}, "ranks": {"Baron / Baroness": 355, "Marquess": 23, "Earl / Countess": 103, "Viscount": 55, "Other": 1, "Duke / Duchess": 13}, "age_n": 498, "avg_age": 56.8, "median_age": 57, "over_70_pct": 14.9, "over_80_pct": 7.6, "under_50_pct": 28.7, "edu_n": 337, "eton_pct": 48.1, "clarendon_pct": 68.8, "oxbridge_pct": 11.0, "oxford_pct": 6.5, "cambridge_pct": 4.5, "occ_n": 500, "occ_pcts": {"Law & Judiciary": 5.6, "Business & Finance": 10.2, "Military": 15.8, "Academia & Science": 4.2, "Clergy & Religion": 1.6, "Media, Arts & Writing": 8.8, "Diplomacy & Civil Service": 4.0, "Trade Unions": 1.2, "Medicine & Health": 0.6, "Land & Agriculture": 3.4}, "entrants": 22, "entrants_life": 4, "entrants_hered": 18, "exits": 0}, {"year": 1970, "total": 581, "female": 22, "female_pct": 3.8, "peer_types": {"Hereditary": 457, "Life Peer": 98, "Hereds given LPs": 6, "Excepted Hereditary": 20}, "parties": {"Conservative": 210, "Crossbench": 114, "Labour": 45, "Other": 183, "Non-affiliated": 8, "Liberal Democrat": 21}, "ranks": {"Baron / Baroness": 375, "Marquess": 24, "Earl / Countess": 108, "Viscount": 59, "Other": 1, "Duke / Duchess": 14}, "age_n": 526, "avg_age": 57.7, "median_age": 58, "over_70_pct": 16.5, "over_80_pct": 8.6, "under_50_pct": 27.2, "edu_n": 355, "eton_pct": 48.2, "clarendon_pct": 68.2, "oxbridge_pct": 10.7, "oxford_pct": 6.5, "cambridge_pct": 4.2, "occ_n": 528, "occ_pcts": {"Law & Judiciary": 5.9, "Business & Finance": 9.7, "Military": 15.7, "Academia & Science": 4.2, "Clergy & Religion": 1.5, "Media, Arts & Writing": 8.7, "Diplomacy & Civil Service": 4.0, "Trade Unions": 1.3, "Medicine & Health": 0.6, "Land & Agriculture": 3.8}, "entrants": 31, "entrants_life": 13, "entrants_hered": 18, "exits": 0}, {"year": 1971, "total": 614, "female": 26, "female_pct": 4.2, "peer_types": {"Excepted Hereditary": 25, "Hereditary": 470, "Life Peer": 113, "Hereds given LPs": 6}, "parties": {"Liberal Democrat": 24, "Conservative": 225, "Crossbench": 124, "Labour": 45, "Other": 187, "Non-affiliated": 9}, "ranks": {"Baron / Baroness": 399, "Marquess": 25, "Earl / Countess": 111, "Viscount": 63, "Other": 1, "Duke / Duchess": 15}, "age_n": 553, "avg_age": 58.6, "median_age": 59, "over_70_pct": 18.6, "over_80_pct": 8.5, "under_50_pct": 26.2, "edu_n": 376, "eton_pct": 46.8, "clarendon_pct": 67.0, "oxbridge_pct": 11.2, "oxford_pct": 6.9, "cambridge_pct": 4.3, "occ_n": 555, "occ_pcts": {"Law & Judiciary": 6.1, "Business & Finance": 9.7, "Military": 15.1, "Academia & Science": 4.5, "Clergy & Religion": 1.4, "Media, Arts & Writing": 8.8, "Diplomacy & Civil Service": 4.0, "Trade Unions": 1.3, "Medicine & Health": 0.5, "Land & Agriculture": 4.0}, "entrants": 33, "entrants_life": 15, "entrants_hered": 18, "exits": 0}, {"year": 1972, "total": 635, "female": 28, "female_pct": 4.4, "peer_types": {"Excepted Hereditary": 25, "Hereditary": 485, "Life Peer": 119, "Hereds given LPs": 6}, "parties": {"Liberal Democrat": 24, "Conservative": 236, "Crossbench": 129, "Labour": 45, "Other": 191, "Non-affiliated": 10}, "ranks": {"Baron / Baroness": 413, "Marquess": 26, "Duke / Duchess": 17, "Earl / Countess": 114, "Viscount": 64, "Other": 1}, "age_n": 571, "avg_age": 59.2, "median_age": 60, "over_70_pct": 19.3, "over_80_pct": 8.6, "under_50_pct": 25.6, "edu_n": 391, "eton_pct": 46.8, "clarendon_pct": 66.8, "oxbridge_pct": 11.0, "oxford_pct": 6.9, "cambridge_pct": 4.1, "occ_n": 574, "occ_pcts": {"Law & Judiciary": 6.3, "Business & Finance": 10.1, "Military": 15.0, "Academia & Science": 4.4, "Clergy & Religion": 1.4, "Media, Arts & Writing": 8.5, "Diplomacy & Civil Service": 3.8, "Trade Unions": 1.2, "Medicine & Health": 0.5, "Land & Agriculture": 3.8}, "entrants": 21, "entrants_life": 6, "entrants_hered": 15, "exits": 0}, {"year": 1973, "total": 666, "female": 29, "female_pct": 4.4, "peer_types": {"Excepted Hereditary": 28, "Hereditary": 504, "Life Peer": 126, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 2}, "parties": {"Liberal Democrat": 25, "Conservative": 249, "Crossbench": 135, "Labour": 47, "Other": 197, "Non-affiliated": 11, "Bishops": 2}, "ranks": {"Baron / Baroness": 432, "Marquess": 26, "Duke / Duchess": 20, "Earl / Countess": 116, "Viscount": 69, "Other": 1, "Bishop / Spiritual": 2}, "age_n": 599, "avg_age": 59.5, "median_age": 60, "over_70_pct": 20.5, "over_80_pct": 8.5, "under_50_pct": 23.7, "edu_n": 413, "eton_pct": 46.5, "clarendon_pct": 66.1, "oxbridge_pct": 11.9, "oxford_pct": 7.0, "cambridge_pct": 4.8, "occ_n": 603, "occ_pcts": {"Law & Judiciary": 6.0, "Business & Finance": 10.4, "Military": 14.8, "Academia & Science": 4.5, "Clergy & Religion": 1.3, "Media, Arts & Writing": 8.5, "Diplomacy & Civil Service": 4.0, "Trade Unions": 1.2, "Medicine & Health": 0.7, "Land & Agriculture": 4.0}, "entrants": 31, "entrants_life": 7, "entrants_hered": 22, "exits": 0}, {"year": 1974, "total": 710, "female": 35, "female_pct": 4.9, "peer_types": {"Excepted Hereditary": 30, "Life Peer": 153, "Hereditary": 519, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 2}, "parties": {"Liberal Democrat": 30, "Conservative": 260, "Crossbench": 146, "Labour": 56, "Other": 201, "Non-affiliated": 15, "Bishops": 2}, "ranks": {"Baron / Baroness": 464, "Marquess": 28, "Duke / Duchess": 22, "Earl / Countess": 120, "Viscount": 73, "Other": 1, "Bishop / Spiritual": 2}, "age_n": 641, "avg_age": 60.2, "median_age": 61, "over_70_pct": 23.4, "over_80_pct": 8.3, "under_50_pct": 21.8, "edu_n": 444, "eton_pct": 45.3, "clarendon_pct": 63.7, "oxbridge_pct": 11.9, "oxford_pct": 7.2, "cambridge_pct": 4.7, "occ_n": 645, "occ_pcts": {"Law & Judiciary": 6.0, "Business & Finance": 10.5, "Military": 14.4, "Academia & Science": 4.3, "Clergy & Religion": 1.4, "Media, Arts & Writing": 8.4, "Diplomacy & Civil Service": 4.3, "Trade Unions": 1.4, "Medicine & Health": 0.6, "Land & Agriculture": 3.9}, "entrants": 44, "entrants_life": 27, "entrants_hered": 17, "exits": 0}, {"year": 1975, "total": 757, "female": 39, "female_pct": 5.2, "peer_types": {"Life Peer": 174, "Excepted Hereditary": 34, "Hereditary": 541, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 2}, "parties": {"Conservative": 277, "Liberal Democrat": 33, "Crossbench": 156, "Labour": 65, "Other": 207, "Non-affiliated": 17, "Bishops": 2}, "ranks": {"Earl / Countess": 131, "Baron / Baroness": 498, "Marquess": 28, "Viscount": 75, "Duke / Duchess": 22, "Other": 1, "Bishop / Spiritual": 2}, "age_n": 684, "avg_age": 60.7, "median_age": 61, "over_70_pct": 26.2, "over_80_pct": 8.5, "under_50_pct": 22.4, "edu_n": 474, "eton_pct": 44.7, "clarendon_pct": 62.7, "oxbridge_pct": 11.8, "oxford_pct": 7.2, "cambridge_pct": 4.6, "occ_n": 689, "occ_pcts": {"Law & Judiciary": 6.2, "Business & Finance": 10.3, "Military": 13.8, "Academia & Science": 4.1, "Clergy & Religion": 1.3, "Media, Arts & Writing": 8.4, "Diplomacy & Civil Service": 4.4, "Trade Unions": 1.6, "Medicine & Health": 0.7, "Land & Agriculture": 3.8}, "entrants": 47, "entrants_life": 21, "entrants_hered": 26, "exits": 0}, {"year": 1976, "total": 798, "female": 40, "female_pct": 5.0, "peer_types": {"Life Peer": 196, "Excepted Hereditary": 36, "Hereditary": 558, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 2}, "parties": {"Conservative": 284, "Crossbench": 174, "Labour": 74, "Liberal Democrat": 35, "Other": 210, "Non-affiliated": 19, "Bishops": 2}, "ranks": {"Earl / Countess": 135, "Baron / Baroness": 533, "Marquess": 28, "Viscount": 76, "Duke / Duchess": 23, "Other": 1, "Bishop / Spiritual": 2}, "age_n": 725, "avg_age": 61.4, "median_age": 62, "over_70_pct": 28.1, "over_80_pct": 8.7, "under_50_pct": 20.7, "edu_n": 504, "eton_pct": 42.9, "clarendon_pct": 60.5, "oxbridge_pct": 12.3, "oxford_pct": 7.5, "cambridge_pct": 4.8, "occ_n": 730, "occ_pcts": {"Law & Judiciary": 6.0, "Business & Finance": 10.8, "Military": 13.6, "Academia & Science": 4.1, "Clergy & Religion": 1.4, "Media, Arts & Writing": 8.8, "Diplomacy & Civil Service": 4.4, "Trade Unions": 1.5, "Medicine & Health": 0.8, "Land & Agriculture": 3.7}, "entrants": 41, "entrants_life": 22, "entrants_hered": 19, "exits": 0}, {"year": 1977, "total": 827, "female": 40, "female_pct": 4.8, "peer_types": {"Life Peer": 205, "Excepted Hereditary": 41, "Hereditary": 572, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 3}, "parties": {"Conservative": 295, "Crossbench": 186, "Labour": 76, "Liberal Democrat": 36, "Other": 212, "Non-affiliated": 19, "Bishops": 3}, "ranks": {"Earl / Countess": 137, "Baron / Baroness": 556, "Marquess": 28, "Viscount": 79, "Duke / Duchess": 23, "Other": 1, "Bishop / Spiritual": 3}, "age_n": 753, "avg_age": 62.1, "median_age": 63, "over_70_pct": 30.4, "over_80_pct": 9.0, "under_50_pct": 19.5, "edu_n": 528, "eton_pct": 43.0, "clarendon_pct": 60.6, "oxbridge_pct": 11.9, "oxford_pct": 7.4, "cambridge_pct": 4.5, "occ_n": 759, "occ_pcts": {"Law & Judiciary": 6.2, "Business & Finance": 10.8, "Military": 13.6, "Academia & Science": 4.2, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.1, "Diplomacy & Civil Service": 4.3, "Trade Unions": 1.4, "Medicine & Health": 0.8, "Land & Agriculture": 3.8}, "entrants": 29, "entrants_life": 9, "entrants_hered": 19, "exits": 0}, {"year": 1978, "total": 870, "female": 43, "female_pct": 4.9, "peer_types": {"Life Peer": 229, "Excepted Hereditary": 44, "Hereditary": 587, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 4}, "parties": {"Conservative": 307, "Crossbench": 195, "Labour": 88, "Liberal Democrat": 40, "Other": 215, "Non-affiliated": 21, "Bishops": 4}, "ranks": {"Earl / Countess": 140, "Baron / Baroness": 591, "Marquess": 29, "Viscount": 82, "Duke / Duchess": 23, "Other": 1, "Bishop / Spiritual": 4}, "age_n": 793, "avg_age": 62.6, "median_age": 64, "over_70_pct": 32.4, "over_80_pct": 9.5, "under_50_pct": 18.5, "edu_n": 562, "eton_pct": 41.6, "clarendon_pct": 59.1, "oxbridge_pct": 11.9, "oxford_pct": 7.3, "cambridge_pct": 4.6, "occ_n": 800, "occ_pcts": {"Law & Judiciary": 6.2, "Business & Finance": 10.6, "Military": 13.1, "Academia & Science": 4.8, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.4, "Diplomacy & Civil Service": 4.5, "Trade Unions": 1.8, "Medicine & Health": 1.0, "Land & Agriculture": 3.8}, "entrants": 43, "entrants_life": 24, "entrants_hered": 18, "exits": 0}, {"year": 1979, "total": 916, "female": 49, "female_pct": 5.3, "peer_types": {"Life Peer": 259, "Excepted Hereditary": 47, "Hereditary": 599, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 5}, "parties": {"Conservative": 322, "Crossbench": 210, "Labour": 99, "Liberal Democrat": 42, "Non-affiliated": 23, "Other": 215, "Bishops": 5}, "ranks": {"Earl / Countess": 143, "Baron / Baroness": 627, "Duke / Duchess": 25, "Marquess": 30, "Viscount": 85, "Other": 1, "Bishop / Spiritual": 5}, "age_n": 834, "avg_age": 63.0, "median_age": 64, "over_70_pct": 33.6, "over_80_pct": 10.0, "under_50_pct": 17.4, "edu_n": 597, "eton_pct": 40.5, "clarendon_pct": 57.6, "oxbridge_pct": 11.7, "oxford_pct": 7.2, "cambridge_pct": 4.5, "occ_n": 844, "occ_pcts": {"Law & Judiciary": 6.6, "Business & Finance": 10.3, "Military": 13.0, "Academia & Science": 5.0, "Clergy & Religion": 1.3, "Media, Arts & Writing": 9.5, "Diplomacy & Civil Service": 4.4, "Trade Unions": 1.8, "Medicine & Health": 1.2, "Land & Agriculture": 3.6}, "entrants": 46, "entrants_life": 30, "entrants_hered": 15, "exits": 0}, {"year": 1980, "total": 944, "female": 50, "female_pct": 5.3, "peer_types": {"Life Peer": 273, "Excepted Hereditary": 47, "Hereditary": 613, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 5}, "parties": {"Conservative": 337, "Crossbench": 219, "Labour": 99, "Liberal Democrat": 43, "Non-affiliated": 24, "Other": 217, "Bishops": 5}, "ranks": {"Earl / Countess": 147, "Baron / Baroness": 647, "Duke / Duchess": 26, "Marquess": 31, "Viscount": 87, "Other": 1, "Bishop / Spiritual": 5}, "age_n": 860, "avg_age": 63.9, "median_age": 65, "over_70_pct": 35.9, "over_80_pct": 11.2, "under_50_pct": 15.5, "edu_n": 616, "eton_pct": 39.8, "clarendon_pct": 57.1, "oxbridge_pct": 11.7, "oxford_pct": 7.1, "cambridge_pct": 4.5, "occ_n": 870, "occ_pcts": {"Law & Judiciary": 7.0, "Business & Finance": 10.9, "Military": 12.9, "Academia & Science": 5.1, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.7, "Diplomacy & Civil Service": 4.5, "Trade Unions": 1.7, "Medicine & Health": 1.1, "Land & Agriculture": 3.4}, "entrants": 28, "entrants_life": 14, "entrants_hered": 14, "exits": 0}, {"year": 1981, "total": 980, "female": 54, "female_pct": 5.5, "peer_types": {"Life Peer": 294, "Excepted Hereditary": 48, "Hereditary": 624, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 8}, "parties": {"Conservative": 350, "Crossbench": 231, "Labour": 103, "Liberal Democrat": 45, "Non-affiliated": 24, "Other": 219, "Bishops": 8}, "ranks": {"Earl / Countess": 153, "Baron / Baroness": 672, "Duke / Duchess": 26, "Marquess": 32, "Viscount": 88, "Other": 1, "Bishop / Spiritual": 8}, "age_n": 894, "avg_age": 64.7, "median_age": 66, "over_70_pct": 37.8, "over_80_pct": 12.5, "under_50_pct": 15.1, "edu_n": 641, "eton_pct": 38.7, "clarendon_pct": 56.5, "oxbridge_pct": 11.7, "oxford_pct": 6.9, "cambridge_pct": 4.8, "occ_n": 904, "occ_pcts": {"Law & Judiciary": 7.0, "Business & Finance": 11.2, "Military": 12.7, "Academia & Science": 5.1, "Clergy & Religion": 1.3, "Media, Arts & Writing": 9.7, "Diplomacy & Civil Service": 4.3, "Trade Unions": 1.9, "Medicine & Health": 1.2, "Land & Agriculture": 3.7}, "entrants": 36, "entrants_life": 21, "entrants_hered": 12, "exits": 1}, {"year": 1982, "total": 1007, "female": 55, "female_pct": 5.5, "peer_types": {"Life Peer": 304, "Excepted Hereditary": 50, "Hereditary": 638, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 9}, "parties": {"Conservative": 358, "Crossbench": 242, "Labour": 105, "Liberal Democrat": 44, "Non-affiliated": 24, "Other": 225, "Bishops": 9}, "ranks": {"Earl / Countess": 153, "Baron / Baroness": 694, "Duke / Duchess": 26, "Marquess": 32, "Viscount": 92, "Other": 1, "Bishop / Spiritual": 9}, "age_n": 916, "avg_age": 65.5, "median_age": 67, "over_70_pct": 40.8, "over_80_pct": 13.2, "under_50_pct": 13.4, "edu_n": 656, "eton_pct": 38.7, "clarendon_pct": 56.6, "oxbridge_pct": 12.0, "oxford_pct": 7.3, "cambridge_pct": 4.7, "occ_n": 928, "occ_pcts": {"Law & Judiciary": 7.0, "Business & Finance": 11.0, "Military": 12.6, "Academia & Science": 5.0, "Clergy & Religion": 1.3, "Media, Arts & Writing": 9.8, "Diplomacy & Civil Service": 4.3, "Trade Unions": 1.9, "Medicine & Health": 1.2, "Land & Agriculture": 3.9}, "entrants": 28, "entrants_life": 10, "entrants_hered": 17, "exits": 0}, {"year": 1983, "total": 1062, "female": 58, "female_pct": 5.5, "peer_types": {"Life Peer": 337, "Excepted Hereditary": 54, "Hereditary": 656, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 9}, "parties": {"Conservative": 381, "Other": 234, "Labour": 115, "Crossbench": 250, "Liberal Democrat": 47, "Non-affiliated": 26, "Bishops": 9}, "ranks": {"Baron / Baroness": 735, "Earl / Countess": 159, "Duke / Duchess": 26, "Viscount": 99, "Marquess": 33, "Other": 1, "Bishop / Spiritual": 9}, "age_n": 963, "avg_age": 65.9, "median_age": 67, "over_70_pct": 41.8, "over_80_pct": 14.2, "under_50_pct": 13.2, "edu_n": 694, "eton_pct": 38.0, "clarendon_pct": 55.5, "oxbridge_pct": 12.7, "oxford_pct": 7.6, "cambridge_pct": 5.2, "occ_n": 978, "occ_pcts": {"Law & Judiciary": 7.3, "Business & Finance": 11.3, "Military": 12.1, "Academia & Science": 5.2, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.5, "Diplomacy & Civil Service": 4.2, "Trade Unions": 1.8, "Medicine & Health": 1.2, "Land & Agriculture": 4.0}, "entrants": 55, "entrants_life": 33, "entrants_hered": 22, "exits": 0}, {"year": 1984, "total": 1088, "female": 58, "female_pct": 5.3, "peer_types": {"Life Peer": 343, "Excepted Hereditary": 55, "Hereditary": 671, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 13}, "parties": {"Conservative": 389, "Other": 237, "Labour": 118, "Crossbench": 258, "Liberal Democrat": 47, "Non-affiliated": 26, "Bishops": 13}, "ranks": {"Baron / Baroness": 748, "Earl / Countess": 164, "Duke / Duchess": 27, "Viscount": 101, "Marquess": 34, "Other": 1, "Bishop / Spiritual": 13}, "age_n": 981, "avg_age": 66.6, "median_age": 68, "over_70_pct": 45.3, "over_80_pct": 16.1, "under_50_pct": 12.5, "edu_n": 711, "eton_pct": 38.1, "clarendon_pct": 55.6, "oxbridge_pct": 12.9, "oxford_pct": 7.7, "cambridge_pct": 5.3, "occ_n": 999, "occ_pcts": {"Law & Judiciary": 7.3, "Business & Finance": 11.3, "Military": 11.8, "Academia & Science": 5.1, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.5, "Diplomacy & Civil Service": 4.1, "Trade Unions": 1.8, "Medicine & Health": 1.2, "Land & Agriculture": 4.1}, "entrants": 26, "entrants_life": 6, "entrants_hered": 16, "exits": 0}, {"year": 1985, "total": 1123, "female": 62, "female_pct": 5.5, "peer_types": {"Life Peer": 362, "Excepted Hereditary": 56, "Hereditary": 681, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 18}, "parties": {"Conservative": 402, "Other": 239, "Labour": 123, "Crossbench": 266, "Liberal Democrat": 47, "Non-affiliated": 28, "Bishops": 18}, "ranks": {"Baron / Baroness": 774, "Earl / Countess": 165, "Duke / Duchess": 28, "Viscount": 102, "Marquess": 35, "Other": 1, "Bishop / Spiritual": 18}, "age_n": 1013, "avg_age": 67.3, "median_age": 69, "over_70_pct": 48.3, "over_80_pct": 18.9, "under_50_pct": 12.1, "edu_n": 737, "eton_pct": 37.7, "clarendon_pct": 55.1, "oxbridge_pct": 12.8, "oxford_pct": 7.7, "cambridge_pct": 5.2, "occ_n": 1032, "occ_pcts": {"Law & Judiciary": 7.6, "Business & Finance": 11.4, "Military": 11.7, "Academia & Science": 5.1, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.5, "Diplomacy & Civil Service": 4.0, "Trade Unions": 1.9, "Medicine & Health": 1.2, "Land & Agriculture": 4.3}, "entrants": 35, "entrants_life": 19, "entrants_hered": 11, "exits": 4}, {"year": 1986, "total": 1145, "female": 62, "female_pct": 5.4, "peer_types": {"Life Peer": 369, "Excepted Hereditary": 59, "Hereditary": 692, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 19}, "parties": {"Conservative": 413, "Other": 239, "Labour": 123, "Crossbench": 273, "Liberal Democrat": 49, "Non-affiliated": 29, "Bishops": 19}, "ranks": {"Baron / Baroness": 787, "Earl / Countess": 169, "Duke / Duchess": 29, "Viscount": 105, "Marquess": 35, "Other": 1, "Bishop / Spiritual": 19}, "age_n": 1032, "avg_age": 67.9, "median_age": 70, "over_70_pct": 50.0, "over_80_pct": 20.5, "under_50_pct": 11.9, "edu_n": 757, "eton_pct": 37.4, "clarendon_pct": 55.0, "oxbridge_pct": 12.8, "oxford_pct": 7.8, "cambridge_pct": 5.2, "occ_n": 1054, "occ_pcts": {"Law & Judiciary": 7.7, "Business & Finance": 11.5, "Military": 11.9, "Academia & Science": 5.1, "Clergy & Religion": 1.3, "Media, Arts & Writing": 9.6, "Diplomacy & Civil Service": 4.0, "Trade Unions": 1.9, "Medicine & Health": 1.1, "Land & Agriculture": 4.3}, "entrants": 26, "entrants_life": 8, "entrants_hered": 17, "exits": 21}, {"year": 1987, "total": 1173, "female": 64, "female_pct": 5.5, "peer_types": {"Life Peer": 393, "Excepted Hereditary": 61, "Hereditary": 692, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 21}, "parties": {"Conservative": 429, "Other": 234, "Labour": 129, "Crossbench": 277, "Liberal Democrat": 51, "Non-affiliated": 32, "Bishops": 21}, "ranks": {"Baron / Baroness": 810, "Earl / Countess": 171, "Duke / Duchess": 29, "Viscount": 104, "Marquess": 37, "Other": 1, "Bishop / Spiritual": 21}, "age_n": 1056, "avg_age": 68.3, "median_age": 70, "over_70_pct": 50.3, "over_80_pct": 22.1, "under_50_pct": 11.0, "edu_n": 782, "eton_pct": 36.6, "clarendon_pct": 54.6, "oxbridge_pct": 12.9, "oxford_pct": 7.8, "cambridge_pct": 5.2, "occ_n": 1079, "occ_pcts": {"Law & Judiciary": 8.2, "Business & Finance": 11.9, "Military": 11.7, "Academia & Science": 5.2, "Clergy & Religion": 1.3, "Media, Arts & Writing": 9.9, "Diplomacy & Civil Service": 4.0, "Trade Unions": 1.9, "Medicine & Health": 1.1, "Land & Agriculture": 4.4}, "entrants": 49, "entrants_life": 34, "entrants_hered": 13, "exits": 30}, {"year": 1988, "total": 1173, "female": 65, "female_pct": 5.5, "peer_types": {"Life Peer": 393, "Excepted Hereditary": 63, "Hereditary": 691, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 20}, "parties": {"Conservative": 427, "Other": 228, "Labour": 126, "Crossbench": 286, "Liberal Democrat": 52, "Non-affiliated": 34, "Bishops": 20}, "ranks": {"Baron / Baroness": 808, "Earl / Countess": 173, "Duke / Duchess": 31, "Viscount": 104, "Marquess": 36, "Other": 1, "Bishop / Spiritual": 20}, "age_n": 1055, "avg_age": 68.6, "median_age": 70, "over_70_pct": 51.2, "over_80_pct": 23.4, "under_50_pct": 10.3, "edu_n": 786, "eton_pct": 36.6, "clarendon_pct": 54.6, "oxbridge_pct": 12.6, "oxford_pct": 7.6, "cambridge_pct": 5.1, "occ_n": 1079, "occ_pcts": {"Law & Judiciary": 8.4, "Business & Finance": 11.6, "Military": 11.2, "Academia & Science": 5.2, "Clergy & Religion": 1.4, "Media, Arts & Writing": 10.0, "Diplomacy & Civil Service": 3.8, "Trade Unions": 1.9, "Medicine & Health": 1.0, "Land & Agriculture": 4.5}, "entrants": 30, "entrants_life": 9, "entrants_hered": 19, "exits": 33}, {"year": 1989, "total": 1180, "female": 63, "female_pct": 5.3, "peer_types": {"Life Peer": 387, "Excepted Hereditary": 66, "Hereditary": 699, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 22}, "parties": {"Conservative": 434, "Other": 219, "Labour": 118, "Crossbench": 297, "Liberal Democrat": 52, "Non-affiliated": 38, "Bishops": 22}, "ranks": {"Baron / Baroness": 812, "Earl / Countess": 175, "Duke / Duchess": 29, "Viscount": 104, "Marquess": 37, "Other": 1, "Bishop / Spiritual": 22}, "age_n": 1058, "avg_age": 69.0, "median_age": 70, "over_70_pct": 53.1, "over_80_pct": 24.7, "under_50_pct": 10.4, "edu_n": 791, "eton_pct": 36.8, "clarendon_pct": 55.1, "oxbridge_pct": 12.9, "oxford_pct": 7.7, "cambridge_pct": 5.3, "occ_n": 1084, "occ_pcts": {"Law & Judiciary": 8.6, "Business & Finance": 11.5, "Military": 11.4, "Academia & Science": 5.4, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.5, "Diplomacy & Civil Service": 3.9, "Trade Unions": 1.8, "Medicine & Health": 1.0, "Land & Agriculture": 4.6}, "entrants": 40, "entrants_life": 8, "entrants_hered": 29, "exits": 41}, {"year": 1990, "total": 1183, "female": 71, "female_pct": 6.0, "peer_types": {"Life Peer": 396, "Excepted Hereditary": 70, "Hereditary": 688, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 23}, "parties": {"Conservative": 437, "Other": 209, "Labour": 118, "Crossbench": 304, "Liberal Democrat": 51, "Non-affiliated": 41, "Bishops": 23}, "ranks": {"Baron / Baroness": 820, "Earl / Countess": 172, "Duke / Duchess": 28, "Viscount": 103, "Marquess": 36, "Other": 1, "Bishop / Spiritual": 23}, "age_n": 1058, "avg_age": 69.1, "median_age": 71, "over_70_pct": 52.8, "over_80_pct": 24.9, "under_50_pct": 10.7, "edu_n": 801, "eton_pct": 36.8, "clarendon_pct": 54.4, "oxbridge_pct": 13.0, "oxford_pct": 8.0, "cambridge_pct": 5.4, "occ_n": 1086, "occ_pcts": {"Law & Judiciary": 8.5, "Business & Finance": 12.2, "Military": 10.8, "Academia & Science": 5.8, "Clergy & Religion": 1.3, "Media, Arts & Writing": 9.8, "Diplomacy & Civil Service": 4.0, "Trade Unions": 1.7, "Medicine & Health": 1.2, "Land & Agriculture": 4.9}, "entrants": 44, "entrants_life": 23, "entrants_hered": 19, "exits": 40}, {"year": 1991, "total": 1188, "female": 78, "female_pct": 6.6, "peer_types": {"Life Peer": 405, "Excepted Hereditary": 72, "Hereditary": 680, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 25}, "parties": {"Conservative": 452, "Other": 199, "Labour": 114, "Crossbench": 306, "Liberal Democrat": 48, "Non-affiliated": 44, "Bishops": 25}, "ranks": {"Baron / Baroness": 823, "Earl / Countess": 173, "Duke / Duchess": 27, "Viscount": 103, "Marquess": 36, "Other": 1, "Bishop / Spiritual": 25}, "age_n": 1060, "avg_age": 69.1, "median_age": 70, "over_70_pct": 52.5, "over_80_pct": 25.1, "under_50_pct": 10.6, "edu_n": 810, "eton_pct": 36.4, "clarendon_pct": 53.7, "oxbridge_pct": 13.1, "oxford_pct": 8.0, "cambridge_pct": 5.4, "occ_n": 1090, "occ_pcts": {"Law & Judiciary": 8.3, "Business & Finance": 12.8, "Military": 11.1, "Academia & Science": 6.1, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.9, "Diplomacy & Civil Service": 3.7, "Trade Unions": 1.7, "Medicine & Health": 1.0, "Land & Agriculture": 4.8}, "entrants": 45, "entrants_life": 26, "entrants_hered": 15, "exits": 34}, {"year": 1992, "total": 1222, "female": 79, "female_pct": 6.5, "peer_types": {"Life Peer": 438, "Excepted Hereditary": 74, "Hereditary": 680, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 24}, "parties": {"Conservative": 471, "Labour": 121, "Liberal Democrat": 50, "Other": 190, "Non-affiliated": 49, "Crossbench": 317, "Bishops": 24}, "ranks": {"Baron / Baroness": 851, "Marquess": 37, "Earl / Countess": 178, "Duke / Duchess": 27, "Viscount": 104, "Other": 1, "Bishop / Spiritual": 24}, "age_n": 1094, "avg_age": 69.4, "median_age": 71, "over_70_pct": 52.1, "over_80_pct": 25.5, "under_50_pct": 10.7, "edu_n": 852, "eton_pct": 35.0, "clarendon_pct": 52.3, "oxbridge_pct": 13.4, "oxford_pct": 8.6, "cambridge_pct": 5.2, "occ_n": 1124, "occ_pcts": {"Law & Judiciary": 8.6, "Business & Finance": 12.8, "Military": 10.6, "Academia & Science": 6.0, "Clergy & Religion": 1.3, "Media, Arts & Writing": 9.9, "Diplomacy & Civil Service": 3.6, "Trade Unions": 1.8, "Medicine & Health": 1.2, "Land & Agriculture": 4.7}, "entrants": 68, "entrants_life": 45, "entrants_hered": 22, "exits": 47}, {"year": 1993, "total": 1211, "female": 80, "female_pct": 6.6, "peer_types": {"Life Peer": 429, "Excepted Hereditary": 75, "Hereditary": 677, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 24}, "parties": {"Conservative": 470, "Liberal Democrat": 49, "Labour": 117, "Other": 178, "Non-affiliated": 52, "Crossbench": 321, "Bishops": 24}, "ranks": {"Baron / Baroness": 842, "Marquess": 37, "Earl / Countess": 176, "Duke / Duchess": 26, "Viscount": 105, "Other": 1, "Bishop / Spiritual": 24}, "age_n": 1080, "avg_age": 69.6, "median_age": 70, "over_70_pct": 52.7, "over_80_pct": 26.6, "under_50_pct": 10.5, "edu_n": 857, "eton_pct": 35.7, "clarendon_pct": 52.7, "oxbridge_pct": 13.2, "oxford_pct": 8.5, "cambridge_pct": 5.0, "occ_n": 1116, "occ_pcts": {"Law & Judiciary": 8.3, "Business & Finance": 13.2, "Military": 10.8, "Academia & Science": 6.0, "Clergy & Religion": 1.3, "Media, Arts & Writing": 9.6, "Diplomacy & Civil Service": 3.6, "Trade Unions": 1.7, "Medicine & Health": 1.2, "Land & Agriculture": 4.8}, "entrants": 36, "entrants_life": 14, "entrants_hered": 21, "exits": 45}, {"year": 1994, "total": 1204, "female": 82, "female_pct": 6.8, "peer_types": {"Life Peer": 426, "Excepted Hereditary": 78, "Hereditary": 668, "Hereds given LPs": 6, "Lords Spiritual (Bishops)": 26}, "parties": {"Conservative": 469, "Liberal Democrat": 47, "Labour": 114, "Other": 164, "Non-affiliated": 54, "Crossbench": 330, "Bishops": 26}, "ranks": {"Baron / Baroness": 839, "Marquess": 38, "Earl / Countess": 173, "Duke / Duchess": 26, "Viscount": 101, "Other": 1, "Bishop / Spiritual": 26}, "age_n": 1072, "avg_age": 69.9, "median_age": 71, "over_70_pct": 53.6, "over_80_pct": 28.4, "under_50_pct": 10.5, "edu_n": 859, "eton_pct": 35.0, "clarendon_pct": 52.4, "oxbridge_pct": 13.2, "oxford_pct": 8.5, "cambridge_pct": 5.0, "occ_n": 1109, "occ_pcts": {"Law & Judiciary": 8.5, "Business & Finance": 13.0, "Military": 10.6, "Academia & Science": 6.1, "Clergy & Religion": 1.3, "Media, Arts & Writing": 9.6, "Diplomacy & Civil Service": 3.7, "Trade Unions": 1.7, "Medicine & Health": 1.2, "Land & Agriculture": 4.7}, "entrants": 38, "entrants_life": 17, "entrants_hered": 19, "exits": 40}, {"year": 1995, "total": 1204, "female": 83, "female_pct": 6.9, "peer_types": {"Life Peer": 422, "Excepted Hereditary": 81, "Hereditary": 666, "Lords Spiritual (Bishops)": 29, "Hereds given LPs": 6}, "parties": {"Conservative": 468, "Liberal Democrat": 47, "Labour": 112, "Other": 156, "Non-affiliated": 53, "Crossbench": 339, "Bishops": 29}, "ranks": {"Baron / Baroness": 834, "Marquess": 37, "Earl / Countess": 172, "Duke / Duchess": 28, "Viscount": 103, "Bishop / Spiritual": 29, "Other": 1}, "age_n": 1067, "avg_age": 70.1, "median_age": 71, "over_70_pct": 53.0, "over_80_pct": 29.2, "under_50_pct": 9.7, "edu_n": 856, "eton_pct": 34.9, "clarendon_pct": 52.6, "oxbridge_pct": 12.9, "oxford_pct": 8.1, "cambridge_pct": 5.1, "occ_n": 1107, "occ_pcts": {"Law & Judiciary": 8.9, "Business & Finance": 13.3, "Military": 9.9, "Academia & Science": 6.2, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.2, "Diplomacy & Civil Service": 3.6, "Trade Unions": 1.7, "Medicine & Health": 1.1, "Land & Agriculture": 4.6}, "entrants": 40, "entrants_life": 15, "entrants_hered": 20, "exits": 52}, {"year": 1996, "total": 1210, "female": 88, "female_pct": 7.3, "peer_types": {"Life Peer": 432, "Excepted Hereditary": 84, "Hereditary": 661, "Lords Spiritual (Bishops)": 27, "Hereds given LPs": 6}, "parties": {"Conservative": 470, "Liberal Democrat": 50, "Labour": 107, "Other": 144, "Non-affiliated": 63, "Crossbench": 349, "Bishops": 27}, "ranks": {"Baron / Baroness": 848, "Marquess": 36, "Earl / Countess": 170, "Duke / Duchess": 28, "Viscount": 100, "Bishop / Spiritual": 27, "Other": 1}, "age_n": 1074, "avg_age": 70.2, "median_age": 71, "over_70_pct": 53.3, "over_80_pct": 29.3, "under_50_pct": 8.8, "edu_n": 878, "eton_pct": 34.3, "clarendon_pct": 51.9, "oxbridge_pct": 13.0, "oxford_pct": 8.1, "cambridge_pct": 5.2, "occ_n": 1114, "occ_pcts": {"Law & Judiciary": 9.3, "Business & Finance": 13.0, "Military": 9.9, "Academia & Science": 6.2, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.1, "Diplomacy & Civil Service": 3.9, "Trade Unions": 1.8, "Medicine & Health": 1.3, "Land & Agriculture": 4.3}, "entrants": 58, "entrants_life": 30, "entrants_hered": 25, "exits": 44}, {"year": 1997, "total": 1276, "female": 99, "female_pct": 7.8, "peer_types": {"Life Peer": 510, "Excepted Hereditary": 83, "Hereditary": 650, "Lords Spiritual (Bishops)": 27, "Hereds given LPs": 6}, "parties": {"Liberal Democrat": 58, "Conservative": 487, "Crossbench": 357, "Labour": 140, "Non-affiliated": 73, "Other": 134, "Bishops": 27}, "ranks": {"Baron / Baroness": 918, "Marquess": 37, "Earl / Countess": 168, "Duke / Duchess": 27, "Viscount": 98, "Bishop / Spiritual": 27, "Other": 1}, "age_n": 1141, "avg_age": 69.8, "median_age": 70, "over_70_pct": 51.0, "over_80_pct": 27.2, "under_50_pct": 9.0, "edu_n": 938, "eton_pct": 32.6, "clarendon_pct": 49.9, "oxbridge_pct": 13.4, "oxford_pct": 8.2, "cambridge_pct": 5.5, "occ_n": 1182, "occ_pcts": {"Law & Judiciary": 9.6, "Business & Finance": 13.2, "Military": 9.4, "Academia & Science": 6.0, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.6, "Diplomacy & Civil Service": 3.7, "Trade Unions": 2.1, "Medicine & Health": 1.3, "Land & Agriculture": 4.0}, "entrants": 110, "entrants_life": 91, "entrants_hered": 15, "exits": 45}, {"year": 1998, "total": 1285, "female": 105, "female_pct": 8.2, "peer_types": {"Life Peer": 531, "Excepted Hereditary": 84, "Hereditary": 639, "Lords Spiritual (Bishops)": 25, "Hereds given LPs": 6}, "parties": {"Liberal Democrat": 58, "Conservative": 481, "Crossbench": 365, "Labour": 152, "Non-affiliated": 84, "Other": 120, "Bishops": 25}, "ranks": {"Baron / Baroness": 931, "Marquess": 35, "Earl / Countess": 169, "Duke / Duchess": 27, "Viscount": 97, "Bishop / Spiritual": 25, "Other": 1}, "age_n": 1152, "avg_age": 69.8, "median_age": 70, "over_70_pct": 50.7, "over_80_pct": 26.0, "under_50_pct": 9.5, "edu_n": 951, "eton_pct": 32.2, "clarendon_pct": 49.5, "oxbridge_pct": 13.2, "oxford_pct": 8.0, "cambridge_pct": 5.6, "occ_n": 1196, "occ_pcts": {"Law & Judiciary": 9.8, "Business & Finance": 13.5, "Military": 9.2, "Academia & Science": 5.9, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.8, "Diplomacy & Civil Service": 3.7, "Trade Unions": 2.5, "Medicine & Health": 1.3, "Land & Agriculture": 3.9}, "entrants": 54, "entrants_life": 38, "entrants_hered": 14, "exits": 28}, {"year": 1999, "total": 1333, "female": 119, "female_pct": 8.9, "peer_types": {"Life Peer": 565, "Excepted Hereditary": 87, "Hereditary": 644, "Lords Spiritual (Bishops)": 30, "Hereds given LPs": 7}, "parties": {"Labour": 170, "Liberal Democrat": 63, "Conservative": 493, "Crossbench": 377, "Non-affiliated": 90, "Other": 110, "Bishops": 30}, "ranks": {"Baron / Baroness": 965, "Marquess": 37, "Earl / Countess": 173, "Duke / Duchess": 28, "Viscount": 99, "Bishop / Spiritual": 30, "Other": 1}, "age_n": 1194, "avg_age": 69.9, "median_age": 70, "over_70_pct": 50.6, "over_80_pct": 26.8, "under_50_pct": 8.6, "edu_n": 988, "eton_pct": 31.4, "clarendon_pct": 48.2, "oxbridge_pct": 13.0, "oxford_pct": 7.9, "cambridge_pct": 5.4, "occ_n": 1238, "occ_pcts": {"Law & Judiciary": 9.8, "Business & Finance": 13.6, "Military": 9.0, "Academia & Science": 6.1, "Clergy & Religion": 1.4, "Media, Arts & Writing": 9.8, "Diplomacy & Civil Service": 3.7, "Trade Unions": 2.8, "Medicine & Health": 1.2, "Land & Agriculture": 3.9}, "entrants": 76, "entrants_life": 49, "entrants_hered": 21, "exits": 676}, {"year": 2000, "total": 703, "female": 113, "female_pct": 16.1, "peer_types": {"Life Peer": 583, "Excepted Hereditary": 87, "Lords Spiritual (Bishops)": 25, "Hereds given LPs": 8}, "parties": {"Labour": 180, "Liberal Democrat": 54, "Conservative": 219, "Crossbench": 183, "Non-affiliated": 32, "Other": 10, "Bishops": 25}, "ranks": {"Baron / Baroness": 632, "Marquess": 2, "Earl / Countess": 27, "Viscount": 15, "Bishop / Spiritual": 25, "Duke / Duchess": 2}, "age_n": 673, "avg_age": 67.6, "median_age": 68, "over_70_pct": 43.5, "over_80_pct": 17.8, "under_50_pct": 7.3, "edu_n": 588, "eton_pct": 15.5, "clarendon_pct": 30.1, "oxbridge_pct": 16.3, "oxford_pct": 9.7, "cambridge_pct": 7.0, "occ_n": 671, "occ_pcts": {"Law & Judiciary": 15.8, "Business & Finance": 18.5, "Military": 3.3, "Academia & Science": 9.2, "Clergy & Religion": 1.6, "Media, Arts & Writing": 12.7, "Diplomacy & Civil Service": 3.4, "Trade Unions": 5.2, "Medicine & Health": 1.6, "Land & Agriculture": 2.7}, "entrants": 43, "entrants_life": 40, "entrants_hered": 1, "exits": 18}, {"year": 2001, "total": 731, "female": 118, "female_pct": 16.1, "peer_types": {"Life Peer": 612, "Excepted Hereditary": 87, "Lords Spiritual (Bishops)": 26, "Hereds given LPs": 6}, "parties": {"Conservative": 217, "Liberal Democrat": 59, "Labour": 193, "Crossbench": 192, "Other": 10, "Non-affiliated": 34, "Bishops": 26}, "ranks": {"Baron / Baroness": 659, "Marquess": 2, "Earl / Countess": 27, "Viscount": 15, "Bishop / Spiritual": 26, "Duke / Duchess": 2}, "age_n": 697, "avg_age": 67.9, "median_age": 68, "over_70_pct": 43.8, "over_80_pct": 17.6, "under_50_pct": 6.0, "edu_n": 607, "eton_pct": 15.0, "clarendon_pct": 29.5, "oxbridge_pct": 16.0, "oxford_pct": 9.4, "cambridge_pct": 6.9, "occ_n": 695, "occ_pcts": {"Law & Judiciary": 15.3, "Business & Finance": 18.7, "Military": 3.5, "Academia & Science": 9.6, "Clergy & Religion": 1.3, "Media, Arts & Writing": 13.1, "Diplomacy & Civil Service": 3.3, "Trade Unions": 5.2, "Medicine & Health": 1.9, "Land & Agriculture": 2.4}, "entrants": 47, "entrants_life": 43, "entrants_hered": 1, "exits": 28}, {"year": 2002, "total": 712, "female": 117, "female_pct": 16.4, "peer_types": {"Life Peer": 593, "Excepted Hereditary": 86, "Lords Spiritual (Bishops)": 29, "Hereds given LPs": 4}, "parties": {"Conservative": 211, "Liberal Democrat": 58, "Labour": 181, "Crossbench": 190, "Other": 10, "Non-affiliated": 33, "Bishops": 29}, "ranks": {"Baron / Baroness": 639, "Marquess": 2, "Earl / Countess": 25, "Viscount": 15, "Bishop / Spiritual": 29, "Duke / Duchess": 2}, "age_n": 675, "avg_age": 68.4, "median_age": 68, "over_70_pct": 46.1, "over_80_pct": 17.6, "under_50_pct": 5.5, "edu_n": 592, "eton_pct": 14.5, "clarendon_pct": 29.4, "oxbridge_pct": 16.2, "oxford_pct": 9.3, "cambridge_pct": 7.3, "occ_n": 673, "occ_pcts": {"Law & Judiciary": 15.8, "Business & Finance": 19.2, "Military": 3.3, "Academia & Science": 10.0, "Clergy & Religion": 1.5, "Media, Arts & Writing": 12.2, "Diplomacy & Civil Service": 3.4, "Trade Unions": 4.9, "Medicine & Health": 1.9, "Land & Agriculture": 2.5}, "entrants": 9, "entrants_life": 3, "entrants_hered": 0, "exits": 24}, {"year": 2003, "total": 697, "female": 113, "female_pct": 16.2, "peer_types": {"Life Peer": 577, "Excepted Hereditary": 87, "Lords Spiritual (Bishops)": 29, "Hereds given LPs": 4}, "parties": {"Conservative": 203, "Liberal Democrat": 58, "Labour": 178, "Crossbench": 187, "Other": 9, "Non-affiliated": 33, "Bishops": 29}, "ranks": {"Baron / Baroness": 623, "Marquess": 2, "Earl / Countess": 25, "Viscount": 16, "Bishop / Spiritual": 29, "Duke / Duchess": 2}, "age_n": 661, "avg_age": 68.9, "median_age": 69, "over_70_pct": 47.7, "over_80_pct": 18.3, "under_50_pct": 4.8, "edu_n": 579, "eton_pct": 14.5, "clarendon_pct": 29.0, "oxbridge_pct": 15.9, "oxford_pct": 9.2, "cambridge_pct": 7.1, "occ_n": 658, "occ_pcts": {"Law & Judiciary": 16.0, "Business & Finance": 18.7, "Military": 3.5, "Academia & Science": 9.7, "Clergy & Religion": 1.5, "Media, Arts & Writing": 12.2, "Diplomacy & Civil Service": 3.5, "Trade Unions": 5.0, "Medicine & Health": 2.0, "Land & Agriculture": 2.7}, "entrants": 9, "entrants_life": 2, "entrants_hered": 2, "exits": 27}, {"year": 2004, "total": 722, "female": 128, "female_pct": 17.7, "peer_types": {"Life Peer": 608, "Excepted Hereditary": 86, "Lords Spiritual (Bishops)": 24, "Hereds given LPs": 4}, "parties": {"Conservative": 203, "Liberal Democrat": 61, "Labour": 193, "Crossbench": 198, "Other": 8, "Non-affiliated": 35, "Bishops": 24}, "ranks": {"Baron / Baroness": 654, "Marquess": 2, "Earl / Countess": 25, "Viscount": 15, "Bishop / Spiritual": 24, "Duke / Duchess": 2}, "age_n": 688, "avg_age": 68.8, "median_age": 68, "over_70_pct": 46.2, "over_80_pct": 17.2, "under_50_pct": 4.7, "edu_n": 605, "eton_pct": 14.0, "clarendon_pct": 27.4, "oxbridge_pct": 16.5, "oxford_pct": 9.3, "cambridge_pct": 7.6, "occ_n": 685, "occ_pcts": {"Law & Judiciary": 14.9, "Business & Finance": 18.7, "Military": 3.5, "Academia & Science": 9.9, "Clergy & Religion": 1.9, "Media, Arts & Writing": 12.1, "Diplomacy & Civil Service": 3.6, "Trade Unions": 5.4, "Medicine & Health": 2.0, "Land & Agriculture": 2.6}, "entrants": 52, "entrants_life": 50, "entrants_hered": 1, "exits": 24}, {"year": 2005, "total": 743, "female": 137, "female_pct": 18.4, "peer_types": {"Life Peer": 627, "Excepted Hereditary": 87, "Lords Spiritual (Bishops)": 25, "Hereds given LPs": 4}, "parties": {"Conservative": 204, "Liberal Democrat": 63, "Labour": 202, "Non-affiliated": 37, "Crossbench": 204, "Other": 8, "Bishops": 25}, "ranks": {"Baron / Baroness": 672, "Marquess": 2, "Earl / Countess": 25, "Viscount": 17, "Bishop / Spiritual": 25, "Duke / Duchess": 2}, "age_n": 711, "avg_age": 68.8, "median_age": 68, "over_70_pct": 45.7, "over_80_pct": 16.0, "under_50_pct": 4.2, "edu_n": 631, "eton_pct": 13.5, "clarendon_pct": 26.8, "oxbridge_pct": 16.5, "oxford_pct": 9.5, "cambridge_pct": 7.3, "occ_n": 709, "occ_pcts": {"Law & Judiciary": 14.7, "Business & Finance": 17.9, "Military": 3.7, "Academia & Science": 10.2, "Clergy & Religion": 2.1, "Media, Arts & Writing": 11.4, "Diplomacy & Civil Service": 3.7, "Trade Unions": 4.8, "Medicine & Health": 2.0, "Land & Agriculture": 2.5}, "entrants": 45, "entrants_life": 41, "entrants_hered": 3, "exits": 23}, {"year": 2006, "total": 756, "female": 143, "female_pct": 18.9, "peer_types": {"Life Peer": 645, "Excepted Hereditary": 84, "Hereds given LPs": 3, "Lords Spiritual (Bishops)": 24}, "parties": {"Conservative": 203, "Liberal Democrat": 68, "Labour": 202, "Non-affiliated": 38, "Crossbench": 211, "Other": 10, "Bishops": 24}, "ranks": {"Baron / Baroness": 686, "Marquess": 2, "Earl / Countess": 25, "Viscount": 17, "Bishop / Spiritual": 24, "Duke / Duchess": 2}, "age_n": 723, "avg_age": 69.0, "median_age": 69, "over_70_pct": 46.5, "over_80_pct": 16.9, "under_50_pct": 4.3, "edu_n": 642, "eton_pct": 12.9, "clarendon_pct": 26.2, "oxbridge_pct": 16.7, "oxford_pct": 9.3, "cambridge_pct": 7.6, "occ_n": 721, "occ_pcts": {"Law & Judiciary": 14.3, "Business & Finance": 17.5, "Military": 3.6, "Academia & Science": 10.4, "Clergy & Religion": 2.1, "Media, Arts & Writing": 11.4, "Diplomacy & Civil Service": 3.5, "Trade Unions": 4.7, "Medicine & Health": 1.9, "Land & Agriculture": 2.4}, "entrants": 38, "entrants_life": 35, "entrants_hered": 0, "exits": 18}, {"year": 2007, "total": 760, "female": 149, "female_pct": 19.6, "peer_types": {"Life Peer": 648, "Excepted Hereditary": 84, "Hereds given LPs": 3, "Lords Spiritual (Bishops)": 25}, "parties": {"Conservative": 200, "Liberal Democrat": 70, "Labour": 199, "Non-affiliated": 41, "Crossbench": 215, "Other": 10, "Bishops": 25}, "ranks": {"Baron / Baroness": 688, "Marquess": 2, "Earl / Countess": 26, "Viscount": 17, "Bishop / Spiritual": 25, "Duke / Duchess": 2}, "age_n": 725, "avg_age": 69.3, "median_age": 69, "over_70_pct": 48.0, "over_80_pct": 17.7, "under_50_pct": 4.1, "edu_n": 644, "eton_pct": 13.0, "clarendon_pct": 26.1, "oxbridge_pct": 17.4, "oxford_pct": 10.1, "cambridge_pct": 7.8, "occ_n": 722, "occ_pcts": {"Law & Judiciary": 13.9, "Business & Finance": 18.1, "Military": 3.2, "Academia & Science": 10.5, "Clergy & Religion": 2.1, "Media, Arts & Writing": 11.4, "Diplomacy & Civil Service": 3.7, "Trade Unions": 4.6, "Medicine & Health": 1.8, "Land & Agriculture": 2.2}, "entrants": 22, "entrants_life": 19, "entrants_hered": 1, "exits": 20}, {"year": 2008, "total": 754, "female": 150, "female_pct": 19.9, "peer_types": {"Life Peer": 641, "Excepted Hereditary": 85, "Hereds given LPs": 2, "Lords Spiritual (Bishops)": 26}, "parties": {"Conservative": 193, "Liberal Democrat": 69, "Labour": 197, "Non-affiliated": 43, "Crossbench": 216, "Other": 10, "Bishops": 26}, "ranks": {"Baron / Baroness": 681, "Marquess": 2, "Earl / Countess": 26, "Viscount": 17, "Bishop / Spiritual": 26, "Duke / Duchess": 2}, "age_n": 719, "avg_age": 69.7, "median_age": 70, "over_70_pct": 50.5, "over_80_pct": 17.9, "under_50_pct": 4.2, "edu_n": 638, "eton_pct": 13.2, "clarendon_pct": 25.5, "oxbridge_pct": 17.4, "oxford_pct": 10.0, "cambridge_pct": 7.8, "occ_n": 716, "occ_pcts": {"Law & Judiciary": 13.7, "Business & Finance": 18.3, "Military": 3.2, "Academia & Science": 10.6, "Clergy & Religion": 2.1, "Media, Arts & Writing": 11.0, "Diplomacy & Civil Service": 3.6, "Trade Unions": 4.6, "Medicine & Health": 1.8, "Land & Agriculture": 2.5}, "entrants": 14, "entrants_life": 10, "entrants_hered": 1, "exits": 21}, {"year": 2009, "total": 751, "female": 150, "female_pct": 20.0, "peer_types": {"Life Peer": 634, "Excepted Hereditary": 85, "Hereds given LPs": 2, "Lords Spiritual (Bishops)": 30}, "parties": {"Conservative": 188, "Liberal Democrat": 65, "Labour": 193, "Non-affiliated": 46, "Crossbench": 220, "Other": 9, "Bishops": 30}, "ranks": {"Baron / Baroness": 674, "Marquess": 2, "Earl / Countess": 26, "Viscount": 17, "Bishop / Spiritual": 30, "Duke / Duchess": 2}, "age_n": 715, "avg_age": 70.3, "median_age": 70, "over_70_pct": 51.7, "over_80_pct": 18.7, "under_50_pct": 3.5, "edu_n": 633, "eton_pct": 13.4, "clarendon_pct": 25.8, "oxbridge_pct": 18.0, "oxford_pct": 10.3, "cambridge_pct": 8.2, "occ_n": 712, "occ_pcts": {"Law & Judiciary": 13.9, "Business & Finance": 18.5, "Military": 3.1, "Academia & Science": 10.7, "Clergy & Religion": 2.0, "Media, Arts & Writing": 11.2, "Diplomacy & Civil Service": 3.7, "Trade Unions": 4.5, "Medicine & Health": 1.8, "Land & Agriculture": 2.5}, "entrants": 18, "entrants_life": 10, "entrants_hered": 1, "exits": 26}, {"year": 2010, "total": 810, "female": 173, "female_pct": 21.4, "peer_types": {"Life Peer": 696, "Excepted Hereditary": 85, "Hereds given LPs": 2, "Lords Spiritual (Bishops)": 27}, "parties": {"Conservative": 205, "Liberal Democrat": 76, "Labour": 218, "Non-affiliated": 50, "Crossbench": 224, "Other": 10, "Bishops": 27}, "ranks": {"Baron / Baroness": 735, "Marquess": 3, "Earl / Countess": 26, "Viscount": 17, "Bishop / Spiritual": 27, "Duke / Duchess": 2}, "age_n": 768, "avg_age": 69.9, "median_age": 70, "over_70_pct": 50.3, "over_80_pct": 18.1, "under_50_pct": 3.8, "edu_n": 679, "eton_pct": 12.7, "clarendon_pct": 24.7, "oxbridge_pct": 18.3, "oxford_pct": 10.3, "cambridge_pct": 8.4, "occ_n": 767, "occ_pcts": {"Law & Judiciary": 13.6, "Business & Finance": 17.7, "Military": 2.7, "Academia & Science": 10.4, "Clergy & Religion": 2.0, "Media, Arts & Writing": 11.5, "Diplomacy & Civil Service": 3.9, "Trade Unions": 5.3, "Medicine & Health": 2.1, "Land & Agriculture": 2.5}, "entrants": 85, "entrants_life": 80, "entrants_hered": 1, "exits": 29}, {"year": 2011, "total": 828, "female": 181, "female_pct": 21.9, "peer_types": {"Life Peer": 720, "Excepted Hereditary": 85, "Lords Spiritual (Bishops)": 23}, "parties": {"Liberal Democrat": 85, "Conservative": 207, "Labour": 223, "Non-affiliated": 52, "Crossbench": 226, "Other": 12, "Bishops": 23}, "ranks": {"Baron / Baroness": 757, "Marquess": 3, "Earl / Countess": 26, "Viscount": 17, "Bishop / Spiritual": 23, "Duke / Duchess": 2}, "age_n": 786, "avg_age": 70.1, "median_age": 70, "over_70_pct": 52.0, "over_80_pct": 19.0, "under_50_pct": 3.3, "edu_n": 692, "eton_pct": 12.1, "clarendon_pct": 24.9, "oxbridge_pct": 18.1, "oxford_pct": 10.3, "cambridge_pct": 8.1, "occ_n": 785, "occ_pcts": {"Law & Judiciary": 13.0, "Business & Finance": 18.1, "Military": 3.1, "Academia & Science": 10.4, "Clergy & Religion": 1.9, "Media, Arts & Writing": 11.5, "Diplomacy & Civil Service": 3.8, "Trade Unions": 5.5, "Medicine & Health": 2.0, "Land & Agriculture": 2.4}, "entrants": 47, "entrants_life": 43, "entrants_hered": 3, "exits": 15}, {"year": 2012, "total": 820, "female": 182, "female_pct": 22.2, "peer_types": {"Life Peer": 714, "Excepted Hereditary": 82, "Lords Spiritual (Bishops)": 24}, "parties": {"Liberal Democrat": 84, "Conservative": 205, "Labour": 221, "Non-affiliated": 52, "Crossbench": 222, "Other": 12, "Bishops": 24}, "ranks": {"Baron / Baroness": 750, "Marquess": 3, "Earl / Countess": 24, "Viscount": 17, "Bishop / Spiritual": 24, "Duke / Duchess": 2}, "age_n": 778, "avg_age": 70.9, "median_age": 71, "over_70_pct": 56.0, "over_80_pct": 21.5, "under_50_pct": 2.8, "edu_n": 684, "eton_pct": 11.8, "clarendon_pct": 24.7, "oxbridge_pct": 18.4, "oxford_pct": 10.5, "cambridge_pct": 8.2, "occ_n": 777, "occ_pcts": {"Law & Judiciary": 12.9, "Business & Finance": 18.3, "Military": 3.1, "Academia & Science": 10.7, "Clergy & Religion": 1.7, "Media, Arts & Writing": 11.7, "Diplomacy & Civil Service": 3.9, "Trade Unions": 5.5, "Medicine & Health": 2.1, "Land & Agriculture": 2.2}, "entrants": 7, "entrants_life": 4, "entrants_hered": 0, "exits": 23}, {"year": 2013, "total": 840, "female": 193, "female_pct": 23.0, "peer_types": {"Life Peer": 731, "Excepted Hereditary": 83, "Lords Spiritual (Bishops)": 26}, "parties": {"Liberal Democrat": 91, "Conservative": 216, "Labour": 216, "Non-affiliated": 53, "Crossbench": 225, "Other": 13, "Bishops": 26}, "ranks": {"Baron / Baroness": 768, "Marquess": 3, "Earl / Countess": 23, "Viscount": 18, "Bishop / Spiritual": 26, "Duke / Duchess": 2}, "age_n": 796, "avg_age": 71.1, "median_age": 71, "over_70_pct": 58.2, "over_80_pct": 22.4, "under_50_pct": 3.3, "edu_n": 703, "eton_pct": 12.4, "clarendon_pct": 24.8, "oxbridge_pct": 18.3, "oxford_pct": 10.5, "cambridge_pct": 8.1, "occ_n": 796, "occ_pcts": {"Law & Judiciary": 12.2, "Business & Finance": 19.2, "Military": 3.1, "Academia & Science": 10.1, "Clergy & Religion": 1.8, "Media, Arts & Writing": 11.4, "Diplomacy & Civil Service": 4.1, "Trade Unions": 5.4, "Medicine & Health": 1.9, "Land & Agriculture": 2.0}, "entrants": 43, "entrants_life": 37, "entrants_hered": 2, "exits": 19}, {"year": 2014, "total": 857, "female": 204, "female_pct": 23.8, "peer_types": {"Life Peer": 747, "Excepted Hereditary": 84, "Lords Spiritual (Bishops)": 26}, "parties": {"Liberal Democrat": 97, "Conservative": 220, "Labour": 215, "Non-affiliated": 56, "Crossbench": 229, "Other": 14, "Bishops": 26}, "ranks": {"Baron / Baroness": 783, "Marquess": 3, "Earl / Countess": 24, "Viscount": 18, "Duke / Duchess": 3, "Bishop / Spiritual": 26}, "age_n": 807, "avg_age": 71.5, "median_age": 72, "over_70_pct": 59.7, "over_80_pct": 23.5, "under_50_pct": 2.9, "edu_n": 708, "eton_pct": 11.7, "clarendon_pct": 23.7, "oxbridge_pct": 18.2, "oxford_pct": 10.6, "cambridge_pct": 7.9, "occ_n": 807, "occ_pcts": {"Law & Judiciary": 11.6, "Business & Finance": 19.6, "Military": 3.1, "Academia & Science": 10.0, "Clergy & Religion": 1.7, "Media, Arts & Writing": 11.4, "Diplomacy & Civil Service": 4.1, "Trade Unions": 5.5, "Medicine & Health": 1.9, "Land & Agriculture": 2.0}, "entrants": 36, "entrants_life": 27, "entrants_hered": 2, "exits": 25}, {"year": 2015, "total": 896, "female": 223, "female_pct": 24.9, "peer_types": {"Life Peer": 791, "Excepted Hereditary": 82, "Lords Spiritual (Bishops)": 23}, "parties": {"Liberal Democrat": 107, "Conservative": 243, "Labour": 220, "Non-affiliated": 59, "Crossbench": 231, "Other": 13, "Bishops": 23}, "ranks": {"Baron / Baroness": 824, "Marquess": 3, "Viscount": 18, "Earl / Countess": 25, "Duke / Duchess": 3, "Bishop / Spiritual": 23}, "age_n": 846, "avg_age": 71.5, "median_age": 72, "over_70_pct": 59.0, "over_80_pct": 24.0, "under_50_pct": 3.9, "edu_n": 743, "eton_pct": 11.0, "clarendon_pct": 22.7, "oxbridge_pct": 19.0, "oxford_pct": 11.3, "cambridge_pct": 7.9, "occ_n": 843, "occ_pcts": {"Law & Judiciary": 11.4, "Business & Finance": 19.5, "Military": 2.8, "Academia & Science": 10.1, "Clergy & Religion": 1.8, "Media, Arts & Writing": 11.3, "Diplomacy & Civil Service": 4.0, "Trade Unions": 5.2, "Medicine & Health": 1.8, "Land & Agriculture": 1.9}, "entrants": 64, "entrants_life": 58, "entrants_hered": 4, "exits": 53}, {"year": 2016, "total": 862, "female": 226, "female_pct": 26.2, "peer_types": {"Life Peer": 760, "Excepted Hereditary": 80, "Lords Spiritual (Bishops)": 22}, "parties": {"Liberal Democrat": 101, "Conservative": 236, "Labour": 211, "Non-affiliated": 58, "Crossbench": 221, "Other": 13, "Bishops": 22}, "ranks": {"Baron / Baroness": 790, "Marquess": 3, "Viscount": 17, "Earl / Countess": 27, "Duke / Duchess": 3, "Bishop / Spiritual": 22}, "age_n": 813, "avg_age": 71.3, "median_age": 72, "over_70_pct": 60.1, "over_80_pct": 22.8, "under_50_pct": 3.9, "edu_n": 718, "eton_pct": 11.4, "clarendon_pct": 23.0, "oxbridge_pct": 18.8, "oxford_pct": 11.0, "cambridge_pct": 8.1, "occ_n": 809, "occ_pcts": {"Law & Judiciary": 10.9, "Business & Finance": 19.2, "Military": 2.7, "Academia & Science": 10.0, "Clergy & Religion": 1.6, "Media, Arts & Writing": 10.8, "Diplomacy & Civil Service": 4.3, "Trade Unions": 5.3, "Medicine & Health": 1.7, "Land & Agriculture": 1.7}, "entrants": 19, "entrants_life": 16, "entrants_hered": 2, "exits": 35}, {"year": 2017, "total": 838, "female": 222, "female_pct": 26.5, "peer_types": {"Life Peer": 736, "Excepted Hereditary": 79, "Lords Spiritual (Bishops)": 23}, "parties": {"Liberal Democrat": 95, "Conservative": 232, "Labour": 204, "Non-affiliated": 58, "Crossbench": 213, "Other": 13, "Bishops": 23}, "ranks": {"Baron / Baroness": 766, "Marquess": 3, "Viscount": 17, "Earl / Countess": 26, "Duke / Duchess": 3, "Bishop / Spiritual": 23}, "age_n": 789, "avg_age": 71.5, "median_age": 73, "over_70_pct": 61.3, "over_80_pct": 22.9, "under_50_pct": 3.7, "edu_n": 696, "eton_pct": 11.2, "clarendon_pct": 22.8, "oxbridge_pct": 18.8, "oxford_pct": 11.1, "cambridge_pct": 8.2, "occ_n": 784, "occ_pcts": {"Law & Judiciary": 10.6, "Business & Finance": 19.0, "Military": 2.9, "Academia & Science": 9.9, "Clergy & Religion": 1.8, "Media, Arts & Writing": 10.3, "Diplomacy & Civil Service": 4.0, "Trade Unions": 5.5, "Medicine & Health": 1.8, "Land & Agriculture": 1.5}, "entrants": 11, "entrants_life": 9, "entrants_hered": 1, "exits": 34}, {"year": 2018, "total": 825, "female": 223, "female_pct": 27.0, "peer_types": {"Life Peer": 722, "Excepted Hereditary": 80, "Lords Spiritual (Bishops)": 23}, "parties": {"Conservative": 230, "Liberal Democrat": 94, "Non-affiliated": 58, "Labour": 201, "Crossbench": 206, "Other": 13, "Bishops": 23}, "ranks": {"Baron / Baroness": 754, "Marquess": 2, "Viscount": 17, "Earl / Countess": 26, "Duke / Duchess": 3, "Bishop / Spiritual": 23}, "age_n": 780, "avg_age": 71.9, "median_age": 73, "over_70_pct": 62.9, "over_80_pct": 24.2, "under_50_pct": 3.2, "edu_n": 688, "eton_pct": 10.9, "clarendon_pct": 22.8, "oxbridge_pct": 19.2, "oxford_pct": 11.2, "cambridge_pct": 8.4, "occ_n": 774, "occ_pcts": {"Law & Judiciary": 10.6, "Business & Finance": 19.0, "Military": 2.7, "Academia & Science": 9.7, "Clergy & Religion": 1.8, "Media, Arts & Writing": 10.3, "Diplomacy & Civil Service": 3.9, "Trade Unions": 5.6, "Medicine & Health": 1.8, "Land & Agriculture": 1.6}, "entrants": 21, "entrants_life": 16, "entrants_hered": 3, "exits": 30}, {"year": 2019, "total": 817, "female": 225, "female_pct": 27.5, "peer_types": {"Life Peer": 717, "Excepted Hereditary": 76, "Lords Spiritual (Bishops)": 24}, "parties": {"Conservative": 232, "Liberal Democrat": 92, "Non-affiliated": 57, "Labour": 194, "Crossbench": 204, "Other": 14, "Bishops": 24}, "ranks": {"Baron / Baroness": 746, "Marquess": 2, "Viscount": 17, "Earl / Countess": 25, "Duke / Duchess": 3, "Bishop / Spiritual": 24}, "age_n": 769, "avg_age": 72.2, "median_age": 73, "over_70_pct": 63.3, "over_80_pct": 25.7, "under_50_pct": 3.1, "edu_n": 681, "eton_pct": 10.3, "clarendon_pct": 21.9, "oxbridge_pct": 19.4, "oxford_pct": 11.5, "cambridge_pct": 8.2, "occ_n": 761, "occ_pcts": {"Law & Judiciary": 10.5, "Business & Finance": 19.2, "Military": 2.6, "Academia & Science": 9.5, "Clergy & Religion": 1.8, "Media, Arts & Writing": 10.1, "Diplomacy & Civil Service": 3.5, "Trade Unions": 5.3, "Medicine & Health": 1.8, "Land & Agriculture": 1.4}, "entrants": 22, "entrants_life": 20, "entrants_hered": 0, "exits": 27}, {"year": 2020, "total": 837, "female": 231, "female_pct": 27.6, "peer_types": {"Life Peer": 738, "Excepted Hereditary": 75, "Lords Spiritual (Bishops)": 24}, "parties": {"Conservative": 245, "Liberal Democrat": 91, "Non-affiliated": 64, "Labour": 191, "Crossbench": 207, "Other": 15, "Bishops": 24}, "ranks": {"Baron / Baroness": 768, "Marquess": 2, "Viscount": 16, "Earl / Countess": 24, "Duke / Duchess": 3, "Bishop / Spiritual": 24}, "age_n": 781, "avg_age": 72.2, "median_age": 74, "over_70_pct": 62.9, "over_80_pct": 26.1, "under_50_pct": 3.2, "edu_n": 695, "eton_pct": 10.1, "clarendon_pct": 21.7, "oxbridge_pct": 19.9, "oxford_pct": 11.9, "cambridge_pct": 8.2, "occ_n": 772, "occ_pcts": {"Law & Judiciary": 11.0, "Business & Finance": 19.7, "Military": 2.7, "Academia & Science": 9.1, "Clergy & Religion": 2.1, "Media, Arts & Writing": 10.2, "Diplomacy & Civil Service": 3.6, "Trade Unions": 5.2, "Medicine & Health": 1.7, "Land & Agriculture": 1.4}, "entrants": 47, "entrants_life": 45, "entrants_hered": 0, "exits": 36}, {"year": 2021, "total": 828, "female": 233, "female_pct": 28.1, "peer_types": {"Life Peer": 726, "Excepted Hereditary": 74, "Lords Spiritual (Bishops)": 28}, "parties": {"Conservative": 246, "Liberal Democrat": 86, "Non-affiliated": 61, "Labour": 189, "Crossbench": 203, "Other": 15, "Bishops": 28}, "ranks": {"Baron / Baroness": 756, "Marquess": 2, "Viscount": 16, "Earl / Countess": 23, "Duke / Duchess": 3, "Bishop / Spiritual": 28}, "age_n": 774, "avg_age": 72.7, "median_age": 74, "over_70_pct": 64.6, "over_80_pct": 28.3, "under_50_pct": 2.7, "edu_n": 687, "eton_pct": 10.2, "clarendon_pct": 22.3, "oxbridge_pct": 19.9, "oxford_pct": 11.6, "cambridge_pct": 8.6, "occ_n": 764, "occ_pcts": {"Law & Judiciary": 11.1, "Business & Finance": 19.6, "Military": 2.9, "Academia & Science": 9.2, "Clergy & Religion": 2.0, "Media, Arts & Writing": 10.7, "Diplomacy & Civil Service": 3.8, "Trade Unions": 5.2, "Medicine & Health": 1.7, "Land & Agriculture": 1.6}, "entrants": 27, "entrants_life": 20, "entrants_hered": 3, "exits": 30}, {"year": 2022, "total": 838, "female": 241, "female_pct": 28.8, "peer_types": {"Life Peer": 738, "Excepted Hereditary": 73, "Lords Spiritual (Bishops)": 27}, "parties": {"Conservative": 255, "Liberal Democrat": 84, "Non-affiliated": 66, "Labour": 187, "Crossbench": 203, "Other": 16, "Bishops": 27}, "ranks": {"Baron / Baroness": 769, "Marquess": 2, "Viscount": 14, "Earl / Countess": 23, "Duke / Duchess": 3, "Bishop / Spiritual": 27}, "age_n": 787, "avg_age": 73.1, "median_age": 74, "over_70_pct": 65.1, "over_80_pct": 30.9, "under_50_pct": 2.8, "edu_n": 693, "eton_pct": 9.8, "clarendon_pct": 21.2, "oxbridge_pct": 20.1, "oxford_pct": 12.0, "cambridge_pct": 8.4, "occ_n": 774, "occ_pcts": {"Law & Judiciary": 11.2, "Business & Finance": 19.8, "Military": 2.8, "Academia & Science": 9.2, "Clergy & Religion": 2.2, "Media, Arts & Writing": 11.1, "Diplomacy & Civil Service": 3.7, "Trade Unions": 5.4, "Medicine & Health": 1.7, "Land & Agriculture": 1.7}, "entrants": 40, "entrants_life": 33, "entrants_hered": 3, "exits": 38}, {"year": 2023, "total": 822, "female": 242, "female_pct": 29.4, "peer_types": {"Life Peer": 727, "Excepted Hereditary": 66, "Lords Spiritual (Bishops)": 29}, "parties": {"Conservative": 247, "Non-affiliated": 65, "Labour": 184, "Liberal Democrat": 83, "Crossbench": 198, "Other": 16, "Bishops": 29}, "ranks": {"Baron / Baroness": 754, "Marquess": 1, "Viscount": 13, "Earl / Countess": 22, "Duke / Duchess": 3, "Bishop / Spiritual": 29}, "age_n": 771, "avg_age": 73.4, "median_age": 75, "over_70_pct": 66.7, "over_80_pct": 33.1, "under_50_pct": 3.4, "edu_n": 674, "eton_pct": 9.6, "clarendon_pct": 20.3, "oxbridge_pct": 20.2, "oxford_pct": 12.0, "cambridge_pct": 8.5, "occ_n": 755, "occ_pcts": {"Law & Judiciary": 11.1, "Business & Finance": 19.2, "Military": 2.5, "Academia & Science": 9.0, "Clergy & Religion": 2.3, "Media, Arts & Writing": 11.1, "Diplomacy & Civil Service": 4.2, "Trade Unions": 5.3, "Medicine & Health": 1.6, "Land & Agriculture": 1.7}, "entrants": 22, "entrants_life": 14, "entrants_hered": 2, "exits": 31}, {"year": 2024, "total": 837, "female": 258, "female_pct": 30.8, "peer_types": {"Life Peer": 749, "Excepted Hereditary": 62, "Lords Spiritual (Bishops)": 26}, "parties": {"Conservative": 261, "Non-affiliated": 64, "Labour": 195, "Liberal Democrat": 81, "Crossbench": 192, "Other": 18, "Bishops": 26}, "ranks": {"Baron / Baroness": 773, "Marquess": 1, "Viscount": 12, "Earl / Countess": 22, "Duke / Duchess": 3, "Bishop / Spiritual": 26}, "age_n": 776, "avg_age": 73.8, "median_age": 75, "over_70_pct": 66.8, "over_80_pct": 34.8, "under_50_pct": 3.4, "edu_n": 680, "eton_pct": 9.3, "clarendon_pct": 19.9, "oxbridge_pct": 20.0, "oxford_pct": 12.2, "cambridge_pct": 8.1, "occ_n": 760, "occ_pcts": {"Law & Judiciary": 11.3, "Business & Finance": 19.5, "Military": 2.6, "Academia & Science": 9.3, "Clergy & Religion": 2.2, "Media, Arts & Writing": 11.6, "Diplomacy & Civil Service": 3.9, "Trade Unions": 5.3, "Medicine & Health": 1.4, "Land & Agriculture": 1.8}, "entrants": 46, "entrants_life": 45, "entrants_hered": 0, "exits": 39}, {"year": 2025, "total": 856, "female": 276, "female_pct": 32.2, "peer_types": {"Life Peer": 768, "Excepted Hereditary": 60, "Lords Spiritual (Bishops)": 28}, "parties": {"Conservative": 267, "Labour": 213, "Non-affiliated": 60, "Liberal Democrat": 81, "Crossbench": 190, "Other": 17, "Bishops": 28}, "ranks": {"Baron / Baroness": 792, "Viscount": 12, "Earl / Countess": 21, "Duke / Duchess": 3, "Bishop / Spiritual": 28}, "age_n": 775, "avg_age": 74.0, "median_age": 75, "over_70_pct": 67.0, "over_80_pct": 34.5, "under_50_pct": 2.7, "edu_n": 679, "eton_pct": 9.4, "clarendon_pct": 19.9, "oxbridge_pct": 20.2, "oxford_pct": 12.2, "cambridge_pct": 8.2, "occ_n": 759, "occ_pcts": {"Law & Judiciary": 11.5, "Business & Finance": 19.2, "Military": 2.6, "Academia & Science": 9.4, "Clergy & Religion": 2.4, "Media, Arts & Writing": 11.6, "Diplomacy & Civil Service": 4.0, "Trade Unions": 5.1, "Medicine & Health": 1.4, "Land & Agriculture": 1.7}, "entrants": 58, "entrants_life": 54, "entrants_hered": 0, "exits": 34}, {"year": 2026, "total": 916, "female": 295, "female_pct": 32.2, "peer_types": {"Life Peer": 828, "Excepted Hereditary": 57, "Lords Spiritual (Bishops)": 31}, "parties": {"Conservative": 284, "Labour": 249, "Non-affiliated": 58, "Liberal Democrat": 85, "Crossbench": 192, "Other": 17, "Bishops": 31}, "ranks": {"Baron / Baroness": 841, "Viscount": 14, "Earl / Countess": 26, "Duke / Duchess": 4, "Bishop / Spiritual": 31}, "age_n": 795, "avg_age": 74.4, "median_age": 75, "over_70_pct": 67.7, "over_80_pct": 36.2, "under_50_pct": 2.9, "edu_n": 687, "eton_pct": 10.6, "clarendon_pct": 21.0, "oxbridge_pct": 20.2, "oxford_pct": 12.1, "cambridge_pct": 8.4, "occ_n": 778, "occ_pcts": {"Law & Judiciary": 11.1, "Business & Finance": 19.0, "Military": 2.6, "Academia & Science": 9.4, "Clergy & Religion": 2.3, "Media, Arts & Writing": 11.4, "Diplomacy & Civil Service": 3.9, "Trade Unions": 4.8, "Medicine & Health": 1.4, "Land & Agriculture": 1.8}, "entrants": 94, "entrants_life": 86, "entrants_hered": 0, "exits": 106}], "historical_cohorts": [{"decade": "1780s", "decade_start": 1780, "n": 63, "edu_n": 31, "eton_pct": 41.9, "clarendon_pct": 71.0, "oxbridge_pct": 12.9, "occ_n": 59, "military_pct": 22.0, "law_pct": 5.1, "business_pct": 1.7, "academia_pct": 0.0, "clergy_pct": 0.0, "media_pct": 1.7}, {"decade": "1790s", "decade_start": 1790, "n": 66, "edu_n": 41, "eton_pct": 41.5, "clarendon_pct": 70.7, "oxbridge_pct": 9.8, "occ_n": 65, "military_pct": 16.9, "law_pct": 1.5, "business_pct": 4.6, "academia_pct": 0.0, "clergy_pct": 4.6, "media_pct": 3.1}, {"decade": "1800s", "decade_start": 1800, "n": 103, "edu_n": 56, "eton_pct": 51.8, "clarendon_pct": 73.2, "oxbridge_pct": 12.5, "occ_n": 100, "military_pct": 8.0, "law_pct": 3.0, "business_pct": 2.0, "academia_pct": 0.0, "clergy_pct": 1.0, "media_pct": 9.0}, {"decade": "1810s", "decade_start": 1810, "n": 116, "edu_n": 72, "eton_pct": 44.4, "clarendon_pct": 63.9, "oxbridge_pct": 15.3, "occ_n": 111, "military_pct": 9.9, "law_pct": 19.8, "business_pct": 3.6, "academia_pct": 2.7, "clergy_pct": 0.9, "media_pct": 4.5}, {"decade": "1820s", "decade_start": 1820, "n": 129, "edu_n": 78, "eton_pct": 52.6, "clarendon_pct": 67.9, "oxbridge_pct": 16.7, "occ_n": 125, "military_pct": 10.4, "law_pct": 9.6, "business_pct": 4.8, "academia_pct": 3.2, "clergy_pct": 0.8, "media_pct": 4.8}, {"decade": "1830s", "decade_start": 1830, "n": 113, "edu_n": 73, "eton_pct": 52.1, "clarendon_pct": 75.3, "oxbridge_pct": 6.8, "occ_n": 111, "military_pct": 9.9, "law_pct": 9.9, "business_pct": 3.6, "academia_pct": 2.7, "clergy_pct": 0.0, "media_pct": 5.4}, {"decade": "1840s", "decade_start": 1840, "n": 175, "edu_n": 112, "eton_pct": 36.6, "clarendon_pct": 59.8, "oxbridge_pct": 17.9, "occ_n": 169, "military_pct": 11.2, "law_pct": 16.6, "business_pct": 9.5, "academia_pct": 3.0, "clergy_pct": 1.8, "media_pct": 6.5}, {"decade": "1850s", "decade_start": 1850, "n": 187, "edu_n": 110, "eton_pct": 36.4, "clarendon_pct": 59.1, "oxbridge_pct": 16.4, "occ_n": 183, "military_pct": 10.9, "law_pct": 14.8, "business_pct": 11.5, "academia_pct": 2.2, "clergy_pct": 2.7, "media_pct": 4.9}, {"decade": "1860s", "decade_start": 1860, "n": 193, "edu_n": 127, "eton_pct": 40.2, "clarendon_pct": 65.4, "oxbridge_pct": 18.1, "occ_n": 189, "military_pct": 14.3, "law_pct": 11.6, "business_pct": 9.5, "academia_pct": 1.6, "clergy_pct": 2.6, "media_pct": 3.7}, {"decade": "1870s", "decade_start": 1870, "n": 205, "edu_n": 123, "eton_pct": 43.9, "clarendon_pct": 61.0, "oxbridge_pct": 13.8, "occ_n": 199, "military_pct": 20.6, "law_pct": 9.5, "business_pct": 10.6, "academia_pct": 3.5, "clergy_pct": 1.5, "media_pct": 6.0}, {"decade": "1880s", "decade_start": 1880, "n": 234, "edu_n": 152, "eton_pct": 30.3, "clarendon_pct": 55.3, "oxbridge_pct": 8.6, "occ_n": 231, "military_pct": 21.6, "law_pct": 10.0, "business_pct": 9.1, "academia_pct": 3.5, "clergy_pct": 1.3, "media_pct": 8.2}, {"decade": "1890s", "decade_start": 1890, "n": 241, "edu_n": 153, "eton_pct": 37.3, "clarendon_pct": 54.9, "oxbridge_pct": 10.5, "occ_n": 240, "military_pct": 23.8, "law_pct": 9.2, "business_pct": 9.2, "academia_pct": 3.8, "clergy_pct": 1.7, "media_pct": 7.5}, {"decade": "1900s", "decade_start": 1900, "n": 393, "edu_n": 264, "eton_pct": 29.9, "clarendon_pct": 48.9, "oxbridge_pct": 15.9, "occ_n": 386, "military_pct": 10.6, "law_pct": 9.6, "business_pct": 9.1, "academia_pct": 6.0, "clergy_pct": 1.8, "media_pct": 10.9}, {"decade": "1910s", "decade_start": 1910, "n": 442, "edu_n": 281, "eton_pct": 30.6, "clarendon_pct": 53.0, "oxbridge_pct": 15.7, "occ_n": 440, "military_pct": 16.1, "law_pct": 6.1, "business_pct": 11.1, "academia_pct": 5.0, "clergy_pct": 1.1, "media_pct": 11.1}, {"decade": "1920s", "decade_start": 1920, "n": 460, "edu_n": 340, "eton_pct": 31.8, "clarendon_pct": 46.8, "oxbridge_pct": 16.8, "occ_n": 458, "military_pct": 9.6, "law_pct": 7.2, "business_pct": 10.3, "academia_pct": 7.9, "clergy_pct": 5.0, "media_pct": 9.4}, {"decade": "1930s", "decade_start": 1930, "n": 504, "edu_n": 385, "eton_pct": 29.1, "clarendon_pct": 43.9, "oxbridge_pct": 16.4, "occ_n": 503, "military_pct": 3.2, "law_pct": 8.7, "business_pct": 13.5, "academia_pct": 6.2, "clergy_pct": 5.6, "media_pct": 10.5}, {"decade": "1940s", "decade_start": 1940, "n": 520, "edu_n": 409, "eton_pct": 15.9, "clarendon_pct": 29.3, "oxbridge_pct": 15.9, "occ_n": 518, "military_pct": 2.9, "law_pct": 9.7, "business_pct": 16.2, "academia_pct": 8.9, "clergy_pct": 5.4, "media_pct": 9.3}, {"decade": "1950s", "decade_start": 1950, "n": 357, "edu_n": 283, "eton_pct": 16.3, "clarendon_pct": 27.9, "oxbridge_pct": 14.8, "occ_n": 346, "military_pct": 3.2, "law_pct": 7.8, "business_pct": 18.8, "academia_pct": 5.8, "clergy_pct": 4.0, "media_pct": 7.8}, {"decade": "1960s", "decade_start": 1960, "n": 205, "edu_n": 157, "eton_pct": 7.6, "clarendon_pct": 17.8, "oxbridge_pct": 19.7, "occ_n": 190, "military_pct": 1.6, "law_pct": 5.3, "business_pct": 17.9, "academia_pct": 5.3, "clergy_pct": 3.7, "media_pct": 12.1}, {"decade": "1970s", "decade_start": 1970, "n": 76, "edu_n": 56, "eton_pct": 10.7, "clarendon_pct": 19.6, "oxbridge_pct": 28.6, "occ_n": 75, "military_pct": 2.7, "law_pct": 9.3, "business_pct": 9.3, "academia_pct": 4.0, "clergy_pct": 5.3, "media_pct": 10.7}, {"decade": "1980s", "decade_start": 1980, "n": 18, "edu_n": 9, "eton_pct": 11.1, "clarendon_pct": 11.1, "oxbridge_pct": 11.1, "occ_n": 14, "military_pct": 7.1, "law_pct": 14.3, "business_pct": 28.6, "academia_pct": 14.3, "clergy_pct": 0.0, "media_pct": 7.1}]};
+    const YEARLY = DATA.yearly.filter(d => d.year >= 1975);
+    const COHORTS = DATA.historical_cohorts;
+    const tip = document.getElementById('tooltip');
+
+    function showTip(evt, html) {
+      tip.innerHTML = html;
+      tip.style.opacity = 1;
+      const x = Math.min(evt.clientX + 14, window.innerWidth - 275);
+      const y = Math.min(evt.clientY + 14, window.innerHeight - 160);
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    }
+    function hideTip() { tip.style.opacity = 0; }
+
+    function makeLegend(id, items) {
+      document.getElementById(id).innerHTML = items.map(it =>
+        `<span class="legend-item"><span class="swatch" style="background:${it.color}"></span>${it.label}</span>`
+      ).join('');
+    }
+
+    // Interactive Year Inspector
+    function renderInspector(yr) {
+      const d = YEARLY.find(r => r.year === yr) || YEARLY[YEARLY.length - 1];
+      document.getElementById('yearVal').textContent = d.year;
+      const life = d.peer_types['Life Peer'] || 0;
+      const hered = (d.peer_types['Hereditary'] || 0) + (d.peer_types['Excepted Hereditary'] || 0);
+      const bish = d.peer_types['Lords Spiritual (Bishops)'] || 0;
+      const stats = [
+        { lbl: 'Sitting Peers', val: d.total, sub: `${life} Life · ${hered} Hered · ${bish} Bishops` },
+        { lbl: 'Women', val: d.female_pct + '%', sub: `${d.female} female peers` },
+        { lbl: 'Average Age', val: (d.avg_age || '—') + ' yrs', sub: `${d.over_70_pct || 0}% aged 70+` },
+        { lbl: 'Eton Alumni', val: (d.eton_pct || 0) + '%', sub: `${d.oxbridge_pct || 0}% Oxbridge` },
+        { lbl: 'Top Party', val: Object.entries(d.parties).sort((a,b)=>b[1]-a[1])[0][0], sub: Object.entries(d.parties).sort((a,b)=>b[1]-a[1])[0][1] + ' peers' },
+        { lbl: 'Turnover', val: `+${d.entrants} / -${d.exits}`, sub: 'entrants / exits that year' },
+      ];
+      document.getElementById('inspGrid').innerHTML = stats.map(s =>
+        `<div class="insp-stat"><div class="lbl">${s.lbl}</div><div class="val">${s.val}</div><div class="sub">${s.sub}</div></div>`
+      ).join('');
+    }
+    document.getElementById('yearSlider').addEventListener('input', e => renderInspector(+e.target.value));
+    renderInspector(2026);
+
+    // Generic Stacked Area Chart
+    function drawStackedArea(containerId, rows, keys, colors, yMaxOverride, opts={}) {
+      const W = 960, H = 310, m = { t: 18, r: 22, b: 34, l: 48 };
+      const iw = W - m.l - m.r, ih = H - m.t - m.b;
+      const xMin = rows[0].year, xMax = rows[rows.length - 1].year;
+      const xScale = yr => m.l + (yr - xMin) / (xMax - xMin) * iw;
+      const yMax = yMaxOverride || Math.max(...rows.map(r => keys.reduce((s, k) => s + (opts.getter(r, k) || 0), 0))) * 1.08;
+      const yScale = v => m.t + ih - (v / yMax) * ih;
+
+      let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+      // Grid lines
+      for (let i = 0; i <= 4; i++) {
+        const v = Math.round((yMax / 4) * i);
+        const y = yScale(v);
+        svg += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="#e2e6ec" stroke-dasharray="3,3"/>`;
+        svg += `<text x="${m.l - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${v}</text>`;
+      }
+      // Stacked paths
+      const baselines = rows.map(() => 0);
+      keys.forEach((k, ki) => {
+        const topPts = [], botPts = [];
+        rows.forEach((r, ri) => {
+          const v = opts.getter(r, k) || 0;
+          const x = xScale(r.year);
+          botPts.push([x, yScale(baselines[ri])]);
+          baselines[ri] += v;
+          topPts.push([x, yScale(baselines[ri])]);
+        });
+        const dPath = 'M' + topPts.map(p => p.join(',')).join('L') + 'L' + botPts.reverse().map(p => p.join(',')).join('L') + 'Z';
+        svg += `<path d="${dPath}" fill="${colors[ki]}" fill-opacity="0.86"/>`;
+      });
+      // 1999 reform line
+      const x99 = xScale(1999);
+      svg += `<line x1="${x99}" y1="${m.t}" x2="${x99}" y2="${H - m.b}" stroke="#1b2430" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+      svg += `<text x="${x99 + 6}" y="${m.t + 13}" font-size="11" font-weight="700" fill="#1b2430">1999 Act</text>`;
+      // X-axis ticks
+      for (let yr = 1975; yr <= 2025; yr += 5) {
+        const x = xScale(yr);
+        svg += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#64748b">${yr}</text>`;
+      }
+      // Hover columns
+      const colW = iw / rows.length;
+      rows.forEach(r => {
+        const x = xScale(r.year) - colW / 2;
+        const lines = keys.map((k, ki) => `<span style="color:${colors[ki]}">■</span> ${k}: <b>${opts.getter(r, k) || 0}</b>`).join('<br>');
+        const tipHtml = `<b>${r.year}</b> (Total: ${r.total})<br>${lines}`;
+        svg += `<rect x="${x}" y="${m.t}" width="${colW}" height="${ih}" fill="transparent"
+          onmousemove='showTip(event, ${JSON.stringify(tipHtml)})' onmouseleave="hideTip()"/>`;
+      });
+      svg += `</svg>`;
+      document.getElementById(containerId).innerHTML = svg;
+    }
+
+    // Generic Multi-Line Chart
+    function drawLineChart(containerId, rows, series, yMaxOverride, ySuffix='%', xKey='year') {
+      const W = 520, H = 260, m = { t: 18, r: 18, b: 34, l: 44 };
+      const iw = W - m.l - m.r, ih = H - m.t - m.b;
+      const xVals = rows.map(r => r[xKey]);
+      const xScale = i => m.l + (i / (rows.length - 1)) * iw;
+      const yMax = yMaxOverride || 100;
+      const yScale = v => m.t + ih - (v / yMax) * ih;
+
+      let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+      for (let i = 0; i <= 4; i++) {
+        const v = Math.round((yMax / 4) * i);
+        const y = yScale(v);
+        svg += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="#e2e6ec" stroke-dasharray="3,3"/>`;
+        svg += `<text x="${m.l - 6}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${v}${ySuffix}</text>`;
+      }
+      // 1999 marker if year chart
+      const idx99 = rows.findIndex(r => r[xKey] === 1999);
+      if (idx99 >= 0) {
+        const x99 = xScale(idx99);
+        svg += `<line x1="${x99}" y1="${m.t}" x2="${x99}" y2="${H - m.b}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+        svg += `<text x="${x99 + 4}" y="${m.t + 11}" font-size="10" fill="#64748b">1999</text>`;
+      }
+      // Lines
+      series.forEach(s => {
+        const pts = rows.map((r, i) => [xScale(i), yScale(s.getter(r) || 0)]);
+        const dPath = 'M' + pts.map(p => p.join(',')).join('L');
+        svg += `<path d="${dPath}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round"/>`;
+      });
+      // X-axis ticks
+      const step = Math.max(1, Math.floor(rows.length / 6));
+      rows.forEach((r, i) => {
+        if (i % step === 0 || i === rows.length - 1) {
+          svg += `<text x="${xScale(i)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">${r[xKey]}</text>`;
+        }
+      });
+      // Hover bands
+      const colW = iw / rows.length;
+      rows.forEach((r, i) => {
+        const x = xScale(i) - colW / 2;
+        const lines = series.map(s => `<span style="color:${s.color}">●</span> ${s.label}: <b>${s.getter(r) ?? '—'}${ySuffix}</b>`).join('<br>');
+        const tipHtml = `<b>${r[xKey]}</b><br>${lines}`;
+        svg += `<rect x="${x}" y="${m.t}" width="${colW}" height="${ih}" fill="transparent"
+          onmousemove='showTip(event, ${JSON.stringify(tipHtml)})' onmouseleave="hideTip()"/>`;
+      });
+      svg += `</svg>`;
+      document.getElementById(containerId).innerHTML = svg;
+    }
+
+    // 1. Peerage Types
+    const peerKeys = ['Life Peer', 'Hereditary', 'Excepted Hereditary', 'Lords Spiritual (Bishops)'];
+    const peerCols = ['#8b1e3f', '#1d3557', '#457b9d', '#6d28d9'];
+    makeLegend('leg-peer', peerKeys.map((k, i) => ({ label: k, color: peerCols[i] })));
+    drawStackedArea('chart-peer', YEARLY, peerKeys, peerCols, 1400, {
+      getter: (r, k) => r.peer_types[k] || 0
+    });
+
+    // 2. Gender
+    drawLineChart('chart-gender', YEARLY, [
+      { label: 'Female %', color: '#8b1e3f', getter: r => r.female_pct }
+    ], 40, '%');
+
+    // 3. Age
+    makeLegend('leg-age', [
+      { label: 'Average Age (yrs)', color: '#1d3557' },
+      { label: 'Aged 70+ (%)', color: '#d97706' },
+    ]);
+    drawLineChart('chart-age', YEARLY, [
+      { label: 'Avg Age', color: '#1d3557', getter: r => r.avg_age },
+      { label: '70+ Share', color: '#d97706', getter: r => r.over_70_pct },
+    ], 90, '');
+
+    // 4. Party Balance
+    const partyKeys = ['Conservative', 'Labour', 'Crossbench', 'Liberal Democrat', 'Bishops', 'Non-affiliated'];
+    const partyCols = ['#0063ba', '#d50000', '#64748b', '#faa01a', '#6d28d9', '#94a3b8'];
+    makeLegend('leg-party', partyKeys.map((k, i) => ({ label: k, color: partyCols[i] })));
+    drawStackedArea('chart-party', YEARLY, partyKeys, partyCols, 1400, {
+      getter: (r, k) => r.parties[k] || 0
+    });
+
+    // 5. Education
+    const eduSeries = [
+      { label: 'Eton College', color: '#8b1e3f', getter: r => r.eton_pct },
+      { label: 'Clarendon / Elite Private', color: '#d97706', getter: r => r.clarendon_pct },
+      { label: 'Oxbridge', color: '#1d3557', getter: r => r.oxbridge_pct },
+    ];
+    makeLegend('leg-edu', eduSeries);
+    drawLineChart('chart-edu', YEARLY, eduSeries, 80, '%');
+
+    // 6. Occupations
+    const occSeries = [
+      { label: 'Military', color: '#1d3557', getter: r => r.occ_pcts['Military'] },
+      { label: 'Law & Judiciary', color: '#8b1e3f', getter: r => r.occ_pcts['Law & Judiciary'] },
+      { label: 'Academia & Science', color: '#2a9d8f', getter: r => r.occ_pcts['Academia & Science'] },
+      { label: 'Business & Finance', color: '#d97706', getter: r => r.occ_pcts['Business & Finance'] },
+    ];
+    makeLegend('leg-occ', occSeries);
+    drawLineChart('chart-occ', YEARLY, occSeries, 25, '%');
+
+    // 7. 200-Year Birth Cohorts
+    const cohortSeries = [
+      { label: 'Eton College (%)', color: '#8b1e3f', getter: r => r.eton_pct },
+      { label: 'Military (%)', color: '#1d3557', getter: r => r.military_pct },
+      { label: 'Law & Judiciary (%)', color: '#d97706', getter: r => r.law_pct },
+      { label: 'Academia & Science (%)', color: '#2a9d8f', getter: r => r.academia_pct },
+    ];
+    makeLegend('leg-cohort', cohortSeries);
+    drawLineChart('chart-cohort', COHORTS, cohortSeries, 70, '%', 'decade');
+  </script>
+</body>
+</html>
