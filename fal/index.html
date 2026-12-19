@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>my pitch to join fal — Erman Avsar</title>
-  <meta name="description" content="my pitch to join fal, with my CV and the research and production process behind my cold genmedia film.">
+  <title>Cold genmedia — Erman Avsar</title>
+  <meta name="description" content="The research and production process behind my cold genmedia film for fal, with my CV.">
   <style>
     :root { color-scheme: light; --ink: #1f2933; --muted: #616e7c; --line: #d9e2ec; --link: #1265d8; }
     * { box-sizing: border-box; }
@@ -34,7 +34,7 @@
     .panel p { margin:0 0 16px; }
     .panel li { margin-bottom:12px; }
     .panel ul, .panel ol { padding-left:24px; }
-    .film { display:block; width:100%; max-width:360px; max-height:72vh; aspect-ratio:4 / 7; object-fit:contain; background:#f3f4f6; border-radius:10px; margin:24px auto 12px; }
+    .film { display:block; width:100%; max-width:360px; max-height:72vh; aspect-ratio:4 / 7; object-fit:contain; background:#f3f4f6; border-radius:10px; margin:0 auto 12px; }
     code { overflow-wrap:anywhere; font-size:0.9em; }
     .process-images { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:24px 0; }
     figure { margin:0; min-width:0; }
@@ -48,7 +48,7 @@
     .prompt-detail { margin:28px 0; }
     .prompt-detail p { padding:0 16px; }
     @media(max-width:600px) { .process-images { grid-template-columns:1fr; } }
-    .caption { color:var(--muted); }
+    .caption { color:var(--muted); font-size:14px; text-align:center; margin:0 auto 28px; }
     .choice { padding:18px 0; border-bottom:1px solid var(--line); }
     .choice h3 { margin:0 0 8px; }
     .choice p:last-child { margin-bottom:0; }
@@ -57,10 +57,12 @@
 <body>
   <main>
     <a class="back" href="/">Erman Reads</a>
-    <h1>my pitch to join fal</h1>
-    <iframe class="video" src="https://www.youtube-nocookie.com/embed/VJLXnJNCQsA?rel=0" title="my pitch to join fal — Erman Avsar" width="912" height="513" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    <p class="video-link"><a href="https://youtu.be/VJLXnJNCQsA">Watch on YouTube</a></p>
-    <div class="tabs" role="tablist" aria-label="More about my pitch">
+    <video class="film" poster="cold-genmedia.jpg" controls playsinline preload="metadata" aria-label="My 18-second cold genmedia film for fal">
+      <source src="cold-genmedia.mp4" type="video/mp4">
+      <a href="cold-genmedia.mp4">Watch the film</a>
+    </video>
+    <p class="caption">Atrium → restaurant → Turkish coffee → a fortune in the grounds → a doorway to ermanreads.com/fal. <a href="cold-genmedia.mp4">Open the film</a>.</p>
+    <div class="tabs" role="tablist" aria-label="Cold genmedia and CV">
       <button id="tab-genmedia" role="tab" aria-selected="true" aria-controls="cold-genmedia" tabindex="0">Cold genmedia</button>
       <button id="tab-cv" role="tab" aria-selected="false" aria-controls="cv" tabindex="-1">CV</button>
     </div>
@@ -72,11 +74,6 @@
         <p>This started with Umut giving me $50 in fal credits on Twitter. That gave me a way to try the tools. I decided to use the credit to make something specifically for fal: a short, personal film that could open a conversation about joining the company.</p>
         <p><a href="https://x.com/ermanique/status/2093725577198870649">The tweet where it started</a>.</p>
       </div>
-      <video class="film" poster="cold-genmedia.jpg" controls playsinline preload="none" aria-label="My 18-second cold genmedia film for fal">
-        <source src="cold-genmedia.mp4" type="video/mp4">
-        <a href="cold-genmedia.mp4">Watch the film</a>
-      </video>
-      <p class="caption">Atrium → restaurant → Turkish coffee → a fortune in the grounds → a doorway to ermanreads.com/fal. <a href="cold-genmedia.mp4">Open the film</a>.</p>
       <h3>Why these details?</h3>
       <div class="choice"><h3>The opening: Atrium</h3>
         <p>Burkay posted an instrument photo with a joke about an automatic offer to work at fal if you recognized it. That became my opening reference: Atrium. It gave the film a shared point of recognition before any introduction.</p>
