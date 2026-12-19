@@ -380,6 +380,27 @@
     .quote-why strong {
       color: var(--ink);
     }
+    .quote-cite a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .quote-cite a:hover {
+      color: var(--crimson);
+    }
+    .quote-source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--crimson);
+      text-decoration: none;
+    }
+    .quote-source-link:hover {
+      text-decoration: underline;
+    }
 
     /* Top-Level Tabs */
     .tabs-bar {
@@ -829,144 +850,176 @@
     // 8. 19th-Century Verbatim Voices
     const QUOTES_1800S = [
       {
+        id: 'wellington-spring-guns',
         cat: 'Booby-Traps & Game Laws',
-        year: '1825',
+        year: '15 Mar 1825',
         cite: 'Hansard 2nd Ser. Vol. 12',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1825/mar/15/spring-guns-bill',
         speaker: 'The Duke of Wellington',
         debate: 'Spring-Guns Bill (automated tripwire shotguns in private woods)',
         quote: 'The noble lord would find, on investigating the matter, that many accidents had been prevented by these instruments, and much property saved from depredation. If country gentlemen were deprived of the use of them, they must employ more gamekeepers and watchmen to protect their property, which would be attended with greater expense and with a greater loss of life.',
         why: 'Calmly argues that banning lethal automated tripwire shotguns in private pheasant woods would actually increase deaths — and unfairly force landowners to pay for human guards.'
       },
       {
+        id: 'ellenborough-spring-guns',
         cat: 'Booby-Traps & Game Laws',
-        year: '1825',
+        year: '15 Mar 1825',
         cite: 'Hansard 2nd Ser. Vol. 12',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1825/mar/15/spring-guns-bill',
         speaker: 'Lord Ellenborough',
         debate: 'Spring-Guns Bill',
         quote: 'If their lordships had resolved to legislate against all the accidents by which the lives of men were endangered, there could be no limit to the task they had undertaken. He believed that the number of fatal accidents which happened every year from the careless laying about of loaded guns, without the most remote intention of doing mischief, was far greater than those which happened from spring-guns.',
         why: 'Treats deliberately rigged lethal booby-traps as just another everyday household hazard — like leaving loaded guns lying carelessly around the house.'
       },
       {
+        id: 'eldon-salmon-botany-bay',
         cat: 'Booby-Traps & Game Laws',
-        year: '4 Mar 1825',
+        year: '7 Mar 1825',
         cite: 'Hansard 2nd Ser. Vol. 12',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1825/mar/07/spring-guns',
         speaker: 'Lord Eldon (The Lord Chancellor)',
         debate: 'Spring-Guns Debate',
         quote: 'He remembered a case of a man who had been prosecuted for stealing salmon out of a river, and acquitted by the jury, on the ground that his offence only amounted to a trespass. A person, however, caught a salmon, and marked it by inserting a twig through its snout. This salmon was put into the river, and being stolen by the same man, he was tried and found guilty, because the salmon was no longer feræ naturæ, but property. The man, if then living, was in Botany Bay, expiating his offence.',
         why: 'Britain’s highest judge casually recounts a man being deported to an Australian penal colony over a single river salmon — because a landowner had stuck a twig through its nose to convert it into private property.'
       },
       {
+        id: 'suffield-royal-blood',
         cat: 'Booby-Traps & Game Laws',
-        year: '23 Feb 1825',
+        year: '24 Feb 1825',
         cite: 'Hansard 2nd Ser. Vol. 12',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1825/feb/24/spring-guns',
         speaker: 'Lord Suffield',
         debate: 'Spring-Guns Debate',
         quote: 'It was not poachers who suffered from these weapons, but servants, and gentlemen, and children, who happened to stray in woods where they were set. Poachers knew how to avoid them. He had heard that royal blood was very near being shed not long ago by one of these spring-guns.',
         why: 'Even the reformer trying to outlaw spring-guns frames the scandal around poachers dodging them while gentlemen, children, and “royal blood” stumble into the wires.'
       },
       {
+        id: 'cloncurry-slavery',
         cat: 'Slavery',
-        year: '1833',
+        year: '30 May 1833',
         cite: 'Hansard 3rd Ser. Vol. 18',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1833/may/30/abolition-of-slavery',
         speaker: 'Lord Cloncurry',
         debate: 'Abolition of Slavery',
         quote: 'There was another point, on which it was necessary their Lordships should be informed, and with respect to which, he was for one, ignorant — namely, the condition of the slaves in our colonies, as compared with their condition before they became slaves; — whether captured in war, or kidnapped on the coasts or up the rivers of Africa. He should like to know whether they were not now in less danger of life and limb, and in a better condition with respect to subsistence, than they were in their native homes? Every consideration ought to be given to the interests of the West-India proprietors...',
         why: 'Casually wonders aloud whether people kidnapped in Africa weren’t actually safer and better fed as enslaved chattel, before pivoting immediately to the financial losses of slaveholders.'
       },
       {
+        id: 'wellington-slavery-property',
         cat: 'Slavery',
-        year: '1833',
+        year: '30 May 1833',
         cite: 'Hansard 3rd Ser. Vol. 18',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1833/may/30/abolition-of-slavery',
         speaker: 'The Duke of Wellington',
         debate: 'Abolition of Slavery',
         quote: 'What he was prepared to contend was, that the planters had as much right to the property adverted to, as their Lordships had to their estates. If the Lord Chancellor were applied to on a question of West-India property to-morrow, he must decide it as such. By the law of the land, no Englishman could be deprived of his property unless by an Act of Parliament granting him compensation.',
         why: 'Equates the legal ownership of human beings directly to a British aristocrat’s title deed to his country estate.'
       },
       {
+        id: 'st-vincent-affection',
         cat: 'Slavery',
-        year: '1833',
+        year: '4 Jun 1833',
         cite: 'Hansard 3rd Ser. Vol. 18',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1833/jun/04/colonial-slavery',
         speaker: 'Lord St. Vincent',
         debate: 'Colonial Slavery',
         quote: 'It was of great importance that this country should have the co-operation of the colonial authorities in the arrangement of any plan for the abolition of slavery: for it was very much to be feared that if the British Legislature by a bold stroke dissolved the tie existing between the negroes and the proprietors, the slaves would no longer feel that respect and affection which they on many occasions evinced for their masters.',
         why: 'Earnestly warns Parliament that freeing enslaved people too abruptly might spoil the warm “respect and affection” they supposedly felt for their owners.'
       },
       {
+        id: 'lauderdale-chimney-sweeps',
         cat: 'Child Labour',
-        year: '5 Mar 1819',
+        year: '8 Mar 1819',
         cite: 'Hansard 1st Ser. Vol. 39',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1819/mar/08/chimney-sweepers-regulation-bill',
         speaker: 'The Earl of Lauderdale',
         debate: 'Chimney Sweepers’ Regulation Bill',
         quote: 'He most sincerely wished that sweeping by machinery was so perfected as to justify the disuse of climbing boys; but this did not appear to him to be the fact, and, although no stranger to emotions of humanity, he could not suffer his humanity to run headlong with him, and thereby risk the incurring of those accidents which the metropolis and populous towns might suffer from fires.',
         why: 'Refuses to let “his humanity run headlong with him” by banning child climbing-boys from narrow flues when imperfectly swept chimneys might risk townhouse fires.'
       },
       {
+        id: 'rosslyn-cotton-mills',
         cat: 'Child Labour',
-        year: '1819',
+        year: '25 Feb 1819',
         cite: 'Hansard 1st Ser. Vol. 39',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1819/feb/25/cotton-factories',
         speaker: 'The Earl of Rosslyn',
         debate: 'Cotton Factories (Child Labour Inquiry)',
         quote: 'He objected to the motion; but so far from considering himself an enemy of the children who were the objects of the proposed inquiry, he reckoned himself their friend; as they were improved in health, number, and comfort by the free disposal of their labour. If their hours, of working were reduced, their wages must likewise be reduced, and then they might be exposed to the hardships of want.',
         why: 'After testimony that children under 16 worked 14.5-hour shifts in 80°F mills, he declares himself the children’s true “friend” for defending their unrestricted “free labour.”'
       },
       {
+        id: 'lauderdale-cotton-petition',
         cat: 'Child Labour',
-        year: '5 Feb 1819',
+        year: '8 Feb 1819',
         cite: 'Hansard 1st Ser. Vol. 39',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1819/feb/08/cotton-factories',
         speaker: 'The Earl of Lauderdale',
         debate: 'Cotton Factories Petition',
         quote: 'The petition was stated to be from persons of sixteen years of age and upwards, but he was assured that it had been signed by at least one hundred boys and girls under that age. The proceeding had been a source of great vexation in the neighbourhood. Before this stranger appeared, the people in the works were contented and happy, but after this transaction they became troublesome and refractory.',
         why: 'Complains as if it were an obvious scandal that underage mill children signed a petition for shorter hours — turning a “contented and happy” child workforce “troublesome.”'
       },
       {
+        id: 'westminster-borough-proprietors',
         cat: 'Pocket Boroughs',
-        year: 'Sep 1831',
+        year: '26 Sep 1831',
         cite: 'Hansard 3rd Ser. Vol. 7',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1831/sep/26/reform-petitions',
         speaker: 'The Marquis of Westminster',
         debate: 'Great Reform Bill Petitions',
         quote: 'He would not call the noble Lords who possessed such property "boroughmongers," as such a term would suppose the existence of a traffic in those boroughs, but he would call them "borough proprietors," and he should not be at all surprised that those borough proprietors should feel opposed to the measure of Reform, and that they should call for compensation for the boroughs which were to be disfranchised.',
         why: 'Politely acknowledges as an ordinary fact of life that hereditary peers privately own seats in the elected House of Commons and might naturally expect a taxpayer buyout if disenfranchised.'
       },
       {
+        id: 'brougham-famine-duty',
         cat: 'Irish Famine',
-        year: '1847',
+        year: '15 Feb 1847',
         cite: 'Hansard 3rd Ser. Vol. 89',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1847/feb/15/destitute-persons-ireland-bill',
         speaker: 'Lord Brougham',
         debate: 'Destitute Persons (Ireland) Bill (“Black ’47”)',
         quote: 'He wished to record anew his objection to any measures of relief that proceeded on the assumption of the doctrine, that it was part of the duty of any Government whatever to feed the people of any country, or to provide food, wages, or labour for the people. The duty of the Government was to secure the rights of the people and the rights of property; never to interfere with either one right or the other...',
         why: 'At the deadliest peak of the Irish Great Famine, asserts as basic governing orthodoxy that keeping starving citizens alive is never a government’s job — only protecting property rights.'
       },
       {
+        id: 'ellenborough-food-for-nothing',
         cat: 'Irish Famine',
-        year: '1847',
+        year: '18 Feb 1847',
         cite: 'Hansard 3rd Ser. Vol. 90',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1847/feb/18/destitute-persons-ireland-bill',
         speaker: 'The Earl of Ellenborough',
         debate: 'Destitute Persons (Ireland) Bill',
         quote: 'He thought the only difference between the operation of this and the Labour-rate Act would be that one gave food for labour, and under the other food would be given for nothing... as it stood it really amounted to nothing more than giving out of the hard earnings of the people of this country food without exacting labour in return.',
         why: 'Objects during mass starvation that emergency soup-kitchen relief gives famine victims “food for nothing” without forcing road-work in return.'
       },
       {
+        id: 'lyndhurst-wives-generally-guilty',
         cat: 'Wives & Marriage',
-        year: '1857',
+        year: '25 May 1857',
         cite: 'Hansard 3rd Ser. Vol. 145',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1857/may/25/the-divorce-c-bill',
         speaker: 'Lord Lyndhurst (citing The Lord Chancellor)',
         debate: 'Divorce & Matrimonial Causes Bill',
         quote: 'To her the result is far more important than to any of the other parties concerned; yet she is not allowed to appear, she is not allowed to examine a witness, she is not allowed to employ counsel — the whole proceedings take place behind her back. The woman has everything at stake — her character, her fair fame, her home, the society of her children... My noble and learned Friend on the woolsack [the Lord Chancellor] has said that the woman in these cases is generally guilty.',
         why: 'Describes how a wife was legally barred from hiring a lawyer or testifying in the courtroom action that stripped her of her home and children — a rule the sitting Lord Chancellor defended because accused wives were “generally guilty.”'
       },
       {
+        id: 'penzance-married-womens-property',
         cat: 'Wives & Marriage',
-        year: '1870',
+        year: '21 Jun 1870',
         cite: 'Hansard 3rd Ser. Vol. 202',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1870/jun/21/no-125-second-reading',
         speaker: 'Lord Penzance',
         debate: 'Married Women’s Property Bill',
         quote: 'The provisions of the body of the Bill affected all the married women of England; it would subvert the principle on which the marriage relation had hitherto stood, and its tendency would be to cause increased discord and separation... She would be able to spend her property any how she liked, without any obligation of contributing to the expenses of the household; and when it was dissipated she would be entitled to the support of her husband...',
         why: 'Warns that allowing married women to keep their own earnings and property — instead of forfeiting everything to their husbands upon marriage — would subvert marriage itself.'
       },
       {
+        id: 'clarendon-arrow-opium-war',
         cat: 'Opium & Empire',
-        year: '1857',
+        year: '9 Feb 1857',
         cite: 'Hansard 3rd Ser. Vol. 144',
+        url: 'https://api.parliament.uk/historic-hansard/lords/1857/feb/09/the-war-with-china-registration-of',
         speaker: 'The Earl of Clarendon & Earl Granville',
         debate: 'The War with China — The Vessel “Arrow”',
         quote: 'I do not, however, apprehend that the register furnished to the Arrow can be produced, because I do not believe it has been the custom to send home copies of registers given to such vessels. They are given in great numbers, and it would obviously hardly be worth while to transmit them to this country... As to the vessel being required to be the property of British owners, it is quite true that in this case, under the ordinance a register was given to a ship in the possession of a Chinese...',
@@ -992,17 +1045,20 @@
 
       const shown = activeCat === 'All' ? QUOTES_1800S : QUOTES_1800S.filter(q => q.cat === activeCat);
       document.getElementById('quotesGrid').innerHTML = shown.map(q => `
-        <article class="quote-card">
+        <article class="quote-card" id="${q.id}">
           <div>
             <div class="quote-meta">
               <span class="quote-tag">${q.cat}</span>
-              <span class="quote-cite">${q.year} · ${q.cite}</span>
+              <span class="quote-cite"><a href="${q.url}" target="_blank" rel="noopener">${q.year} · ${q.cite} ↗</a></span>
             </div>
             <div class="quote-speaker">${q.speaker}</div>
             <div class="quote-debate">${q.debate}</div>
           </div>
           <blockquote>“${q.quote}”</blockquote>
-          <div class="quote-why"><strong>Why it hits today:</strong> ${q.why}</div>
+          <div class="quote-why">
+            <div><strong>Why it hits today:</strong> ${q.why}</div>
+            <a class="quote-source-link" href="${q.url}" target="_blank" rel="noopener">Read full debate in UK Parliament Hansard ↗</a>
+          </div>
         </article>
       `).join('');
     }
