@@ -259,8 +259,177 @@
     }
     .method strong { color: var(--ink); }
 
+    /* Section 8: 19th-Century Verbatim Voices */
+    .distinct-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0 22px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .distinct-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .distinct-chip .mult {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--crimson);
+      white-space: nowrap;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+    .filter-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 18px;
+    }
+    .quote-card {
+      background: #fcfbf8;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--crimson);
+      border-radius: 6px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quote-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .quote-cite {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .quote-speaker {
+      font-family: Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .quote-debate {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .quote-card blockquote {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: #242f3d;
+      background: #ffffff;
+      border: 1px solid #eceae4;
+      border-radius: 5px;
+      padding: 13px 15px;
+    }
+    .quote-why {
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+    .quote-why strong {
+      color: var(--ink);
+    }
+
+    /* Top-Level Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--line);
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+    .tab-btn.active {
+      color: var(--crimson);
+      border-bottom-color: var(--crimson);
+    }
+    .tab-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+
     @media (max-width: 600px) {
       .two-col { grid-template-columns: 1fr; }
+      .quotes-grid { grid-template-columns: 1fr; }
       .section { padding: 18px; }
     }
   </style>
@@ -278,10 +447,20 @@
       <div class="kicker">Sociodemographic Archive Study · UK Parliament API + Wikidata</div>
       <h1>The Evolution of the House of Lords</h1>
       <p class="subtitle">
-        How Britain’s upper chamber transformed from an overwhelmingly male, Eton-educated hereditary aristocracy into a 900-member appointed chamber of older life peers, lawyers, and academics — tracked across <strong>2,824</strong> official Parliament API records (1955–2026) and <strong>5,425</strong> historical Wikidata peerages (1780s–1980s birth cohorts).
+        How Britain’s upper chamber transformed from an overwhelmingly male, Eton-educated hereditary aristocracy into a 900-member appointed chamber of older life peers, lawyers, and academics — tracked across <strong>2,824</strong> official Parliament API records (1955–2026), <strong>5,425</strong> Wikidata peerages (1780s–1980s), and <strong>2,493</strong> Historic Hansard volumes (1803–2004).
       </p>
     </header>
 
+    <nav class="tabs-bar" role="tablist" aria-label="View Switcher">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="demographics">
+        Demographics &amp; Evolution <span class="tab-pill">1780s–2026</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="speeches">
+        “Normal Then, Unthinkable Now” <span class="tab-pill">16 Verbatim 1800s Speeches</span>
+      </button>
+    </nav>
+
+    <div class="tab-pane active" id="tab-demographics" role="tabpanel">
     <section class="kpi-grid">
       <div class="kpi">
         <div class="kpi-label">The 1999 Cliff</div>
@@ -381,12 +560,36 @@
       <div class="legend" id="leg-cohort"></div>
       <div class="chart-box" id="chart-cohort"></div>
     </section>
+    </div>
+
+    <div class="tab-pane" id="tab-speeches" role="tabpanel">
+    <section class="section" id="voices-1800s">
+      <div class="section-head">
+        <h2>“Normal Then, Unthinkable Now” — Verbatim Voices from the 19th-Century Chamber</h2>
+      </div>
+      <p class="section-desc">
+        Scanning all <strong>2,493</strong> Historic Hansard XML volumes (1803–2004; 274,245 Lords vs. 2,280,671 Commons debates) reveals what the upper chamber disproportionately obsessed over — and reading the 19th-century transcripts end-to-end captures hereditary peers speaking calmly, politely, and earnestly about ideas that sound utterly surreal today.
+      </p>
+
+      <div class="distinct-bar-grid" aria-label="Lords vs Commons topic distinctiveness">
+        <div class="distinct-chip"><span>Peerage, Baronies &amp; Heraldry</span><span class="mult">20.8× Lords</span></div>
+        <div class="distinct-chip"><span>Eton, Harrow &amp; Oxbridge</span><span class="mult">4.4× Lords</span></div>
+        <div class="distinct-chip"><span>Stately Homes &amp; Entails</span><span class="mult">3.0× Lords</span></div>
+        <div class="distinct-chip"><span>Salmon &amp; Trout Rivers</span><span class="mult">2.3× Lords</span></div>
+        <div class="distinct-chip"><span>Horse Racing &amp; Ascot</span><span class="mult">1.8× Lords</span></div>
+        <div class="distinct-chip"><span>Opera, Ballet &amp; Old Masters</span><span class="mult">1.6× Lords</span></div>
+      </div>
+
+      <div class="filter-row" id="quoteFilters"></div>
+      <div class="quotes-grid" id="quotesGrid"></div>
+    </section>
+    </div>
 
     <footer class="method">
       <strong>Data &amp; Methodology:</strong>
       Official membership dates, peerage types, gender, and party affiliations scraped from the <a href="https://members-api.parliament.uk" target="_blank">UK Parliament Members API</a> (<code>House=2</code>, n = 2,824 members; complete sitting-chamber coverage from 1975–2026).
       Birth dates, education (<code>P69</code>), and occupations (<code>P106</code>) enriched via <a href="https://query.wikidata.org" target="_blank">Wikidata SPARQL</a> (<code>P39 = Q18952564</code>, n = 5,425 historical &amp; modern peers; 90.7% match rate to the Parliament API register, 71.0% with education, 89.2% with occupations).
-      Education and occupation percentages are calculated over peers with at least one recorded Wikidata education/occupation entry in that year or cohort.
+      Debate-title distinctiveness computed across all 2,493 Historic Hansard XML volumes (1803–2004); verbatim 19th-century passages curated by end-to-end reading of 32 full House of Lords debates (~65,000 words, ~0.05% of the 1800s Lords corpus).
     </footer>
   </div>
 
@@ -397,6 +600,31 @@
     const YEARLY = DATA.yearly.filter(d => d.year >= 1975);
     const COHORTS = DATA.historical_cohorts;
     const tip = document.getElementById('tooltip');
+
+    // Top-level Tab Switcher (with URL hash support: #demographics / #speeches)
+    function setTab(tabName, updateHash=true) {
+      const valid = (tabName === 'speeches') ? 'speeches' : 'demographics';
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === valid;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === 'tab-' + valid);
+      });
+      if (updateHash) {
+        history.replaceState(null, '', '#' + valid);
+      }
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.getAttribute('data-tab'), true));
+    });
+    if (window.location.hash === '#speeches') {
+      setTab('speeches', false);
+    }
+    window.addEventListener('hashchange', () => {
+      setTab(window.location.hash.replace('#', ''), false);
+    });
 
     function showTip(evt, html) {
       tip.innerHTML = html;
@@ -597,6 +825,188 @@
     ];
     makeLegend('leg-cohort', cohortSeries);
     drawLineChart('chart-cohort', COHORTS, cohortSeries, 70, '%', 'decade');
+
+    // 8. 19th-Century Verbatim Voices
+    const QUOTES_1800S = [
+      {
+        cat: 'Booby-Traps & Game Laws',
+        year: '1825',
+        cite: 'Hansard 2nd Ser. Vol. 12',
+        speaker: 'The Duke of Wellington',
+        debate: 'Spring-Guns Bill (automated tripwire shotguns in private woods)',
+        quote: 'The noble lord would find, on investigating the matter, that many accidents had been prevented by these instruments, and much property saved from depredation. If country gentlemen were deprived of the use of them, they must employ more gamekeepers and watchmen to protect their property, which would be attended with greater expense and with a greater loss of life.',
+        why: 'Calmly argues that banning lethal automated tripwire shotguns in private pheasant woods would actually increase deaths — and unfairly force landowners to pay for human guards.'
+      },
+      {
+        cat: 'Booby-Traps & Game Laws',
+        year: '1825',
+        cite: 'Hansard 2nd Ser. Vol. 12',
+        speaker: 'Lord Ellenborough',
+        debate: 'Spring-Guns Bill',
+        quote: 'If their lordships had resolved to legislate against all the accidents by which the lives of men were endangered, there could be no limit to the task they had undertaken. He believed that the number of fatal accidents which happened every year from the careless laying about of loaded guns, without the most remote intention of doing mischief, was far greater than those which happened from spring-guns.',
+        why: 'Treats deliberately rigged lethal booby-traps as just another everyday household hazard — like leaving loaded guns lying carelessly around the house.'
+      },
+      {
+        cat: 'Booby-Traps & Game Laws',
+        year: '4 Mar 1825',
+        cite: 'Hansard 2nd Ser. Vol. 12',
+        speaker: 'Lord Eldon (The Lord Chancellor)',
+        debate: 'Spring-Guns Debate',
+        quote: 'He remembered a case of a man who had been prosecuted for stealing salmon out of a river, and acquitted by the jury, on the ground that his offence only amounted to a trespass. A person, however, caught a salmon, and marked it by inserting a twig through its snout. This salmon was put into the river, and being stolen by the same man, he was tried and found guilty, because the salmon was no longer feræ naturæ, but property. The man, if then living, was in Botany Bay, expiating his offence.',
+        why: 'Britain’s highest judge casually recounts a man being deported to an Australian penal colony over a single river salmon — because a landowner had stuck a twig through its nose to convert it into private property.'
+      },
+      {
+        cat: 'Booby-Traps & Game Laws',
+        year: '23 Feb 1825',
+        cite: 'Hansard 2nd Ser. Vol. 12',
+        speaker: 'Lord Suffield',
+        debate: 'Spring-Guns Debate',
+        quote: 'It was not poachers who suffered from these weapons, but servants, and gentlemen, and children, who happened to stray in woods where they were set. Poachers knew how to avoid them. He had heard that royal blood was very near being shed not long ago by one of these spring-guns.',
+        why: 'Even the reformer trying to outlaw spring-guns frames the scandal around poachers dodging them while gentlemen, children, and “royal blood” stumble into the wires.'
+      },
+      {
+        cat: 'Slavery',
+        year: '1833',
+        cite: 'Hansard 3rd Ser. Vol. 18',
+        speaker: 'Lord Cloncurry',
+        debate: 'Abolition of Slavery',
+        quote: 'There was another point, on which it was necessary their Lordships should be informed, and with respect to which, he was for one, ignorant — namely, the condition of the slaves in our colonies, as compared with their condition before they became slaves; — whether captured in war, or kidnapped on the coasts or up the rivers of Africa. He should like to know whether they were not now in less danger of life and limb, and in a better condition with respect to subsistence, than they were in their native homes? Every consideration ought to be given to the interests of the West-India proprietors...',
+        why: 'Casually wonders aloud whether people kidnapped in Africa weren’t actually safer and better fed as enslaved chattel, before pivoting immediately to the financial losses of slaveholders.'
+      },
+      {
+        cat: 'Slavery',
+        year: '1833',
+        cite: 'Hansard 3rd Ser. Vol. 18',
+        speaker: 'The Duke of Wellington',
+        debate: 'Abolition of Slavery',
+        quote: 'What he was prepared to contend was, that the planters had as much right to the property adverted to, as their Lordships had to their estates. If the Lord Chancellor were applied to on a question of West-India property to-morrow, he must decide it as such. By the law of the land, no Englishman could be deprived of his property unless by an Act of Parliament granting him compensation.',
+        why: 'Equates the legal ownership of human beings directly to a British aristocrat’s title deed to his country estate.'
+      },
+      {
+        cat: 'Slavery',
+        year: '1833',
+        cite: 'Hansard 3rd Ser. Vol. 18',
+        speaker: 'Lord St. Vincent',
+        debate: 'Colonial Slavery',
+        quote: 'It was of great importance that this country should have the co-operation of the colonial authorities in the arrangement of any plan for the abolition of slavery: for it was very much to be feared that if the British Legislature by a bold stroke dissolved the tie existing between the negroes and the proprietors, the slaves would no longer feel that respect and affection which they on many occasions evinced for their masters.',
+        why: 'Earnestly warns Parliament that freeing enslaved people too abruptly might spoil the warm “respect and affection” they supposedly felt for their owners.'
+      },
+      {
+        cat: 'Child Labour',
+        year: '5 Mar 1819',
+        cite: 'Hansard 1st Ser. Vol. 39',
+        speaker: 'The Earl of Lauderdale',
+        debate: 'Chimney Sweepers’ Regulation Bill',
+        quote: 'He most sincerely wished that sweeping by machinery was so perfected as to justify the disuse of climbing boys; but this did not appear to him to be the fact, and, although no stranger to emotions of humanity, he could not suffer his humanity to run headlong with him, and thereby risk the incurring of those accidents which the metropolis and populous towns might suffer from fires.',
+        why: 'Refuses to let “his humanity run headlong with him” by banning child climbing-boys from narrow flues when imperfectly swept chimneys might risk townhouse fires.'
+      },
+      {
+        cat: 'Child Labour',
+        year: '1819',
+        cite: 'Hansard 1st Ser. Vol. 39',
+        speaker: 'The Earl of Rosslyn',
+        debate: 'Cotton Factories (Child Labour Inquiry)',
+        quote: 'He objected to the motion; but so far from considering himself an enemy of the children who were the objects of the proposed inquiry, he reckoned himself their friend; as they were improved in health, number, and comfort by the free disposal of their labour. If their hours, of working were reduced, their wages must likewise be reduced, and then they might be exposed to the hardships of want.',
+        why: 'After testimony that children under 16 worked 14.5-hour shifts in 80°F mills, he declares himself the children’s true “friend” for defending their unrestricted “free labour.”'
+      },
+      {
+        cat: 'Child Labour',
+        year: '5 Feb 1819',
+        cite: 'Hansard 1st Ser. Vol. 39',
+        speaker: 'The Earl of Lauderdale',
+        debate: 'Cotton Factories Petition',
+        quote: 'The petition was stated to be from persons of sixteen years of age and upwards, but he was assured that it had been signed by at least one hundred boys and girls under that age. The proceeding had been a source of great vexation in the neighbourhood. Before this stranger appeared, the people in the works were contented and happy, but after this transaction they became troublesome and refractory.',
+        why: 'Complains as if it were an obvious scandal that underage mill children signed a petition for shorter hours — turning a “contented and happy” child workforce “troublesome.”'
+      },
+      {
+        cat: 'Pocket Boroughs',
+        year: 'Sep 1831',
+        cite: 'Hansard 3rd Ser. Vol. 7',
+        speaker: 'The Marquis of Westminster',
+        debate: 'Great Reform Bill Petitions',
+        quote: 'He would not call the noble Lords who possessed such property "boroughmongers," as such a term would suppose the existence of a traffic in those boroughs, but he would call them "borough proprietors," and he should not be at all surprised that those borough proprietors should feel opposed to the measure of Reform, and that they should call for compensation for the boroughs which were to be disfranchised.',
+        why: 'Politely acknowledges as an ordinary fact of life that hereditary peers privately own seats in the elected House of Commons and might naturally expect a taxpayer buyout if disenfranchised.'
+      },
+      {
+        cat: 'Irish Famine',
+        year: '1847',
+        cite: 'Hansard 3rd Ser. Vol. 89',
+        speaker: 'Lord Brougham',
+        debate: 'Destitute Persons (Ireland) Bill (“Black ’47”)',
+        quote: 'He wished to record anew his objection to any measures of relief that proceeded on the assumption of the doctrine, that it was part of the duty of any Government whatever to feed the people of any country, or to provide food, wages, or labour for the people. The duty of the Government was to secure the rights of the people and the rights of property; never to interfere with either one right or the other...',
+        why: 'At the deadliest peak of the Irish Great Famine, asserts as basic governing orthodoxy that keeping starving citizens alive is never a government’s job — only protecting property rights.'
+      },
+      {
+        cat: 'Irish Famine',
+        year: '1847',
+        cite: 'Hansard 3rd Ser. Vol. 90',
+        speaker: 'The Earl of Ellenborough',
+        debate: 'Destitute Persons (Ireland) Bill',
+        quote: 'He thought the only difference between the operation of this and the Labour-rate Act would be that one gave food for labour, and under the other food would be given for nothing... as it stood it really amounted to nothing more than giving out of the hard earnings of the people of this country food without exacting labour in return.',
+        why: 'Objects during mass starvation that emergency soup-kitchen relief gives famine victims “food for nothing” without forcing road-work in return.'
+      },
+      {
+        cat: 'Wives & Marriage',
+        year: '1857',
+        cite: 'Hansard 3rd Ser. Vol. 145',
+        speaker: 'Lord Lyndhurst (citing The Lord Chancellor)',
+        debate: 'Divorce & Matrimonial Causes Bill',
+        quote: 'To her the result is far more important than to any of the other parties concerned; yet she is not allowed to appear, she is not allowed to examine a witness, she is not allowed to employ counsel — the whole proceedings take place behind her back. The woman has everything at stake — her character, her fair fame, her home, the society of her children... My noble and learned Friend on the woolsack [the Lord Chancellor] has said that the woman in these cases is generally guilty.',
+        why: 'Describes how a wife was legally barred from hiring a lawyer or testifying in the courtroom action that stripped her of her home and children — a rule the sitting Lord Chancellor defended because accused wives were “generally guilty.”'
+      },
+      {
+        cat: 'Wives & Marriage',
+        year: '1870',
+        cite: 'Hansard 3rd Ser. Vol. 202',
+        speaker: 'Lord Penzance',
+        debate: 'Married Women’s Property Bill',
+        quote: 'The provisions of the body of the Bill affected all the married women of England; it would subvert the principle on which the marriage relation had hitherto stood, and its tendency would be to cause increased discord and separation... She would be able to spend her property any how she liked, without any obligation of contributing to the expenses of the household; and when it was dissipated she would be entitled to the support of her husband...',
+        why: 'Warns that allowing married women to keep their own earnings and property — instead of forfeiting everything to their husbands upon marriage — would subvert marriage itself.'
+      },
+      {
+        cat: 'Opium & Empire',
+        year: '1857',
+        cite: 'Hansard 3rd Ser. Vol. 144',
+        speaker: 'The Earl of Clarendon & Earl Granville',
+        debate: 'The War with China — The Vessel “Arrow”',
+        quote: 'I do not, however, apprehend that the register furnished to the Arrow can be produced, because I do not believe it has been the custom to send home copies of registers given to such vessels. They are given in great numbers, and it would obviously hardly be worth while to transmit them to this country... As to the vessel being required to be the property of British owners, it is quite true that in this case, under the ordinance a register was given to a ship in the possession of a Chinese...',
+        why: 'After launching the Second Opium War over Chinese officials boarding the “British” vessel Arrow, ministers calmly admit London kept no copy of its papers and that the ship was actually owned by a Chinese resident.'
+      }
+    ];
+
+    const quoteCats = ['All', ...new Set(QUOTES_1800S.map(q => q.cat))];
+    let activeCat = 'All';
+
+    function renderQuotes() {
+      document.getElementById('quoteFilters').innerHTML = quoteCats.map(c => {
+        const cnt = c === 'All' ? QUOTES_1800S.length : QUOTES_1800S.filter(q => q.cat === c).length;
+        const cls = c === activeCat ? 'filter-btn active' : 'filter-btn';
+        return `<button class="${cls}" data-cat="${c}">${c} (${cnt})</button>`;
+      }).join('');
+      document.querySelectorAll('#quoteFilters .filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat');
+          renderQuotes();
+        });
+      });
+
+      const shown = activeCat === 'All' ? QUOTES_1800S : QUOTES_1800S.filter(q => q.cat === activeCat);
+      document.getElementById('quotesGrid').innerHTML = shown.map(q => `
+        <article class="quote-card">
+          <div>
+            <div class="quote-meta">
+              <span class="quote-tag">${q.cat}</span>
+              <span class="quote-cite">${q.year} · ${q.cite}</span>
+            </div>
+            <div class="quote-speaker">${q.speaker}</div>
+            <div class="quote-debate">${q.debate}</div>
+          </div>
+          <blockquote>“${q.quote}”</blockquote>
+          <div class="quote-why"><strong>Why it hits today:</strong> ${q.why}</div>
+        </article>
+      `).join('');
+    }
+    renderQuotes();
   </script>
 </body>
 </html>
